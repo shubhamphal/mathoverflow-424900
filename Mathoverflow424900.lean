@@ -3152,7 +3152,7 @@ private lemma ka {A B C : Type} [AddCommGroup A] [AddCommGroup B] [AddCommGroup 
          dam X) x v) (Int.cast_smul_eq_zsmul (DualNumber ℤ) k n))
    { toFun := toZ, invFun := frZ, map_add' := toZ.map_add'
      left_inv:=fun z=>dcf (qj fun _ _=>rfl: frZ.comp toZ=AddMonoidHom.id _) z
-     right_inv:=fun t=>TensorProduct.induction_on t (by rw [map_zero,map_zero])
+     right_inv:=fun t=>TensorProduct.inductionOn t
       (fun _ q=>by obtain ⟨_,rfl⟩:=ags q; rfl)
       fun _ _ h₁ h₂ => by rw [map_add,map_add,h₁,h₂] }
  have hcomm: (eqv B).toAddMonoidHom.comp (balancedRTensor (vx f).hom N) =

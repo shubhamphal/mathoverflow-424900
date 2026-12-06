@@ -9,6 +9,7 @@ public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib.RingTheory.Flat.TorsionFree
 
 @[expose] public section
+set_option maxSynthPendingDepth 3
 
 namespace Mathoverflow424900
 
