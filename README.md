@@ -1,0 +1,39 @@
+# The Tensor-Orthogonality Galois Connection Between Modules and Short Exact Sequences (MathOverflow 424900)
+
+This repository contains a self-contained Lean 4 (`v4.35.0-rc2` / Mathlib) formalization and companion AMS LaTeX paper (`paper/mathoverflow_424900.{tex,pdf}`) giving an unconditional negative resolution of [MathOverflow question 424900](https://mathoverflow.net/questions/424900) (*A Galois connection arising from discussion concerning flat module and pure exact sequence*, posed by Zhenhui Ding on June 17, 2022), together with general characterizations of both Galois closure operators and sharp positive and negative classifications across principal families of rings.
+
+## Mathematical Summary
+
+For an associative ring $R$ with unit, the tensor-exactness relation $M \perp E$ stating that $M \otimes_R E$ remains exact for a right $R$-module $M$ and a short exact sequence $E : 0 \to A \to B \to C \to 0$ of left $R$-modules induces an antitone Galois connection $(\mathcal{A} \mapsto \mathcal{A}^\perp,\; \mathcal{B} \mapsto {}^\perp\mathcal{B})$ with ${}^\perp(\emptyset^\perp) = \mathrm{Flat}\text{-}R$ and $({}^\perp\emptyset)^\perp = \mathrm{Pure}(R\text{-}\mathrm{Mod})$. Writing $\mathrm{colim}(\mathcal{A})$ for the smallest replete full subcategory of $\mathrm{Mod}\text{-}R$ containing $\mathcal{A}$ that is closed under small coproducts, small filtered colimits, and direct summands and possesses a categorical separator, Lazard flatness gives $\mathrm{Flat}\text{-}R \subseteq \mathrm{colim}(\mathcal{A}) \subseteq {}^\perp(\mathcal{A}^\perp)$. Ding asked whether ${}^\perp(\mathcal{A}^\perp) = \mathrm{colim}(\mathcal{A})$ always holds and how to describe both ${}^\perp(\mathcal{A}^\perp)$ and $({}^\perp\mathcal{B})^\perp$ explicitly.
+
+In [`Mathoverflow424900.lean`](Mathoverflow424900.lean) (22 exported theorems and 56 public definitions, relying only on the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`), we prove:
+
+1. **General Duality, Purity Hierarchy, and Dual Small-Object Closure (Theorem 1.1)**: Balanced-tensor compatibility and the injectivity criterion for $M \perp E$ (`balancedTensor_commRing_compat`, `#L466`; `tensorExact_iff_injective`, `#L501`); antitone Galois connection and order isomorphism $\mathrm{Gal}_{\mathrm{Mod}}(R) \cong \mathrm{Gal}_{\mathrm{SES}}(R)^{\mathrm{op}}$ (`tensorOrth_galoisConnection`, `#L611`); separator equivalence (`hasSeparator_iff_regular_mem`, `#L810`); Lazard lower bound (`colimitClosure_subset_galoisClosure`, `#L1390`); Lenzing factorization for finitely presented modules (`lenzing_factorization_colimitClosure`, `#L1557`); Pontryagin--Lambek character lifting and the four-way characterization $N \in {}^\perp(\mathcal{A}^\perp) \iff N^+ \in \mathrm{Prod}(\{F^+ : F \in \mathcal{A} \cup \{R_R\}\})$ for small $\mathcal{A}$ (`tensorExact_iff_charMod_lifting`, `#L2044`; `galoisClosure_mod_tfae`, `#L2140`); pure two-out-of-three closure and the filtration $\mathrm{Flat}\text{-}R \subseteq \mathrm{colim}(\mathcal{A}) \subseteq \mathrm{pure}(\mathcal{A}) \subseteq \mathrm{pureExt}(\mathcal{A}) \subseteq {}^\perp(\mathcal{A}^\perp)$ (`galoisClosure_mod_purity_closures`, `#L2413`); and the countable Quillen small-object characterization $({}^\perp\mathcal{B})^\perp = \mathrm{soa}_\omega(\mathcal{B})$ for small $\mathcal{B}$ with finitely presented left terms (`galoisClosure_ses_omega_soa`, `#L2769`).
+2. **Singleton Disproof, Pure-Closure Separation, and Non-Definability over Dual Integers (Theorem 1.2)**: Over $R = \mathbb{Z}[\varepsilon]/(\varepsilon^2)$, for the singleton $\mathcal{A}_1 = \{(\prod_p \mathbb{Z}_p)_{\mathrm{aug}}\}$, the finitely presented augmentation module $\mathbb{Z}_{\mathrm{aug}}$ lies in $\mathrm{pure}(\mathcal{A}_1) \subseteq {}^\perp(\mathcal{A}_1^\perp)$ but not in $\mathrm{colim}(\mathcal{A}_1)$ (`dualInt_singleton_disproof`, `#L3291`), refuting universal equality (`mathoverflow_424900`, `#L3368`). For $\mathcal{A}_0 = \{(\mathbb{Z}_p)_{\mathrm{aug}} : p \text{ prime}\}$, $\mathbb{Z}_{\mathrm{aug}} \in \mathrm{pureExt}(\mathcal{A}_0) \setminus \mathrm{pure}(\mathcal{A}_0)$, strictly separating $\mathrm{pure}(\mathcal{A}_0) \subsetneq \mathrm{pureExt}(\mathcal{A}_0)$ (`dualInt_pureClosure_strict_ssubset`, `#L3848`). Moreover, ${}^\perp(\mathcal{A}^\perp)$ fails closure under countable products, countable singleton powers, and double character modules $W \mapsto W^{++}$, as well as general submodules, quotients, and extensions (`galoisClosure_mod_non_closures`, `#L4194`).
+3. **Sharp Truncated-Polynomial and Finite-Ring Thresholds (Theorem 1.3)**: Over every field $k$ and $d \ge 0$, $T_k(d) \cong k[x_1, \dots, x_d]/(x_1, \dots, x_d)^2$ (`truncPoly_algEquiv_mvPolynomialQuot`, `#L4565`) satisfies colimit closure if and only if $d \le 1$, with $|\mathrm{Gal}_{\mathrm{Mod}}(T_k(0))| = 1$, $|\mathrm{Gal}_{\mathrm{Mod}}(T_k(1))| = 2$, and a singleton counterexample for every $d \ge 2$ (`truncPoly_colimitClosure_iff`, `#L5615`). Across all finite unital rings (commutative or not), colimit closure holds whenever $|R| \le 7$ with $|\mathrm{Gal}_{\mathrm{Mod}}(R)| \in \{1, 2\}$, whereas $T_{\mathbb{F}_2}(2) \cong \mathbb{F}_2[x, y]/(x, y)^2$ of order $8$ exhibits a sharp singleton failure (`finite_ring_sharp_threshold_eight`, `#L6153`).
+4. **Positive Resolution and Complete Galois Lattices over PIDs, $\mathbb{Z}/n\mathbb{Z}$, and VNR Rings (Theorems 1.4--1.6)**: Over every principal ideal domain $R$, ${}^\perp(\mathcal{A}^\perp) = \mathrm{colim}(\mathcal{A})$ holds unconditionally and is closed under arbitrary products (`pid_colimitClosure_holds`, `#L7701`), with $\mathrm{Gal}_{\mathrm{Mod}}(R) \cong \prod_{[p]} \mathcal{L}$ and $\mathrm{Gal}_{\mathrm{SES}}(R) \cong \prod_{[p]} \mathcal{L}^{\mathrm{op}}$ (`pid_galoisLattice_orderIso`, `#L7865`), where the local Kaplansky--Ulm lattice $\mathcal{L}$ is a distributive, atomic, coatomic complete coframe that is neither a frame nor complemented (`localUlmLattice_structure`, `#L8050`). For every $n \ge 1$, colimit closure holds over $\mathbb{Z}/n\mathbb{Z}$ and $\mathrm{Gal}_{\mathrm{Mod}}(\mathbb{Z}/n\mathbb{Z})$ is Boolean of cardinality $2^{\sum_{p \mid n}(v_p(n) - 1)}$ (`zmod_galoisLattice_boolean`, `#L8761`). For every unital ring $R$, $|\mathrm{Gal}_{\mathrm{Mod}}(R)| = 1$ holds if and only if $R$ is von Neumann regular (`galoisLattice_trivial_iff_vonNeumannRegular`, `#L8824`).
+
+## Repository Layout
+
+- `Mathoverflow424900.lean` -- Complete, self-contained, `sorry`-free Lean 4 library proving all 22 main theorems.
+- `Challenge.lean`, `Solution.lean`, `comparator.json`, `scripts/verify-comparator.sh` -- Independent kernel verification harness for [`lean4lean` / `comparator`](https://github.com/leanprover/comparator).
+- `paper/mathoverflow_424900.tex`, `paper/mathoverflow_424900.pdf` -- Companion AMS LaTeX article with complete proofs and verification ledger.
+- `formalization.yaml` -- Machine-validated [Palomar Registry](https://submit.palomar-registry.org/) `v0.4` metadata record.
+- `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `docbuild/` -- Pinned `leanprover/lean4:v4.35.0-rc2` and Mathlib `v4.35.0-rc2` build and documentation configuration.
+- `scripts/check-lean-sources.py`, `scripts/validate-formalization.rb`, `test/validate_formalization_test.rb`, `.github/workflows/` -- Automated source hygiene, metadata validation, and CI workflows.
+
+## Building and Verification
+
+```bash
+lake exe cache get
+lake build
+python3 scripts/check-lean-sources.py
+bundle exec ruby scripts/validate-formalization.rb formalization.yaml
+bundle exec ruby -Itest test/validate_formalization_test.rb
+```
+
+To register or inspect metadata compatibility, visit <https://submit.palomar-registry.org/>.
+
+## Authors and License
+
+Authored by Shubham Milind Phal and Gemini (Google DeepMind). Released under the [Apache License 2.0](LICENSE).

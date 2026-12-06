@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow424900.balancedTensor_commRing_compat",
+    "Mathoverflow424900.tensorExact_iff_injective",
+    "Mathoverflow424900.tensorOrth_galoisConnection",
+    "Mathoverflow424900.hasSeparator_iff_regular_mem",
+    "Mathoverflow424900.colimitClosure_subset_galoisClosure",
+    "Mathoverflow424900.lenzing_factorization_colimitClosure",
+    "Mathoverflow424900.tensorExact_iff_charMod_lifting",
+    "Mathoverflow424900.galoisClosure_mod_tfae",
+    "Mathoverflow424900.galoisClosure_mod_purity_closures",
+    "Mathoverflow424900.galoisClosure_ses_omega_soa",
+    "Mathoverflow424900.dualInt_singleton_disproof",
+    "Mathoverflow424900.mathoverflow_424900",
+    "Mathoverflow424900.dualInt_pureClosure_strict_ssubset",
+    "Mathoverflow424900.galoisClosure_mod_non_closures",
+    "Mathoverflow424900.truncPoly_algEquiv_mvPolynomialQuot",
+    "Mathoverflow424900.truncPoly_colimitClosure_iff",
+    "Mathoverflow424900.finite_ring_sharp_threshold_eight",
+    "Mathoverflow424900.pid_colimitClosure_holds",
+    "Mathoverflow424900.pid_galoisLattice_orderIso",
+    "Mathoverflow424900.localUlmLattice_structure",
+    "Mathoverflow424900.zmod_galoisLattice_boolean",
+    "Mathoverflow424900.galoisLattice_trivial_iff_vonNeumannRegular"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

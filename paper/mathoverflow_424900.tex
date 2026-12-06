@@ -1,0 +1,1017 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{array,booktabs,longtable}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{xurl}
+
+\newcommand{\stmtname}{}
+\newcommand{\stmtnote}{}
+\newtheoremstyle{namedit}{\topsep}{\topsep}{\itshape}{}{\bfseries}{.}{0.5em}{\stmtname\ifx\stmtnote\empty\else\ \textnormal{(\stmtnote)}\fi}
+\newtheoremstyle{namedrm}{\topsep}{\topsep}{\normalfont}{}{\bfseries}{.}{0.5em}{\stmtname\ifx\stmtnote\empty\else\ \textnormal{(\stmtnote)}\fi}
+\theoremstyle{namedit}
+\newtheorem*{namedstmtinner}{\stmtname}
+\newenvironment{namedstmt}[2][]{\renewcommand{\stmtname}{#2}\def\stmtnote{#1}\begin{namedstmtinner}}{\end{namedstmtinner}}
+\theoremstyle{namedrm}
+\newtheorem*{namedrmkinner}{\stmtname}
+\newenvironment{namedrmk}[2][]{\renewcommand{\stmtname}{#2}\def\stmtnote{#1}\begin{namedrmkinner}}{\end{namedrmkinner}}
+
+\emergencystretch=3em
+\raggedbottom
+\allowdisplaybreaks[2]
+
+\title[The Tensor-Orthogonality Galois Connection]{The Tensor-Orthogonality Galois Connection Between Modules and Short Exact Sequences}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 16D40, 16E30, 06A15; Secondary 13C11, 16D90, 18E10, 06D22}
+\keywords{Galois connection, flat module, pure exact sequence, character module, filtered colimit, small-object argument, dual numbers, principal ideal domain, Ulm invariant, von Neumann regular ring}
+
+\begin{document}
+
+\begin{abstract}
+For an associative ring $R$ with unit, the tensor-exactness relation linking a right $R$-module $M$ and a short exact sequence $E : 0 \to A \to B \to C \to 0$ of left $R$-modules whenever $M \otimes_R E$ stays exact induces an antitone Galois connection $(\mathcal{A}^\perp, {}^\perp\mathcal{B})$ whose extremal closed classes are flat right modules and pure left short exact sequences. Every module class ${}^\perp(\mathcal{A}^\perp)$ contains the smallest replete full subcategory $\mathrm{colim}(\mathcal{A})$ extending $\mathcal{A}$ that is closed under small coproducts, small filtered colimits, and direct summands and possesses a generator. We prove that equality ${}^\perp(\mathcal{A}^\perp) = \mathrm{colim}(\mathcal{A})$ fails in general, beginning with a singleton class $\mathcal{A}_1 = \{\prod_p \mathbb{Z}_p\}$ of augmentation modules over the dual integers $\mathbb{Z}[\varepsilon]/(\varepsilon^2)$. Using Pontryagin character duality we show that $N \in {}^\perp(\mathcal{A}^\perp)$ holds if and only if $N^+$ is a direct summand of a product of character modules from $\mathcal{A} \cup \{R_R\}$, derive a two-out-of-three law along pure short exact sequences and a countable small-object description of the dual closure, strictly separate $\mathrm{colim}$, pure closure, and pure-extension closure while refuting closure under products and double duals, and classify the equality ${}^\perp(\mathcal{A}^\perp) = \mathrm{colim}(\mathcal{A})$ and the complete lattice of Galois-closed classes across truncated polynomial rings $k[x_1, \dots, x_d]/(x_1, \dots, x_d)^2$ (holds if and only if $d \le 1$), all finite rings of order at most $7$ (with sharp minimum counterexample order $8$), all principal ideal domains, all residue rings $\mathbb{Z}/n\mathbb{Z}$, and all von Neumann regular rings.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Problem formulation}
+
+Let $R$ be an associative ring with unit, let $\mathrm{Mod}\text{-}R$ denote the category of unital right $R$-modules, and let $R\text{-}\mathrm{Mod}$ denote the category of unital left $R$-modules. Write $\mathrm{SES}(R\text{-}\mathrm{Mod})$ for the collection of short exact sequences
+
+\begin{equation}\tag{1}
+E : 0 \longrightarrow A \xrightarrow{\;f\;} B \xrightarrow{\;g\;} C \longrightarrow 0
+\end{equation}
+
+in $R\text{-}\mathrm{Mod}$. Because $-\otimes_R-$ is right exact on both variables, the induced sequence of abelian groups
+
+\begin{equation}\tag{2}
+0 \longrightarrow M \otimes_R A \xrightarrow{\;M \otimes_R f\;} M \otimes_R B
+  \xrightarrow{\;M \otimes_R g\;} M \otimes_R C \longrightarrow 0
+\end{equation}
+
+is exact if and only if the abelian group homomorphism $M \otimes_R f : M \otimes_R A \to M \otimes_R B$ is injective; when this occurs we write $M \perp E$ and say that $M$ is \emph{tensor-orthogonal} (or \emph{tensor-exact}) relative to $E$. The binary relation $\perp$ defines an antitone Galois connection between classes $\mathcal{A} \subseteq \mathrm{Mod}\text{-}R$ and classes $\mathcal{B} \subseteq \mathrm{SES}(R\text{-}\mathrm{Mod})$ via
+
+\begin{equation}\tag{3}
+\begin{aligned}
+\mathcal{A}^\perp &= \{E \in \mathrm{SES}(R\text{-}\mathrm{Mod}) : M \perp E
+  \text{ for all } M \in \mathcal{A}\}, \\
+{}^\perp\mathcal{B} &= \{M \in \mathrm{Mod}\text{-}R : M \perp E
+  \text{ for all } E \in \mathcal{B}\}.
+\end{aligned}
+\end{equation}
+
+At the two extremes of the Galois connection sit the classical notions of flatness and purity: ${}^\perp\mathrm{SES}(R\text{-}\mathrm{Mod}) = {}^\perp(\emptyset^\perp) = \mathrm{Flat}\text{-}R$ is the class of flat right $R$-modules, whereas $(\mathrm{Mod}\text{-}R)^\perp = ({}^\perp\emptyset)^\perp = \mathrm{Pure}(R\text{-}\mathrm{Mod})$ is the class of pure short exact sequences of left $R$-modules in the sense of Cohn \cite{Coh59}.
+
+For any class $\mathcal{A} \subseteq \mathrm{Mod}\text{-}R$, the Galois closure ${}^\perp(\mathcal{A}^\perp)$ is a replete class of right $R$-modules that contains $\mathcal{A}$, contains every flat right $R$-module (and in particular the free generator $R_R$), and is closed under small coproducts, small filtered colimits, and direct summands. Conversely, by the Govorov--Lazard theorem \cite{Laz69}, every flat right $R$-module is a small filtered colimit of finite free right $R$-modules, so $\mathrm{Flat}\text{-}R$ is already the smallest replete full subcategory of $\mathrm{Mod}\text{-}R$ closed under small coproducts, small filtered colimits, and direct summands and containing a generator $G$ of $\mathrm{Mod}\text{-}R$. Writing $\mathrm{colim}(\mathcal{A})$ for the smallest replete full subcategory of $\mathrm{Mod}\text{-}R$ containing $\mathcal{A}$ that is closed under small coproducts, small filtered colimits, and direct summands and contains a generator, one always has the inclusion
+
+\begin{equation}\tag{4}
+\mathrm{Flat}\text{-}R \subseteq \mathrm{colim}(\mathcal{A})
+  \subseteq {}^\perp(\mathcal{A}^\perp),
+\qquad
+\mathrm{colim}(\emptyset) = {}^\perp(\emptyset^\perp) = \mathrm{Flat}\text{-}R.
+\end{equation}
+
+On June 17, 2022, Zhenhui Ding posed the problem \emph{A Galois connection arising from discussion concerning flat module and pure exact sequence} \cite{Din22} (following an earlier unanswered posting by the same author on Mathematics Stack Exchange, question 4441100, May 2, 2022), asking whether the converse inclusion holds unconditionally: for every unital ring $R$ and every class $\mathcal{A}$ of right $R$-modules, must ${}^\perp(\mathcal{A}^\perp)$ coincide with $\mathrm{colim}(\mathcal{A})$, and what structural description governs the Galois-closed pairs $(\mathcal{A}, \mathcal{B})$ with $\mathcal{A} = {}^\perp\mathcal{B}$ and $\mathcal{B} = \mathcal{A}^\perp$. Since $\mathrm{colim}(\mathcal{A})$ already contains $R_R$, and adding $R_R$ to $\mathcal{A}$ does not alter $\mathcal{A}^\perp$, the equality question is equivalent whether or not $\mathcal{A}$ itself contains a generator.
+
+\subsection{Summary of main results}
+
+We resolve Ding's question in the negative with an explicit singleton class of augmentation modules over the commutative ring of dual integers $\mathbb{Z}[\varepsilon]/(\varepsilon^2)$, characterize both Galois closures ${}^\perp(\mathcal{A}^\perp)$ and $({}^\perp\mathcal{B})^\perp$ over an arbitrary unital ring $R$, separate the resulting hierarchy of purity closures, and establish sharp positive and negative classifications together with complete lattice structure theorems across principal families of commutative and noncommutative rings.
+
+For a unital ring $R$, write $M^+ = \mathrm{Hom}_{\mathbb{Z}}(M, \mathbb{Q}/\mathbb{Z})$ for the Pontryagin character module (turning right $R$-modules into left $R$-modules and vice versa), write $\mathrm{pure}(\mathcal{A})$ for the smallest replete class extending $\mathcal{A}$ that contains a generator and is closed under small coproducts, small filtered colimits, direct summands, pure submodules, and pure quotients, and write $\mathrm{pureExt}(\mathcal{A})$ for the smallest replete class extending $\mathcal{A}$ with the same closure properties together with closure under pure extensions (so that $A, C \in \mathcal{C}$ implies $B \in \mathcal{C}$ for every pure right short exact sequence $0 \to A \to B \to C \to 0$). Let $\mathrm{Gal}_{\mathrm{Mod}}(R)$ and $\mathrm{Gal}_{\mathrm{SES}}(R)$ denote the complete lattices of Galois-closed classes of right $R$-modules and of left short exact sequences, ordered by inclusion, and say that \emph{colimit closure holds over $R$} if ${}^\perp(\mathcal{A}^\perp) = \mathrm{colim}(\mathcal{A})$ for every class $\mathcal{A} \subseteq \mathrm{Mod}\text{-}R$.
+
+\begin{namedstmt}[{General duality, purity hierarchy, and dual small-object closure}]{Theorem~1.1}
+Let $R$ be any unital ring (in a fixed universe $\mathcal{U}$).
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item The operators $(\mathcal{A}^\perp, {}^\perp\mathcal{B})$ form an antitone Galois connection inducing an order isomorphism $\mathrm{Gal}_{\mathrm{Mod}}(R) \cong \mathrm{Gal}_{\mathrm{SES}}(R)^{\mathrm{op}}$, with $\mathrm{colim}(\emptyset) = {}^\perp(\emptyset^\perp) = \mathrm{Flat}\text{-}R$ and $({}^\perp\emptyset)^\perp = \mathrm{Pure}(R\text{-}\mathrm{Mod})$. A replete class closed under coproducts and direct summands contains a categorical separator of $\mathrm{Mod}\text{-}R$ if and only if it contains $R_R$.
+\item For every $\mathcal{A} \subseteq \mathrm{Mod}\text{-}R$ and every finitely presented right $R$-module $V$, every morphism $u : V \to X$ with $X \in \mathrm{colim}(\mathcal{A})$ factors through a finite direct sum $P \in \mathrm{Add}_{\mathrm{fin}}(\mathcal{A} \cup \{R_R\})$; in particular $V \in \mathrm{colim}(\mathcal{A})$ if and only if $V$ is a direct summand of such a finite direct sum $P$.
+\item For every $M \in \mathrm{Mod}\text{-}R$ and $E \in \mathrm{SES}(R\text{-}\mathrm{Mod})$, one has $M \perp E$ if and only if every left $R$-linear map $A \to M^+$ extends along $f : A \to B$. Consequently, for every small class $\mathcal{A}$ and every $N \in \mathrm{Mod}\text{-}R$, the following are equivalent: (i) $N \in {}^\perp(\mathcal{A}^\perp)$; (ii) $N^+$ is a direct summand of $\prod_{i \in I} F_i^+$ with $F_i \in \mathcal{A} \cup \{R_R\}$; (iii) $N^+$ is a direct summand of $(\bigoplus_{i \in I} F_i)^+$ with $F_i \in \mathcal{A} \cup \{R_R\}$; (iv) $N^+$ is a direct summand of $E_0 \oplus \prod_{j \in K} F_j^+$ with $E_0$ injective and $F_j \in \mathcal{A}$.
+\item Every Galois closure ${}^\perp(\mathcal{A}^\perp)$ satisfies the full two-out-of-three property along pure right short exact sequences and reflects membership along double character modules ($N^{++} \in {}^\perp(\mathcal{A}^\perp)$ implies $N \in {}^\perp(\mathcal{A}^\perp)$), yielding the universal filtration
+\begin{equation}\tag{5}
+\mathrm{Flat}\text{-}R \subseteq \mathrm{colim}(\mathcal{A}) \subseteq \mathrm{pure}(\mathcal{A}) \subseteq \mathrm{pureExt}(\mathcal{A}) \subseteq {}^\perp(\mathcal{A}^\perp).
+\end{equation}
+\item On the dual side, for every $\mathcal{B} \subseteq \mathrm{SES}(R\text{-}\mathrm{Mod})$ write $\mathrm{soa}_\omega(\mathcal{B})$ for the smallest class containing $\mathcal{B}$ that is closed under isomorphic copies of short exact sequences, pushouts of monomorphisms, arbitrary coproducts, countable transfinite compositions of monomorphisms, left-factor cancellation ($f$ in the class whenever $g \circ f$ is), and small filtered colimits. Then $\mathrm{soa}_\omega(\mathcal{B}) \subseteq ({}^\perp\mathcal{B})^\perp$, and equality holds whenever $\mathcal{B}$ is small and every $(0 \to A \to B \to C \to 0) \in \mathcal{B}$ has $A$ finitely presented.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{namedstmt}[{Singleton disproof, pure-closure separation, and non-definability over the dual integers}]{Theorem~1.2}
+Let $R = \mathbb{Z}[\varepsilon]/(\varepsilon^2)$, and for each abelian group $A$ write $A_{\mathrm{aug}}$ for $A$ viewed as an $R$-module with $\varepsilon A = 0$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item Let $P = \prod_{p} \mathbb{Z}_p$ be the product of the rings of $p$-adic integers over all rational primes $p$, and set $\mathcal{A}_1 = \{P_{\mathrm{aug}}\}$. Then $\mathbb{Z}_{\mathrm{aug}}$ is finitely presented over $R$ and belongs to $\mathrm{pure}(\mathcal{A}_1) \subseteq {}^\perp(\mathcal{A}_1^\perp)$, yet $\mathbb{Z}_{\mathrm{aug}} \notin \mathrm{colim}(\mathcal{A}_1)$. Hence $\mathrm{colim}(\mathcal{A}_1) \subsetneq \mathrm{pure}(\mathcal{A}_1)$ and ${}^\perp(\mathcal{A}_1^\perp) \neq \mathrm{colim}(\mathcal{A}_1)$, resolving the question of \cite{Din22} in the negative (and likewise for the two-element generator-containing class $\{R_R, P_{\mathrm{aug}}\}$).
+\item For the countable family $\mathcal{A}_0 = \{(\mathbb{Z}_p)_{\mathrm{aug}} : p \text{ prime}\}$, one has $\mathrm{Flat}\text{-}R \subsetneq \mathrm{colim}(\mathcal{A}_0)$ and $\mathbb{Z}_{\mathrm{aug}} \in \mathrm{pureExt}(\mathcal{A}_0) \subseteq {}^\perp(\mathcal{A}_0^\perp)$, yet $\mathbb{Z}_{\mathrm{aug}} \notin \mathrm{pure}(\mathcal{A}_0)$. Thus $\mathrm{pure}(\mathcal{A}_0) \subsetneq \mathrm{pureExt}(\mathcal{A}_0)$ and ${}^\perp(\mathcal{A}_0^\perp) \neq \mathrm{pure}(\mathcal{A}_0)$.
+\item Galois-closed module classes over $R$ are in general not definable (not closed under products) and not closed under double character modules: (i) for $\mathcal{A}_{\mathbb{F}} = \{(\mathbb{F}_p)_{\mathrm{aug}} : p \text{ prime}\}$, the product $(\prod_p \mathbb{F}_p)_{\mathrm{aug}}$ lies outside ${}^\perp(\mathcal{A}_{\mathbb{F}}^\perp)$; (ii) for the Pr\"ufer $2$-group $\mathbb{Z}(2^\infty)$, the countable power $((\mathbb{Z}(2^\infty))_{\mathrm{aug}})^{\mathbb{N}}$ lies outside ${}^\perp(\{(\mathbb{Z}(2^\infty))_{\mathrm{aug}}\}^\perp)$; (iii) the direct sum $W = (\bigoplus_p \mathbb{F}_p)_{\mathrm{aug}}$ lies in ${}^\perp(\mathcal{A}_{\mathbb{F}}^\perp)$ whereas $W^{++} \notin {}^\perp(\mathcal{A}_{\mathbb{F}}^\perp)$; and (iv) even over $\mathbb{Z}$, Galois-closed classes fail closure under submodules, quotients, and general extensions, as $\mathbb{Z}/4\mathbb{Z} \notin {}^\perp(\{\mathbb{Z}/2\mathbb{Z}\}^\perp)$ and $\mathbb{Z}/2\mathbb{Z} \notin {}^\perp(\{\mathbb{Z}/4\mathbb{Z}\}^\perp)$.
+\end{enumerate}
+\end{namedstmt}
+
+The structural behavior of the closure operators on $\mathrm{Mod}\text{-}R$ is summarized in Table~1.
+
+\begin{table}[htbp]
+\centering
+\caption{Closure and separation properties of the module Galois closure ${}^\perp(\mathcal{A}^\perp)$.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+Operation or inclusion on $\mathcal{C} = {}^\perp(\mathcal{A}^\perp)$ & General ring $R$ & PID $R$ & Separating witness \\
+\midrule
+Contains $\mathrm{Flat}\text{-}R$ and generator $R_R$ & Always holds & Always holds & Theorem~1.1(1) \\
+Coproducts, filtered colimits, direct summands & Always closed & Always closed & Theorem~1.1(1) \\
+Pure submodules and pure quotients & Always closed & Always closed & Theorem~1.1(4) \\
+Pure extensions ($A, C \in \mathcal{C} \Rightarrow B \in \mathcal{C}$) & Always closed & Always closed & Theorem~1.1(4) \\
+Pure-injective reflection ($N^{++} \in \mathcal{C} \Rightarrow N \in \mathcal{C}$) & Always holds & Always holds & Theorem~1.1(4) \\
+$\mathrm{colim}(\mathcal{A}) = \mathrm{pure}(\mathcal{A})$ & Fails in general & Always holds & $\mathbb{Z}_{\mathrm{aug}}$ vs $\{\prod_p \mathbb{Z}_p\}$ \\
+$\mathrm{pure}(\mathcal{A}) = \mathrm{pureExt}(\mathcal{A})$ & Fails in general & Always holds & $\mathbb{Z}_{\mathrm{aug}}$ vs $\{\mathbb{Z}_p : p\}$ \\
+Arbitrary direct products $\prod_i M_i$ & Fails in general & Always closed & $\prod_p \mathbb{F}_p$ and $\mathbb{Z}(2^\infty)^{\mathbb{N}}$ \\
+Double dual preservation ($N \in \mathcal{C} \Rightarrow N^{++} \in \mathcal{C}$) & Fails in general & Always holds & $W = \bigoplus_p \mathbb{F}_p$ \\
+General submodules, quotients, extensions & Fails in general & Fails in general & $\mathbb{Z}/2\mathbb{Z}$ vs $\mathbb{Z}/4\mathbb{Z}$ over $\mathbb{Z}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{namedstmt}[{Truncated polynomial dichotomy and sharp minimum order $8$ for finite rings}]{Theorem~1.3}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For every field $k$ and every integer $d \ge 0$, let $T_k(d) = k \oplus k^d$ denote the trivial square-zero extension of $k$ by $k^d$, which is $k$-algebra isomorphic to $k[x_1, \dots, x_d]/(x_1, \dots, x_d)^2$. Colimit closure holds over $T_k(d)$ if and only if $d \le 1$. Moreover, $|\mathrm{Gal}_{\mathrm{Mod}}(T_k(0))| = 1$, $|\mathrm{Gal}_{\mathrm{Mod}}(T_k(1))| = 2$, and for every $d \ge 2$ there is a single module $M \in \mathrm{Mod}\text{-}T_k(d)$ with ${}^\perp(\{M\}^\perp) \neq \mathrm{colim}(\{M\})$.
+\item For every finite unital ring $R$ (not assumed commutative) with $|R| \le 7$, colimit closure holds over $R$ and $|\mathrm{Gal}_{\mathrm{Mod}}(R)| \in \{1, 2\}$. This cardinality bound is sharp: the finite commutative local ring $T_{\mathbb{F}_2}(2) \cong \mathbb{F}_2[x, y]/(x, y)^2$ has $|T_{\mathbb{F}_2}(2)| = 8$ and admits a singleton failure ${}^\perp(\{M\}^\perp) \neq \mathrm{colim}(\{M\})$.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{namedstmt}[{Positive resolution and complete Galois lattice classification over PIDs}]{Theorem~1.4}
+Let $R$ be any principal ideal domain, and let $\mathcal{P}(R)$ be the set of associate classes $[p]$ of irreducible elements $p \in R$. For each irreducible $p$ and each $R$-module $M$, define its Kaplansky height-gap spectrum and infinite-height socle predicate by
+\begin{equation}\tag{6}
+\Sigma_p(M) = \{k \ge 1 : \exists x \in M[p],\; x \in p^{k-1}M \setminus p^k M\},
+\qquad
+\Delta_p(M) \iff \exists x \in M[p] \setminus \{0\},\; x \in \bigcap_{n \ge 0} p^n M,
+\end{equation}
+where $M[p] = \{x \in M : px = 0\}$, and extend them to any class $\mathcal{A}$ by $\Sigma_p(\mathcal{A}) = \bigcup_{M \in \mathcal{A}} \Sigma_p(M)$ and $\Delta_p(\mathcal{A}) \iff (\exists M \in \mathcal{A},\; \Delta_p(M)) \lor (|\Sigma_p(\mathcal{A})| = \infty)$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For every class $\mathcal{A} \subseteq \mathrm{Mod}\text{-}R$, one has ${}^\perp(\mathcal{A}^\perp) = \mathrm{colim}(\mathcal{A})$. Explicitly, $N \in {}^\perp(\mathcal{A}^\perp)$ if and only if $\Sigma_p(N) \subseteq \Sigma_p(\mathcal{A})$ and $(\Delta_p(N) \Rightarrow \Delta_p(\mathcal{A}))$ for every irreducible $p \in R$. In particular, every Galois-closed module class over a PID is definable (closed under arbitrary direct products).
+\item Define the local Kaplansky--Ulm lattice
+\begin{equation}\tag{7}
+\mathcal{L} = \{(S, \delta) \in \mathcal{P}(\mathbb{Z}_{\ge 1}) \times \{0, 1\} : S \text{ infinite} \Rightarrow \delta = 1\},
+\end{equation}
+ordered componentwise by $S_1 \subseteq S_2$ and $\delta_1 \le \delta_2$. There are canonical complete-lattice order isomorphisms
+\begin{equation}\tag{8}
+\mathrm{Gal}_{\mathrm{Mod}}(R) \cong \prod_{[p] \in \mathcal{P}(R)} \mathcal{L}, \qquad \mathrm{Gal}_{\mathrm{SES}}(R) \cong \prod_{[p] \in \mathcal{P}(R)} \mathcal{L}^{\mathrm{op}},
+\end{equation}
+sending a profile $I = (S_{[p]}, \delta_{[p]})$ to $\mathcal{C}_I = \{M : \forall p,\; \Sigma_p(M) \subseteq S_{[p]} \text{ and } (\Delta_p(M) \Rightarrow \delta_{[p]} = 1)\}$, whose right orthogonal $\mathcal{C}_I^\perp$ consists precisely of those short exact sequences (1) such that, for every irreducible $p$, (a) $f(A) \cap p^k B = p^k f(A)$ for all $k \in S_{[p]}$ and (b) if $\delta_{[p]} = 1$, then every $c \in C$ with $p^k c = 0$ lifts to some $b \in B$ with $g(b) = c$ and $p^m b = 0$ for some $m \ge 0$.
+\item The factor lattice $\mathcal{L}$ is a distributive, atomic, coatomic complete coframe ($x \vee \bigwedge T = \bigwedge_{y \in T} (x \vee y)$) whose atoms are $(\{k\}, 0)$ for $k \ge 1$ together with $(\emptyset, 1)$ and whose coatoms are $(\mathbb{Z}_{\ge 1} \setminus \{k\}, 1)$ for $k \ge 1$, yet $\mathcal{L}$ is neither a frame ($(\emptyset, 1) \wedge \bigvee_{n \ge 1} (\{n\}, 0) = (\emptyset, 1) \neq (\emptyset, 0)$) nor a complemented lattice (as $(\emptyset, 1)$ has no complement).
+\end{enumerate}
+\end{namedstmt}
+
+\begin{namedstmt}[{Boolean Galois lattices over $\mathbb{Z}/n\mathbb{Z}$}]{Theorem~1.5}
+For every integer $n \ge 1$ with prime factorization $n = \prod_{p \mid n} p^{e_p}$, colimit closure holds over $\mathbb{Z}/n\mathbb{Z}$. Setting $r(n) = \sum_{p \mid n} (e_p - 1) = \Omega(n) - \omega(n)$ and $\Gamma(n) = \{(p, k) : p \mid n,\; 1 \le k \le e_p - 1\}$, there are order isomorphisms $\mathrm{Gal}_{\mathrm{Mod}}(\mathbb{Z}/n\mathbb{Z}) \cong \mathcal{P}(\Gamma(n))$ and $\mathrm{Gal}_{\mathrm{SES}}(\mathbb{Z}/n\mathbb{Z}) \cong \mathcal{P}(\Gamma(n))^{\mathrm{op}}$; in particular
+\end{namedstmt}
+
+\begin{equation}\tag{9}
+|\mathrm{Gal}_{\mathrm{Mod}}(\mathbb{Z}/n\mathbb{Z})|
+  = |\mathrm{Gal}_{\mathrm{SES}}(\mathbb{Z}/n\mathbb{Z})|
+  = 2^{\sum_{p \mid n} (e_p - 1)} = 2^{\Omega(n) - \omega(n)}.
+\end{equation}
+
+\begin{namedstmt}[{Characterization of trivial Galois lattices}]{Theorem~1.6}
+For every unital ring $R$ (not assumed commutative), the following five assertions are equivalent: (i) $|\mathrm{Gal}_{\mathrm{Mod}}(R)| = 1$; (ii) $|\mathrm{Gal}_{\mathrm{SES}}(R)| = 1$; (iii) every right $R$-module is flat; (iv) every left short exact sequence is pure; (v) $R$ is von Neumann regular ($a \in aRa$ for every $a \in R$). In particular, colimit closure holds automatically over every von Neumann regular ring.
+\end{namedstmt}
+
+Table~2 displays the dichotomy for colimit closure and the structure of $\mathrm{Gal}_{\mathrm{Mod}}(R)$ across the ring classes covered by Theorems~1.2--1.6 (including sample values of (9) such as $|\mathrm{Gal}_{\mathrm{Mod}}(\mathbb{Z}/n\mathbb{Z})| = 1, 2, 4, 2, 1, 8, 16$ for $n = 6, 12, 24, 18, 30, 72, 144$, respectively).
+
+\begin{table}[htbp]
+\centering
+\caption{Dichotomy for ${}^\perp(\mathcal{A}^\perp) = \mathrm{colim}(\mathcal{A})$ and exact structure of the Galois lattice $\mathrm{Gal}_{\mathrm{Mod}}(R)$.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}@{}}
+\toprule
+Ring family $R$ & Colimit closure & Lattice $\mathrm{Gal}_{\mathrm{Mod}}(R)$ & Cardinality \\
+\midrule
+Von Neumann regular (fields, $M_m(k)$, $\mathbb{Z}/n\mathbb{Z}$ squarefree) & Holds & Trivial one-point lattice & $1$ \\
+$T_k(1) \cong k[x]/(x^2)$ ($k$ any field) & Holds & Two-element chain $\mathbf{2}$ & $2$ \\
+$T_k(d) \cong k[x_1, \dots, x_d]/(x_1, \dots, x_d)^2$, $d \ge 2$ & Fails (singleton) & Non-colimit-generated & Infinite \\
+Any finite unital ring with $1 \le |R| \le 7$ & Holds & $\mathbf{1}$ or $\mathbf{2}$ & $1$ or $2$ \\
+$T_{\mathbb{F}_2}(2) \cong \mathbb{F}_2[x, y]/(x, y)^2$, $|R| = 8$ & Fails (singleton) & Sharp minimum finite failure & Infinite \\
+$\mathbb{Z}[\varepsilon]/(\varepsilon^2)$ & Fails (singleton) & $\mathrm{colim} \subsetneq \mathrm{pure} \subsetneq \mathrm{pureExt}$ & Infinite \\
+$\mathbb{Z}/n\mathbb{Z}$, $n = \prod_p p^{e_p} \ge 1$ & Holds & Boolean $\mathbf{2}^{\Omega(n) - \omega(n)}$ & $2^{\Omega(n) - \omega(n)}$ \\
+Discrete valuation ring ($|\mathcal{P}(R)| = 1$) & Holds & Distributive coframe $\mathcal{L}$ & $2^{\aleph_0}$ \\
+Principal ideal domain $R$ ($|\mathcal{P}(R)| \ge 1$) & Holds & $\prod_{[p] \in \mathcal{P}(R)} \mathcal{L}$ & $(2^{\aleph_0})^{|\mathcal{P}(R)|}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Relation to prior literature and formalization}
+
+The interplay between flatness, purity, and character duality goes back to Auslander's global dimension theory and characterization of von Neumann regular rings \cite{Aus55}, Cohn's equational criterion for pure submodules \cite{Coh59}, Chase's analysis of direct products of flat and torsionless modules \cite{Cha60}, Lambek's Pontryagin duality theorem identifying flat modules with modules having injective character modules \cite{Lam64}, Lazard's filtered-colimit presentation of flat modules \cite{Laz69}, and Warfield's structure theory of purity and pure-injectivity \cite{War69}. Relative homological algebra with respect to pure exact sequences was developed systematically by Sklyarenko \cite{Skl78}, Enochs and Jenda \cite{EJ00}, and Prest \cite{Pre09}, culminating in the existence of flat covers over all rings proved by Bican, El Bashir, and Enochs \cite{BBE01}.
+
+Three mechanisms from categorical and homological algebra connect directly to our theorems. First, Lenzing \cite{Len83} studied the closure of module classes under direct sums, filtered colimits, and direct summands via factorization of finitely presented modules; Theorem~1.1(2) makes this factorization explicit in our generator-containing setting, and Theorem~1.2(1) exploits it against Chase-type $p$-adic rigidity of $\prod_p \mathbb{Z}_p$ (see also \cite{Fuc15} for slender and cotorsion-type abelian group phenomena). Second, Holm and J\o rgensen \cite{HJ09} analyzed purity closures induced by duality pairs $(M, M^+)$; Theorem~1.1(3)--(4) identifies ${}^\perp(\mathcal{A}^\perp)$ with the preimage of $\mathrm{Prod}(\mathcal{A}^+ \cup \{R_R^+\})$ under Pontryagin duality and derives its pure two-out-of-three law, while Theorem~1.2(2)--(3) shows that neither $\mathrm{pure}(\mathcal{A})$ nor definable closure matches ${}^\perp(\mathcal{A}^\perp)$ in general. Third, on the dual side of left short exact sequences, Theorem~1.1(5) adapts Quillen's countable small-object argument \cite{Qui67} in the locally finitely presentable category $R\text{-}\mathrm{Mod}$ \cite{AR94} to describe $({}^\perp\mathcal{B})^\perp$ for sets of sequences with finitely presented left term.
+
+All definitions and theorems of this paper have been formally verified in the Lean 4 theorem prover using the Mathlib library, without additional axioms beyond propositional extensionality, classical choice, and quotient soundness. Table~3 records the correspondence between the results in Sections~2--5 and the public declarations in \texttt{Mathoverflow424900.\allowbreak{}lean}.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.49\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}@{}}
+\caption{Formalization map between public declarations in \texttt{Mathoverflow424900.\allowbreak{}lean} and the results of this paper.}\\
+\toprule
+Declaration in \texttt{Mathoverflow424900.\allowbreak{}lean} & Paper reference and content \\
+\midrule
+\endfirsthead
+\toprule
+Declaration in \texttt{Mathoverflow424900.\allowbreak{}lean} & Paper reference and content \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{BalancedTensor} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L124}) & Section~2.1, balanced tensor group $M \otimes_R N$ \\
+\texttt{LeftShortExact} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L168}) & Eq. (1), left short exact sequences $\mathrm{SES}(R\text{-}\mathrm{Mod})$ \\
+\texttt{TensorExact} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L192}) & Eq. (2), tensor-orthogonality relation $M \perp E$ \\
+\texttt{colimitClosure} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L248}) & Eq. (4), colimit closure $\mathrm{colim}(\mathcal{A})$ \\
+\texttt{GaloisClosedMod} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L260}) & Section~1.2, complete lattice $\mathrm{Gal}_{\mathrm{Mod}}(R)$ \\
+\texttt{balancedTensor\_\allowbreak{}commRing\_\allowbreak{}compat} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L466}) & Proposition~2.1, commutative tensor compatibility \\
+\texttt{tensorExact\_\allowbreak{}iff\_\allowbreak{}injective} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L501}) & Proposition~2.1, injectivity criterion for $M \perp E$ \\
+\texttt{tensorOrth\_\allowbreak{}galoisConnection} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L611}) & Theorem~1.1(1) and Proposition~2.2, Galois connection \\
+\texttt{hasSeparator\_\allowbreak{}iff\_\allowbreak{}regular\_\allowbreak{}mem} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L810}) & Theorem~1.1(1) and Lemma~2.3, separator equivalence \\
+\texttt{colimitClosure\_\allowbreak{}subset\_\allowbreak{}galoisClosure} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L1390}) & Eq. (4) and Proposition~2.4, Lazard lower bound \\
+\texttt{lenzing\_\allowbreak{}factorization\_\allowbreak{}colimitClosure} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L1557}) & Theorem~1.1(2) and Proposition~2.5, Lenzing criterion \\
+\texttt{pureClosure} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L1785}) & Eq. (5), pure closure $\mathrm{pure}(\mathcal{A})$ \\
+\texttt{pureExtClosure} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L1797}) & Eq. (5), pure-extension closure $\mathrm{pureExt}(\mathcal{A})$ \\
+\texttt{omegaSOAClosure} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L1828}) & Section~2.4, countable small-object closure $\mathrm{soa}_\omega$ \\
+\texttt{tensorExact\_\allowbreak{}iff\_\allowbreak{}charMod\_\allowbreak{}lifting} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L2044}) & Theorem~1.1(3) and Lemma~2.6, Pontryagin lifting \\
+\texttt{galoisClosure\_\allowbreak{}mod\_\allowbreak{}tfae} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L2140}) & Theorem~1.1(3) and Theorem~2.7, character-product TFAE \\
+\texttt{galoisClosure\_\allowbreak{}mod\_\allowbreak{}purity\_\allowbreak{}closures} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L2413}) & Theorem~1.1(4) and Corollary~2.8, pure two-out-of-three \\
+\texttt{galoisClosure\_\allowbreak{}ses\_\allowbreak{}omega\_\allowbreak{}soa} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L2769}) & Theorem~1.1(5) and Theorem~2.9, dual small-object closure \\
+\texttt{dualInt\_\allowbreak{}singleton\_\allowbreak{}disproof} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L3291}) & Theorem~1.2(1) and Theorem~3.2, singleton disproof \\
+\texttt{mathoverflow\_\allowbreak{}424900} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L3368}) & Corollary~3.3, unconditional negative resolution \\
+\texttt{dualInt\_\allowbreak{}pureClosure\_\allowbreak{}strict\_\allowbreak{}ssubset} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L3848}) & Theorem~1.2(2) and Theorem~3.5, $\mathrm{pure} \subsetneq \mathrm{pureExt}$ \\
+\texttt{galoisClosure\_\allowbreak{}mod\_\allowbreak{}non\_\allowbreak{}closures} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L4194}) & Theorem~1.2(3) and Theorem~3.6, product and dual failures \\
+\texttt{truncPoly\_\allowbreak{}algEquiv\_\allowbreak{}mvPolynomialQuot} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L4565}) & Lemma~4.1, isomorphism $T_k(d) \cong k[x_1, \dots, x_d]/\mathfrak{m}^2$ \\
+\texttt{truncPoly\_\allowbreak{}colimitClosure\_\allowbreak{}iff} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L5615}) & Theorem~1.3(1) and Theorem~4.4, sharp $d \le 1$ dichotomy \\
+\texttt{finite\_\allowbreak{}ring\_\allowbreak{}sharp\_\allowbreak{}threshold\_\allowbreak{}eight} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L6153}) & Theorem~1.3(2) and Theorem~4.5, sharp threshold $|R| = 8$ \\
+\texttt{LocalUlmLattice} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L6275}) & Eq. (7), local Kaplansky--Ulm lattice $\mathcal{L}$ \\
+\texttt{pid\_\allowbreak{}colimitClosure\_\allowbreak{}holds} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L7701}) & Theorem~1.4(1) and Theorem~5.2, PID positive resolution \\
+\texttt{pid\_\allowbreak{}galoisLattice\_\allowbreak{}orderIso} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L7865}) & Theorem~1.4(2) and Theorem~5.3, PID lattice isomorphism \\
+\texttt{localUlmLattice\_\allowbreak{}structure} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L8050}) & Theorem~1.4(3) and Proposition~5.4, coframe structure of $\mathcal{L}$ \\
+\texttt{zmod\_\allowbreak{}galoisLattice\_\allowbreak{}boolean} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L8761}) & Theorem~1.5 and Theorem~5.5, $\mathbb{Z}/n\mathbb{Z}$ Boolean lattice \\
+\texttt{galoisLattice\_\allowbreak{}trivial\_\allowbreak{}iff\_\allowbreak{}vonNeumannRegular} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L8824}) & Theorem~1.6 and Theorem~5.6, von Neumann regular criterion \\
+\end{longtable}}
+
+\section{The Tensor-Orthogonality Galois Connection, Purity Closures, and Small-Object Argument}
+
+Throughout this section $R$ denotes an arbitrary associative ring with unit in a fixed universe $\mathcal{U}$; right $R$-modules are identified with left modules over the opposite ring $R^{\mathrm{op}}$.
+
+\subsection{Balanced tensor product, Galois connection, and separators}
+
+For a right $R$-module $M$ and a left $R$-module $N$, the \emph{balanced tensor product} is the quotient abelian group
+
+\begin{equation}\tag{10}
+M \otimes_R N = (M \otimes_{\mathbb{Z}} N) / H_R(M, N),
+\qquad
+H_R(M, N) = \langle mr \otimes_{\mathbb{Z}} n - m \otimes_{\mathbb{Z}} rn :
+  r \in R,\; m \in M,\; n \in N \rangle_{\mathbb{Z}},
+\end{equation}
+
+with universal $R$-balanced biadditive pairing $(m, n) \mapsto m \otimes_R n$ (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L116}, \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L124}, \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L129}). Every left $R$-linear map $f : A \to B$ induces a group homomorphism $M \otimes_R f : M \otimes_R A \to M \otimes_R B$ with $(M \otimes_R f)(m \otimes_R a) = m \otimes_R f(a)$, and every right $R$-linear map $h : M_1 \to M_2$ induces $h \otimes_R N : M_1 \otimes_R N \to M_2 \otimes_R N$ with $(h \otimes_R N)(m \otimes_R n) = h(m) \otimes_R n$ (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L135}, \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L152}). The regular module gives canonical group isomorphisms $R_R \otimes_R N \cong N$ via $r \otimes_R n \mapsto rn$ and $M \otimes_R {}_R R \cong M$ via $m \otimes_R r \mapsto mr$.
+
+\begin{namedstmt}[{Right exactness and commutative compatibility; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L466}, \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L501}}]{Proposition~2.1}
+Let $R$ be a unital ring, let $M \in \mathrm{Mod}\text{-}R$, and let $E : 0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$ lie in $\mathrm{SES}(R\text{-}\mathrm{Mod})$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item The sequence $M \otimes_R A \xrightarrow{M \otimes_R f} M \otimes_R B \xrightarrow{M \otimes_R g} M \otimes_R C \to 0$ is always exact, so (2) is exact ($M \perp E$) if and only if $M \otimes_R f$ is injective.
+\item If $R$ is commutative and any $R$-module $M$ is viewed in $\mathrm{Mod}\text{-}R$ via $mr = rm$ (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L269}), then $M \otimes_R A$ agrees naturally with the standard commutative tensor product over $R$, and $M \in \mathrm{Flat}\text{-}R$ if and only if $M$ is flat as a commutative $R$-module.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+For (1), surjectivity of $M \otimes_R g$ is immediate because $g$ is surjective and pure tensors generate $M \otimes_R C$. Since $g \circ f = 0$, the subgroup $K = \mathrm{im}(M \otimes_R f)$ lies in $\ker(M \otimes_R g)$, so $M \otimes_R g$ descends to $\bar{g} : (M \otimes_R B)/K \to M \otimes_R C$. Conversely, for each $m \in M$ and $c \in C$, pick $b \in B$ with $g(b) = c$ and set $\psi(m, c) = m \otimes_R b + K$. If $g(b') = c$, then $b - b' = f(a)$ for some $a \in A$, so $m \otimes_R b - m \otimes_R b' = (M \otimes_R f)(m \otimes_R a) \in K$; hence $\psi$ is well-defined, biadditive, and $R$-balanced, yielding $\bar{\psi} : M \otimes_R C \to (M \otimes_R B)/K$ with $\bar{\psi} \circ \bar{g} = \mathrm{id}$. Thus $\ker(M \otimes_R g) = K$, so (2) is exact if and only if $M \otimes_R f$ is injective.
+
+For (2), when $R$ is commutative the universal properties of the balanced quotient (10) and of the commutative $R$-module tensor product furnish mutually inverse additive maps $m \otimes_R a \leftrightarrow m \otimes a$ intertwining $M \otimes_R f$ and $\mathrm{id}_M \otimes f$ for every $R$-linear map $f : A \to B$. Since every injective map $f : A \to B$ sits in $0 \to A \xrightarrow{f} B \to B/f(A) \to 0$, injectivity of $M \otimes_R f$ for all $E$ is equivalent to preservation of injective $R$-linear maps by $M \otimes -$, which characterizes flatness.
+\end{proof}
+
+\begin{namedstmt}[{Galois connection and extremal closures; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L611}}]{Proposition~2.2}
+For every unital ring $R$, the maps $\mathcal{A} \mapsto \mathcal{A}^\perp$ and $\mathcal{B} \mapsto {}^\perp\mathcal{B}$ define an antitone Galois connection between $\mathcal{P}(\mathrm{Mod}\text{-}R)$ and $\mathcal{P}(\mathrm{SES}(R\text{-}\mathrm{Mod}))^{\mathrm{op}}$, inducing a complete-lattice order isomorphism $\mathrm{Gal}_{\mathrm{Mod}}(R) \cong \mathrm{Gal}_{\mathrm{SES}}(R)^{\mathrm{op}}$ with $\mathcal{C}_1 \wedge \mathcal{C}_2 = \mathcal{C}_1 \cap \mathcal{C}_2$ and $\bigvee_i \mathcal{C}_i = {}^\perp((\bigcup_i \mathcal{C}_i)^\perp)$. Furthermore, ${}^\perp\mathrm{SES}(R\text{-}\mathrm{Mod}) = {}^\perp(\emptyset^\perp) = \mathrm{Flat}\text{-}R$ and $(\mathrm{Mod}\text{-}R)^\perp = ({}^\perp\emptyset)^\perp = \mathrm{Pure}(R\text{-}\mathrm{Mod})$.
+\end{namedstmt}
+
+\begin{proof}
+For any $\mathcal{A}$ and $\mathcal{B}$, both $\mathcal{B} \subseteq \mathcal{A}^\perp$ and $\mathcal{A} \subseteq {}^\perp\mathcal{B}$ unfold to $\forall M \in \mathcal{A},\; \forall E \in \mathcal{B},\; M \perp E$. Hence $\mathcal{A} \subseteq {}^\perp(\mathcal{A}^\perp)$, $\mathcal{B} \subseteq ({}^\perp\mathcal{B})^\perp$, and the triple-orthogonal identities $({}^\perp(\mathcal{A}^\perp))^\perp = \mathcal{A}^\perp$ and ${}^\perp(({}^\perp\mathcal{B})^\perp) = {}^\perp\mathcal{B}$ hold. Restricting to fixed points yields the mutually inverse antitone bijections $\mathcal{A} \mapsto \mathcal{A}^\perp$ and $\mathcal{B} \mapsto {}^\perp\mathcal{B}$ between $\mathrm{Gal}_{\mathrm{Mod}}(R)$ and $\mathrm{Gal}_{\mathrm{SES}}(R)$, where arbitrary intersections of fixed points stay fixed and define complete-lattice meets. Finally, $\emptyset^\perp = \mathrm{SES}(R\text{-}\mathrm{Mod})$ and ${}^\perp\emptyset = \mathrm{Mod}\text{-}R$, whose left and right orthogonals are $\mathrm{Flat}\text{-}R$ (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L210}) and $\mathrm{Pure}(R\text{-}\mathrm{Mod})$ (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L216}) by definition.
+\end{proof}
+
+\begin{namedstmt}[{Separators and $R_R$; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L810}}]{Lemma~2.3}
+For every categorical separator $G$ of $\mathrm{Mod}\text{-}R$, there exists an integer $m \ge 0$ such that $R_R$ is a direct summand of $G^m$. Consequently, a replete class $\mathcal{C} \subseteq \mathrm{Mod}\text{-}R$ closed under small coproducts and direct summands contains a separator if and only if $R_R \in \mathcal{C}$. Moreover, $\mathrm{colim}(\mathcal{A})$ is the least replete class containing $\mathcal{A}$ that is closed under small coproducts, small filtered colimits, and direct summands and contains a separator.
+\end{namedstmt}
+
+\begin{proof}
+Let $G$ be a separator of $\mathrm{Mod}\text{-}R$ and form the right ideal
+
+\[
+I = \sum_{\varphi \in \mathrm{Hom}_R(G, R_R)} \mathrm{im}(\varphi) \subseteq R_R.
+\]
+
+Suppose $1 \notin I$, so the canonical projection $\pi : R_R \to R_R/I$ is nonzero. Since $G$ is a separator, there exists $\alpha : G \to R_R$ with $\pi \circ \alpha \neq 0 = 0 \circ \alpha$, contradicting $\mathrm{im}(\alpha) \subseteq I = \ker(\pi)$. Therefore $1 \in I$, giving an integer $m \ge 0$, morphisms $\varphi_1, \dots, \varphi_m \in \mathrm{Hom}_R(G, R_R)$, and elements $g_1, \dots, g_m \in G$ with $\sum_{j=1}^m \varphi_j(g_j) = 1$. Define $s : R_R \to G^m$ by $s(r) = (g_1 r, \dots, g_m r)$ and $p : G^m \to R_R$ by $p(x_1, \dots, x_m) = \sum_{j=1}^m \varphi_j(x_j)$; both are right $R$-linear and $p(s(r)) = \sum_{j=1}^m \varphi_j(g_j) r = r$, so $R_R$ is a direct summand of $G^m$. Conversely, $R_R$ is itself a separator because any two distinct morphisms $u, v : X \to Y$ disagree at some $x \in X$ and hence disagree after precomposition with $r \mapsto xr : R_R \to X$. Since $G^m \cong \bigoplus_{j=1}^m G$, any replete class $\mathcal{C}$ closed under coproducts and direct summands contains a separator if and only if $R_R \in \mathcal{C}$. The closure assertion for $\mathrm{colim}(\mathcal{A})$ follows by taking the intersection of all such classes containing $\mathcal{A}$ and using $R_R$ as the common witness for the separator axiom.
+\end{proof}
+
+\subsection{Lazard flatness and Lenzing finite-presentation factorization}
+
+\begin{namedstmt}[{Universal lower bound; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L1390}}]{Proposition~2.4}
+For every unital ring $R$ and every $\mathcal{A} \subseteq \mathrm{Mod}\text{-}R$, the inclusions and equality (4) hold: $\mathrm{Flat}\text{-}R \subseteq \mathrm{colim}(\mathcal{A}) \subseteq {}^\perp(\mathcal{A}^\perp)$ and $\mathrm{colim}(\emptyset) = {}^\perp(\emptyset^\perp) = \mathrm{Flat}\text{-}R$.
+\end{namedstmt}
+
+\begin{proof}
+We first verify that $\mathcal{C} = {}^\perp(\mathcal{A}^\perp)$ contains $\mathcal{A}$ and satisfies the five axioms defining $\mathrm{colim}(\mathcal{A})$. Containment $\mathcal{A} \subseteq \mathcal{C}$ is immediate, and $R_R \in \mathcal{C}$ because $R_R \otimes_R f$ is conjugate to the injective map $f$. Repleteness is immediate from naturality of $-\otimes_R f$. If $i : N \to M$ and $r : M \to N$ satisfy $r \circ i = \mathrm{id}_N$, then $(r \otimes_R B) \circ (M \otimes_R f) \circ (i \otimes_R A) = N \otimes_R f$ and $(r \otimes_R A) \circ (i \otimes_R A) = \mathrm{id}$, so injectivity of $M \otimes_R f$ forces injectivity of $N \otimes_R f$. For a small coproduct $M = \bigoplus_{i \in I} F_i$, the universal property produces an additive isomorphism $(\bigoplus_i F_i) \otimes_R X \cong \bigoplus_i (F_i \otimes_R X)$ natural in $X$, so injectivity of each $F_i \otimes_R f$ implies injectivity of $M \otimes_R f$. For a filtered diagram $D : J \to \mathrm{Mod}\text{-}R$ with colimit $M = \varinjlim_{j \in J} D(j)$ and cone maps $\iota_j : D(j) \to M$, every element $z \in M \otimes_R A$ is a finite sum $\sum_{t=1}^s \iota_{j_t}(m_t) \otimes_R a_t$; choosing a common upper bound $j \in J$ writes $z = (\iota_j \otimes_R A)(z_0)$ for some $z_0 \in D(j) \otimes_R A$. If $(M \otimes_R f)(z) = 0$, then $(D(j) \otimes_R f)(z_0)$ maps to $0$ in $\varinjlim_{j'} (D(j') \otimes_R B) \cong M \otimes_R B$, so filtering in $J$ yields a morphism $\alpha : j \to j'$ with $(D(j') \otimes_R f)((D(\alpha) \otimes_R A)(z_0)) = 0$. Since $D(j') \in \mathcal{C}$, injectivity of $D(j') \otimes_R f$ gives $(D(\alpha) \otimes_R A)(z_0) = 0$, whence $z = (\iota_{j'} \otimes_R A)((D(\alpha) \otimes_R A)(z_0)) = 0$. Thus $\mathrm{colim}(\mathcal{A}) \subseteq {}^\perp(\mathcal{A}^\perp)$.
+
+Next let $M \in \mathrm{Flat}\text{-}R$; we show $M \in \mathrm{colim}(\mathcal{A})$ by realizing $M$ as a small filtered colimit of finite free right $R$-modules following Lazard \cite{Laz69}. Let $\mathcal{J}_M$ be the small category whose objects are pairs $(n, h)$ with $n \ge 0$ and $h : R_R^n \to M$, and whose morphisms $(n, h) \to (n', h')$ are right $R$-linear maps $\sigma : R_R^n \to R_R^{n'}$ satisfying $h' \circ \sigma = h$. We check that $\mathcal{J}_M$ is filtered:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+
+\item $\mathcal{J}_M$ is nonempty via $(0, 0)$, and any two objects $(n_1, h_1)$, $(n_2, h_2)$ map to $(n_1 + n_2, (h_1, h_2))$ via the coproduct inclusions.
+
+\item Given an object $(n, h)$ and an element $u = (r_1, \dots, r_n) \in \ker(h)$, form the left ideal $L = \sum_{s=1}^n R r_s$ with inclusion $\iota : L \hookrightarrow {}_R R$ and surjection $\mu : {}_R R^n \to L$, $\mu(e_s) = r_s$, and set $K = \ker(\mu) \subseteq {}_R R^n$. Under $M \otimes_R R \cong M$, $(M \otimes_R \iota)(\sum_{s=1}^n h(e_s) \otimes_R r_s)$ equals $\sum_{s=1}^n h(e_s) r_s = h(u) = 0$; flatness of $M$ makes $M \otimes_R \iota$ injective, so $\sum_{s=1}^n h(e_s) \otimes_R r_s = 0$ in $M \otimes_R L$. By right exactness (Proposition~2.1(1)) applied to $0 \to K \to R^n \xrightarrow{\mu} L \to 0$, the element $\sum_{s=1}^n h(e_s) \otimes_R e_s \in M \otimes_R R^n \cong M^n$ lies in the image of $M \otimes_R K$, giving an integer $q \ge 0$, elements $y_1, \dots, y_q \in M$, and vectors $c_t = (c_{t1}, \dots, c_{tn}) \in K$ ($1 \le t \le q$) with $\sum_{s=1}^n c_{ts} r_s = 0$ and $h(e_s) = \sum_{t=1}^q y_t c_{ts}$ for $1 \le s \le n$. Defining $h' : R_R^q \to M$ by $h'(e'_t) = y_t$ and $\sigma : R_R^n \to R_R^q$ by $\sigma(e_s) = \sum_{t=1}^q e'_t c_{ts}$ yields a morphism $\sigma : (n, h) \to (q, h')$ in $\mathcal{J}_M$ with $\sigma(u) = 0$.
+
+\item Given parallel morphisms $\sigma_1, \sigma_2 : (n, h) \to (n', h')$, the columns $u_s = (\sigma_1 - \sigma_2)(e_s)$ for $1 \le s \le n$ all lie in $\ker(h')$. Iterating step (2) $n$ times produces a morphism $\tau : (n', h') \to (n'', h'')$ in $\mathcal{J}_M$ killing every $u_s$, so $\tau \circ \sigma_1 = \tau \circ \sigma_2$.
+
+\end{enumerate}
+
+Now the forgetful diagram $D : \mathcal{J}_M \to \mathrm{Mod}\text{-}R$, $D(n, h) = R_R^n$, carries the tautological cocone $h : D(n, h) \to M$. The induced map $\Phi : \varinjlim D \to M$ is surjective because each $x \in M$ is hit by $(1, r \mapsto xr)$, and injective because any representative $u \in R_R^n$ with $h(u) = 0$ is killed by some $\sigma : (n, h) \to (q, h')$ from step (2). Since $R_R \in \mathrm{colim}(\mathcal{A})$ by Lemma~2.3 and $\mathrm{colim}(\mathcal{A})$ is closed under finite coproducts, filtered colimits, and isomorphisms, we obtain $M \in \mathrm{colim}(\mathcal{A})$. Setting $\mathcal{A} = \emptyset$ and using Proposition~2.2 gives $\mathrm{colim}(\emptyset) = \mathrm{Flat}\text{-}R = {}^\perp(\emptyset^\perp)$.
+\end{proof}
+
+For a class $\mathcal{A} \subseteq \mathrm{Mod}\text{-}R$, write $\mathrm{Add}_{\mathrm{fin}}( \mathcal{A})$ (\texttt{AddGen} at \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L253}) for the class of right $R$-modules isomorphic to $R_R^b \oplus \bigoplus_{k=1}^a F_k$ with integers $a, b \ge 0$ and $F_1, \dots, F_a \in \mathcal{A}$.
+
+\begin{namedstmt}[{Lenzing factorization criterion \cite{Len83}; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L1557}}]{Proposition~2.5}
+Let $R$ be a unital ring and $\mathcal{A} \subseteq \mathrm{Mod}\text{-}R$. Define
+\begin{equation}\tag{11}
+\begin{aligned}
+\mathcal{C}_{\mathrm{fac}}(\mathcal{A}) = \bigl\{X \in \mathrm{Mod}\text{-}R :{}
+  &\text{every } u : V \to X \text{ with } V \text{ finitely presented} \\
+  &\text{factors through } \mathrm{Add}_{\mathrm{fin}}(\mathcal{A})\bigr\}.
+\end{aligned}
+\end{equation}
+Then $\mathrm{colim}(\mathcal{A}) \subseteq \mathcal{C}_{\mathrm{fac}}(\mathcal{A})$. In particular, a finitely presented module $V \in \mathrm{Mod}\text{-}R$ belongs to $\mathrm{colim}(\mathcal{A})$ if and only if $V$ is a direct summand of some $P \in \mathrm{Add}_{\mathrm{fin}}(\mathcal{A})$.
+\end{namedstmt}
+
+\begin{proof}
+It suffices to verify that $\mathcal{C}_{\mathrm{fac}}(\mathcal{A})$ contains $\mathcal{A}$ and $R_R$ and is closed under isomorphisms, direct summands, small coproducts, and small filtered colimits. Each $M \in \mathcal{A}$ (respectively $R_R$) belongs to $\mathrm{Add}_{\mathrm{fin}}(\mathcal{A})$, so $u : V \to M$ factors trivially through $\mathrm{id}_M$. Closure under isomorphisms is immediate, and if $i : N \to M$, $r : M \to N$ satisfy $r \circ i = \mathrm{id}_N$ with $M \in \mathcal{C}_{\mathrm{fac}}(\mathcal{A})$, factoring $i \circ u = w \circ v$ through $P \in \mathrm{Add}_{\mathrm{fin}}(\mathcal{A})$ gives $u = (r \circ w) \circ v$. Note also that $\mathrm{Add}_{\mathrm{fin}}(\mathcal{A})$ is closed under finite direct sums.
+
+For a small coproduct $X = \bigoplus_{i \in I} X_i$ with each $X_i \in \mathcal{C}_{\mathrm{fac}}(\mathcal{A})$, any finitely generated $V$ maps via $u : V \to X$ into a finite sub-coproduct $\bigoplus_{i \in S} X_i$ ($S \subseteq I$ finite, containing the supports of a finite generating set of $V$). For each $i \in S$, factor the coordinate map $u_i : V \to X_i$ as $w_i \circ v_i$ through $P_i \in \mathrm{Add}_{\mathrm{fin}}(\mathcal{A})$; then $P = \bigoplus_{i \in S} P_i \in \mathrm{Add}_{\mathrm{fin}}(\mathcal{A})$ and $u = (\sum_{i \in S} \iota_i \circ w_i \circ \pi_i) \circ (v_i)_{i \in S}$.
+
+For a small filtered colimit $X = \varinjlim_{j \in J} D(j)$ with each $D(j) \in \mathcal{C}_{\mathrm{fac}}(\mathcal{A})$ and $V$ finitely presented, fix an exact presentation $R_R^m \xrightarrow{\rho} R_R^n \xrightarrow{q} V \to 0$. For each basis vector $e_s$ of $R_R^n$, choose $j_s \in J$ and $y_s \in D(j_s)$ representing $u(q(e_s))$; passing to an upper bound $j_0 \in J$ defines $\tilde{u} : R_R^n \to D(j_0)$ with $\iota_{j_0} \circ \tilde{u} = u \circ q$. For each basis vector $e'_t$ of $R_R^m$, the image $\tilde{u}(\rho(e'_t))$ dies in $X$, so filtering yields a single morphism $\alpha : j_0 \to j_1$ killing all $m$ elements $(D(\alpha) \circ \tilde{u})(\rho(e'_t))$. Hence $D(\alpha) \circ \tilde{u}$ descends along $q$ to $u_1 : V \to D(j_1)$ with $\iota_{j_1} \circ u_1 = u$. Factoring $u_1 = w_1 \circ v$ through $P \in \mathrm{Add}_{\mathrm{fin}}(\mathcal{A})$ yields $u = (\iota_{j_1} \circ w_1) \circ v$.
+
+Finally, if $V$ is finitely presented and $V \in \mathrm{colim}(\mathcal{A})$, factoring $\mathrm{id}_V = w \circ v$ through $P \in \mathrm{Add}_{\mathrm{fin}}(\mathcal{A})$ exhibits $V$ as a direct summand of $P$; conversely every $P \in \mathrm{Add}_{\mathrm{fin}}(\mathcal{A})$ lies in $\mathrm{colim}(\mathcal{A})$ and $\mathrm{colim}(\mathcal{A})$ is closed under direct summands.
+\end{proof}
+
+\subsection{Pontryagin character duality and the pure two-out-of-three law}
+
+Identify $\mathbb{Q}/\mathbb{Z}$ with the divisible abelian group of rational numbers modulo $1$. Because $\mathbb{Q}/\mathbb{Z}$ is divisible, Baer's criterion shows that $\mathbb{Q}/\mathbb{Z}$ is an injective $\mathbb{Z}$-module; moreover, $\mathbb{Q}/\mathbb{Z}$ is an injective cogenerator of $\mathrm{Ab}$: for every abelian group $G$ and every nonzero $g \in G$, extending the homomorphism $\mathbb{Z}g \to \mathbb{Q}/\mathbb{Z}$ sending $g$ to $\frac{1}{m} + \mathbb{Z}$ (if $g$ has finite order $m \ge 2$) or to $\frac{1}{2} + \mathbb{Z}$ (if $g$ has infinite order) produces $\chi \in \mathrm{Hom}_{\mathbb{Z}}(G, \mathbb{Q}/\mathbb{Z})$ with $\chi(g) \neq 0$.
+
+For $M \in \mathrm{Mod}\text{-}R$, its character module $M^+ = \mathrm{Hom}_{\mathbb{Z}}(M, \mathbb{Q}/\mathbb{Z})$ is a left $R$-module under $(r \cdot \varphi)(m) = \varphi(mr)$; symmetrically, for $N \in R\text{-}\mathrm{Mod}$, $N^+ = \mathrm{Hom}_{\mathbb{Z}}(N, \mathbb{Q}/\mathbb{Z})$ is a right $R$-module under $(\psi \cdot r)(n) = \psi(rn)$, and both assignments define contravariant exact functors (formalized at \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L1658}, \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L1690}, \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L1729}, and \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L1740}). For any $M \in \mathrm{Mod}\text{-}R$ and $N \in R\text{-}\mathrm{Mod}$, currying along (10) gives the standard tensor-hom adjunction isomorphism of abelian groups
+
+\begin{equation}\tag{12}
+\Theta_{M, N} : \mathrm{Hom}_{\mathbb{Z}}(M \otimes_R N, \mathbb{Q}/\mathbb{Z})
+  \xrightarrow{\;\sim\;} \mathrm{Hom}_R(N, M^+),
+\qquad
+(\Theta_{M, N}(\chi)(n))(m) = \chi(m \otimes_R n),
+\end{equation}
+
+natural in both $M$ and $N$. Write $\mathrm{ev}_N : N \to N^{++}$ for the canonical left $R$-linear evaluation map $(\mathrm{ev}_N(n))(\psi) = \psi(n)$ (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L1760}), and symmetrically $\mathrm{ev}_M : M \to M^{++}$ in $\mathrm{Mod}\text{-}R$ (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L1751}).
+
+\begin{namedstmt}[{Pontryagin lifting and purity; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L2044}}]{Lemma~2.6}
+Let $R$ be a unital ring.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For every $M \in \mathrm{Mod}\text{-}R$ and $E : 0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$ in $\mathrm{SES}(R\text{-}\mathrm{Mod})$, one has $M \perp E$ if and only if $\mathrm{Hom}_R(f, M^+) : \mathrm{Hom}_R(B, M^+) \to \mathrm{Hom}_R(A, M^+)$ is surjective.
+\item The character module $R_R^+$ is an injective cogenerator of $R\text{-}\mathrm{Mod}$.
+\item A left short exact sequence $E$ is pure if and only if $f^+ : B^+ \to A^+$ admits a right $R$-linear section $s : A^+ \to B^+$ with $f^+ \circ s = \mathrm{id}_{A^+}$, and symmetrically for right short exact sequences.
+\item For every $N \in R\text{-}\mathrm{Mod}$, $\mathrm{ev}_N : N \to N^{++}$ is a pure left $R$-linear monomorphism, and symmetrically $\mathrm{ev}_M : M \to M^{++}$ is a pure right $R$-linear monomorphism for every $M \in \mathrm{Mod}\text{-}R$.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+For (1), naturality of (12) identifies $\mathrm{Hom}_R(f, M^+)$ with $\mathrm{Hom}_{\mathbb{Z}}(M \otimes_R f, \mathbb{Q}/\mathbb{Z})$. If $M \otimes_R f$ is injective, injectivity of $\mathbb{Q}/\mathbb{Z}$ yields surjectivity of $\mathrm{Hom}_{\mathbb{Z}}(M \otimes_R f, \mathbb{Q}/\mathbb{Z})$; conversely, if the latter is surjective and $z \in \ker(M \otimes_R f)$ were nonzero, a character $\chi : M \otimes_R A \to \mathbb{Q}/\mathbb{Z}$ with $\chi(z) \neq 0$ would factor as $\tilde{\chi} \circ (M \otimes_R f)$, giving $\chi(z) = \tilde{\chi}(0) = 0$.
+
+For (2), applying (1) to $M = R_R$ (which is orthogonal to every $E$) shows that $R_R^+$ is injective in $R\text{-}\mathrm{Mod}$ \cite{Lam64}. Given $a \in A \setminus \{0\}$, pick $\chi \in A^+$ with $\chi(a) \neq 0$ and define $\varphi : A \to R_R^+$ by $(\varphi(x))(r) = \chi(rx)$; then $\varphi$ is left $R$-linear and $(\varphi(a))(1) = \chi(a) \neq 0$.
+
+For (3), if $E$ is pure, taking $M = A^+$ and lifting $\mathrm{ev}_A \in \mathrm{Hom}_R(A, A^{++})$ along $f$ via (1) gives $\beta : B \to A^{++}$ with $\beta \circ f = \mathrm{ev}_A$. Dualizing again, $s : A^+ \to B^+$ defined by $(s(\psi))(b) = (\beta(b))(\psi)$ is right $R$-linear and satisfies $(f^+(s(\psi)))(a) = (\beta(f(a)))(\psi) = \psi(a)$. Conversely, if $f^+ \circ s = \mathrm{id}_{A^+}$, then for any $M \in \mathrm{Mod}\text{-}R$ and any $z \in \ker(M \otimes_R f)$ and $\chi \in (M \otimes_R A)^+$, set $\alpha = \Theta_{M, A}(\chi) : A \to M^+$ and define $\tilde{\chi} \in (M \otimes_R B)^+$ by $\tilde{\chi}(m \otimes_R b) = (s(\mathrm{ev}_m \circ \alpha))(b)$, where $\mathrm{ev}_m(\varphi) = \varphi(m)$. Balancing follows from right $R$-linearity of $s$, and $\tilde{\chi}((M \otimes_R f)(m \otimes_R a)) = \chi(m \otimes_R a)$, so $\chi(z) = 0$ for all $\chi$ and hence $z = 0$.
+
+For (4), injectivity of $\mathrm{ev}_N$ holds because $\mathbb{Q}/\mathbb{Z}$ cogenerates $\mathrm{Ab}$. For any $M \in \mathrm{Mod}\text{-}R$ and $z \in \ker(M \otimes_R \mathrm{ev}_N)$, if $z \neq 0$ choose $\chi \in (M \otimes_R N)^+$ with $\chi(z) \neq 0$ and set $\theta : M \otimes_R N^{++} \to \mathbb{Q}/\mathbb{Z}$ via $\theta(m \otimes_R \Phi) = \Phi(n \mapsto \chi(m \otimes_R n))$. Then $\theta$ is well-defined and satisfies $\theta \circ (M \otimes_R \mathrm{ev}_N) = \chi$, yielding the contradiction $\chi(z) = 0$.
+\end{proof}
+
+\begin{namedstmt}[{Character-product characterization of ${}^\perp(\mathcal{A}^\perp)$; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L2140}}]{Theorem~2.7}
+Let $R$ be a unital ring, let $\mathcal{A} \subseteq \mathrm{Mod}\text{-}R$ be a small class, and let $N \in \mathrm{Mod}\text{-}R$. The following four conditions are equivalent:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item $N \in {}^\perp(\mathcal{A}^\perp)$.
+\item There exist a small index set $I$ and a family $(F_i)_{i \in I}$ with $F_i \in \mathcal{A} \cup \{R_R\}$ such that $N^+$ is a direct summand of $\prod_{i \in I} F_i^+$ in $R\text{-}\mathrm{Mod}$.
+\item There exist a small index set $I$ and a family $(F_i)_{i \in I}$ with $F_i \in \mathcal{A} \cup \{R_R\}$ such that $N^+$ is a direct summand of $(\bigoplus_{i \in I} F_i)^+$ in $R\text{-}\mathrm{Mod}$.
+\item There exist an injective left $R$-module $E_0$, a small index set $K$, and a family $(F_j)_{j \in K}$ with $F_j \in \mathcal{A}$ such that $N^+$ is a direct summand of $E_0 \oplus \prod_{j \in K} F_j^+$ in $R\text{-}\mathrm{Mod}$.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+$(1) \Rightarrow (2)$: Because $\mathcal{A}$ is small, $\mathcal{A}' = \mathcal{A} \cup \{R_R\}$ is indexed by a small set $I_0$, and hence the set
+
+\[
+I = \{(i_0, \eta) : i_0 \in I_0,\; \eta \in \mathrm{Hom}_R(N^+, F_{i_0}^+)\}
+\]
+
+is small. Form the product $Q = \prod_{(i_0, \eta) \in I} F_{i_0}^+$ and the diagonal left $R$-linear map $\Delta : N^+ \to Q$, $\Delta(x)_{(i_0, \eta)} = \eta(x)$. Since $R_R \in \mathcal{A}'$ and $R_R^+$ cogenerates $R\text{-}\mathrm{Mod}$ by Lemma~2.6(2), for every nonzero $x \in N^+$ there is $\eta : N^+ \to R_R^+$ with $\eta(x) \neq 0$; thus $\Delta$ is injective and fits into a short exact sequence $E_\Delta : 0 \to N^+ \xrightarrow{\Delta} Q \to Q/\mathrm{im}(\Delta) \to 0$. For every $M \in \mathcal{A}$ (say $M = F_{i_0}$) and every $\eta \in \mathrm{Hom}_R(N^+, M^+)$, the coordinate projection $\pi_{(i_0, \eta)} : Q \to F_{i_0}^+ = M^+$ satisfies $\pi_{(i_0, \eta)} \circ \Delta = \eta$. Hence $M \perp E_\Delta$ by Lemma~2.6(1), so $E_\Delta \in \mathcal{A}^\perp$. Because $N \in {}^\perp(\mathcal{A}^\perp)$, Lemma~2.6(1) supplies a retraction $r : Q \to N^+$ with $r \circ \Delta = \mathrm{id}_{N^+}$, proving (2).
+
+$(2) \Leftrightarrow (3)$: The universal property of the coproduct furnishes a canonical left $R$-module isomorphism $(\bigoplus_{i \in I} F_i)^+ \cong \prod_{i \in I} F_i^+$.
+
+$(2) \Rightarrow (4)$: Partition $I = I_R \sqcup K$ into those indices with $F_i = R_R$ and those with $F_i \in \mathcal{A}$. Then $\prod_{i \in I} F_i^+ \cong E_0 \oplus \prod_{j \in K} F_j^+$ where $E_0 = \prod_{i \in I_R} R_R^+$ is a product of copies of the injective module $R_R^+$ and is therefore injective.
+
+$(4) \Rightarrow (1)$: Let $E : 0 \to A \xrightarrow{f} B \to C \to 0$ belong to $\mathcal{A}^\perp$. Every $\alpha : A \to E_0$ extends along $f$ by injectivity of $E_0$, and every $\alpha_j : A \to F_j^+$ extends along $f$ by Lemma~2.6(1) since $F_j \in \mathcal{A}$. Coordinatewise extension shows that every map $A \to E_0 \oplus \prod_{j \in K} F_j^+$ extends along $f$, and passing to the direct summand $N^+$ shows that every map $A \to N^+$ extends along $f$; thus $N \perp E$ by Lemma~2.6(1).
+\end{proof}
+
+\begin{namedstmt}[{Pure two-out-of-three, double-dual reflection, and purity hierarchy; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L2413}}]{Corollary~2.8}
+Let $R$ be a unital ring and $\mathcal{A} \subseteq \mathrm{Mod}\text{-}R$, and set $\mathcal{C} = {}^\perp(\mathcal{A}^\perp)$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For every pure right short exact sequence $0 \to M_1 \xrightarrow{u} M_2 \xrightarrow{v} M_3 \to 0$, one has $M_2 \in \mathcal{C}$ if and only if $M_1 \in \mathcal{C}$ and $M_3 \in \mathcal{C}$.
+\item For every $N \in \mathrm{Mod}\text{-}R$, if $N^{++} \in \mathcal{C}$ then $N \in \mathcal{C}$.
+\item The four-tier chain of inclusions (5) holds for every $\mathcal{A}$.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+Given a pure right short exact sequence $0 \to M_1 \xrightarrow{u} M_2 \xrightarrow{v} M_3 \to 0$, applying the contravariant exact functor $(-)^+$ yields a left short exact sequence $0 \to M_3^+ \xrightarrow{v^+} M_2^+ \xrightarrow{u^+} M_1^+ \to 0$. By the right-module counterpart of Lemma~2.6(3), $u^+$ admits a left $R$-linear section, so the sequence splits and $M_2^+ \cong M_1^+ \oplus M_3^+$. For any $E \in \mathcal{A}^\perp$, a map $A \to M_1^+ \oplus M_3^+$ extends along $f : A \to B$ if and only if both components extend along $f$; by Lemma~2.6(1), $M_2 \perp E$ holds if and only if $M_1 \perp E$ and $M_3 \perp E$. Quantifying over $E \in \mathcal{A}^\perp$ proves (1). Statement (2) follows from (1) applied to the pure monomorphism $\mathrm{ev}_N : N \to N^{++}$ of Lemma~2.6(4). For (3), $\mathrm{Flat}\text{-}R \subseteq \mathrm{colim}(\mathcal{A})$ holds by Proposition~2.4, $\mathrm{colim}(\mathcal{A}) \subseteq \mathrm{pure}(\mathcal{A}) \subseteq \mathrm{pureExt}(\mathcal{A})$ holds because each defining predicate strengthens the preceding one, and $\mathrm{pureExt}(\mathcal{A}) \subseteq \mathcal{C}$ holds because $\mathcal{C}$ satisfies all axioms of $\mathrm{pureExt}(\mathcal{A})$ by Proposition~2.4 and (1).
+\end{proof}
+
+\subsection{Countable small-object closure on short exact sequences}
+
+We now determine the dual Galois closure $({}^\perp\mathcal{B})^\perp$ on $\mathrm{SES}(R\text{-}\mathrm{Mod})$. Given $\mathcal{B} \subseteq \mathrm{SES}(R\text{-}\mathrm{Mod})$, let $\mathrm{soa}_\omega(\mathcal{B})$ (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L1804}, \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L1828}) denote the smallest subclass $\mathcal{S} \subseteq \mathrm{SES}(R\text{-}\mathrm{Mod})$ extending $\mathcal{B}$ that is closed under: (a) isomorphic short exact sequences; (b) pushouts (if $E \in \mathcal{S}$ and $u : A \to A'$ forms a pushout square with injective bottom map $f' : A' \to B'$, then the resulting short exact sequence $E'$ lies in $\mathcal{S}$); (c) small coproducts $\bigoplus_{i \in I} E_i$; (d) countable transfinite compositions (given a sequential diagram $X_0 \xrightarrow{j_0} X_1 \xrightarrow{j_1} \dots$ of monomorphisms whose short exact sequences belong to $\mathcal{S}$, the composite monomorphism $\iota_0 : X_0 \to \varinjlim_{n \in \mathbb{N}} X_n$ has its short exact sequence in $\mathcal{S}$); (e) left-factor cancellation (if $E, E' \in \mathrm{SES}(R\text{-}\mathrm{Mod})$ have $f' = h \circ f$ for some $h : B \to B'$ and $E' \in \mathcal{S}$, then $E \in \mathcal{S}$); and (f) small filtered colimits of short exact sequences. (In the Lean definitions \texttt{IsOmegaSOAClosed} and \texttt{omegaSOAClosure}, clause (f) is streamlined by adjoining $\mathrm{Pure}(R\text{-}\mathrm{Mod})$ directly to (b)--(e), yielding the identical closure in Theorem~2.9(2) and the same inclusion in Theorem~2.9(1) because every pure short exact sequence is generated via (b), (c), (e), and (f) as shown in the proof below.)
+
+\begin{namedstmt}[{Dual Galois closure via the countable small-object argument; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L2769}}]{Theorem~2.9}
+Let $R$ be a unital ring and $\mathcal{B} \subseteq \mathrm{SES}(R\text{-}\mathrm{Mod})$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item One always has $\mathcal{B} \subseteq \mathrm{soa}_\omega(\mathcal{B}) \subseteq ({}^\perp\mathcal{B})^\perp$.
+\item If $\mathcal{B}$ is small and every $(0 \to A \to B \to C \to 0) \in \mathcal{B}$ has finitely presented left term $A$, then $({}^\perp\mathcal{B})^\perp = \mathrm{soa}_\omega(\mathcal{B})$.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+For (1), we fix $M \in {}^\perp\mathcal{B}$ and verify that $\mathcal{S}_M = \{E : M \perp E\}$ obeys (a)--(f) using Lemma~2.6(1) (extension of maps into $M^+$) together with Proposition~2.1(1). Closure under (a) and (c) is immediate. For (b), in a pushout square with top $f : A \to B$, left $u : A \to A'$, bottom $f' : A' \to B'$, and right $v : B \to B'$, any $\alpha' : A' \to M^+$ yields $\alpha' \circ u : A \to M^+$, which extends to $\beta : B \to M^+$ with $\beta \circ f = \alpha' \circ u$; the pushout universal property gives $\beta' : B' \to M^+$ with $\beta' \circ f' = \alpha'$. (Notice also that in $R\text{-}\mathrm{Mod}$ the pushout of any injective map $f : A \to B$ along $u : A \to A'$ is automatically injective: explicitly, $B' = (A' \oplus B)/\{(u(a), -f(a)) : a \in A\}$, and $(a', 0) = (u(a), -f(a))$ implies $f(a) = 0$, hence $a = 0$ and $a' = 0$.) For (d), given $\alpha_0 : X_0 \to M^+$, extend inductively along $j_n : X_n \to X_{n+1}$ to obtain a compatible family $\alpha_n : X_n \to M^+$ with $\alpha_{n+1} \circ j_n = \alpha_n$; the colimit universal property produces $\alpha_\omega : \varinjlim_n X_n \to M^+$ with $\alpha_\omega \circ \iota_0 = \alpha_0$. For (e), if $M \otimes_R (h \circ f) = (M \otimes_R h) \circ (M \otimes_R f)$ is injective, then $M \otimes_R f$ is injective. For (f), in a filtered colimit $E = \varinjlim_j E_j$ of short exact sequences, $M \otimes_R f = \varinjlim_j (M \otimes_R f_j)$ is a filtered colimit of injective abelian group homomorphisms and is therefore injective.
+
+For (2), assume $\mathcal{B}$ is small, every $E_b : 0 \to A_b \xrightarrow{f_b} B_b \to C_b \to 0$ in $\mathcal{B}$ ($b \in I_0$) has $A_b$ finitely presented, and let $E : 0 \to X \xrightarrow{f} Y \to Z \to 0$ belong to $({}^\perp\mathcal{B})^\perp$. Set $X_0 = X$ and construct a sequential diagram $X_0 \xrightarrow{j_0} X_1 \xrightarrow{j_1} X_2 \to \dots$ following Quillen \cite{Qui67}: at stage $n$, let $S_n = \{(b, u) : b \in I_0,\; u \in \mathrm{Hom}_R(A_b, X_n)\}$ (a small set), form the coproduct monomorphism
+
+\[
+F_n = \bigoplus_{(b, u) \in S_n} f_b :
+  \bigoplus_{(b, u) \in S_n} A_b \longrightarrow \bigoplus_{(b, u) \in S_n} B_b,
+\]
+
+whose short exact sequence lies in $\mathrm{soa}_\omega(\mathcal{B})$ by (c), and define $j_n : X_n \to X_{n+1}$ as the pushout of $F_n$ along the codiagonal map $U_n : \bigoplus_{(b, u) \in S_n} A_b \to X_n$ agreeing with $u$ on the $(b, u)$-summand. Then $j_n$ is injective, its short exact sequence lies in $\mathrm{soa}_\omega(\mathcal{B})$ by (b), and for every $(b, u) \in S_n$ the composite $j_n \circ u : A_b \to X_{n+1}$ extends along $f_b$ to a morphism $v_{b, u} : B_b \to X_{n+1}$ with $v_{b, u} \circ f_b = j_n \circ u$.
+
+Let $X_\omega = \varinjlim_{n \in \mathbb{N}} X_n$ with canonical injections $\iota_n : X_n \to X_\omega$. By (d), the short exact sequence of $\iota_0 : X \to X_\omega$ lies in $\mathrm{soa}_\omega(\mathcal{B})$. Moreover, $\mathrm{Hom}_R(f_b, X_\omega) : \mathrm{Hom}_R(B_b, X_\omega) \to \mathrm{Hom}_R(A_b, X_\omega)$ is surjective for every $b \in I_0$: given any $w : A_b \to X_\omega$, finite presentation of $A_b$ and filteredness of $\mathbb{N}$ factor $w = \iota_n \circ u$ for some $n \ge 0$ and $u : A_b \to X_n$ \cite{AR94}, and then $\tilde{w} = \iota_{n+1} \circ v_{b, u} : B_b \to X_\omega$ satisfies $\tilde{w} \circ f_b = \iota_{n+1} \circ j_n \circ u = w$.
+
+We deduce that $X_\omega^+ \in {}^\perp\mathcal{B}$. For every $L \in R\text{-}\mathrm{Mod}$, define the natural evaluation homomorphism
+
+\[
+\Phi_L : X_\omega^+ \otimes_R L \longrightarrow \mathrm{Hom}_R(L, X_\omega)^+,
+\qquad
+(\Phi_L(\psi \otimes_R \ell))(u) = \psi(u(\ell)).
+\]
+
+When $L = {}_R R^m$ is finite free, $\Phi_L$ is an isomorphism identifying both groups with $(X_\omega^+)^m$. For any finitely presented $L$, choosing an exact sequence $R^q \to R^m \to L \to 0$, applying $\mathrm{Hom}_R(-, X_\omega)$, and dualizing with the exact functor $(-)^+$ yields an exact sequence
+\[
+(X_\omega^+)^q \longrightarrow (X_\omega^+)^m \longrightarrow \mathrm{Hom}_R(L, X_\omega)^+ \longrightarrow 0,
+\]
+and comparison with the right exact sequence $(X_\omega^+)^q \to (X_\omega^+)^m \to X_\omega^+ \otimes_R L \to 0$ shows that $\Phi_L$ is an isomorphism. In particular, $\Phi_{A_b}$ is an isomorphism for every $b \in I_0$, and naturality yields
+\[
+\mathrm{Hom}_R(f_b, X_\omega)^+ \circ \Phi_{A_b} = \Phi_{B_b} \circ (X_\omega^+ \otimes_R f_b).
+\] Since $\mathrm{Hom}_R(f_b, X_\omega)$ is surjective and $(-)^+$ is exact and faithful, $\mathrm{Hom}_R(f_b, X_\omega)^+$ is injective, forcing $X_\omega^+ \otimes_R f_b$ to be injective; thus $X_\omega^+ \in {}^\perp\mathcal{B}$.
+
+Next observe that every pure short exact sequence $E_j : 0 \to P_1 \xrightarrow{j} P_2 \xrightarrow{q} P_3 \to 0$ in $\mathrm{SES}(R\text{-}\mathrm{Mod})$ lies in $\mathrm{soa}_\omega(\mathcal{B})$. First, the empty coproduct $0 \to 0 \to 0 \to 0 \to 0$ belongs to $\mathrm{soa}_\omega(\mathcal{B})$ by (c); pushing it out along $0 \to P_1$ puts the identity sequence $0 \to P_1 \xrightarrow{\mathrm{id}} P_1 \to 0 \to 0$ in $\mathrm{soa}_\omega(\mathcal{B})$ by (b); and applying left-factor cancellation (e) along the first projection $P_1 \oplus Q \to P_1$ puts every split short exact sequence $0 \to P_1 \to P_1 \oplus Q \to Q \to 0$ in $\mathrm{soa}_\omega(\mathcal{B})$. Moreover, for every finitely presented $Q \in R\text{-}\mathrm{Mod}$ and every $u : Q \to P_3$, purity of $E_j$ provides a lift $v : Q \to P_2$ with $q \circ v = u$ \cite{Coh59}: fixing a presentation $R^a \xrightarrow{\rho} R^b \xrightarrow{\pi} Q \to 0$ with matrix $\rho(e'_t) = \sum_{s=1}^b r_{ts} e_s$ and dualizing with $\Phi_Q$ from above (applied to the right $R$-module $P_2^+$ together with the splitting $s : P_1^+ \to P_2^+$ of Lemma~2.6(3)), or directly forming the transpose right $R$-module $M_\rho = R_R^a / \mathrm{im}(\rho^{\mathsf{T}} : R_R^b \to R_R^a)$, choosing $y_s \in P_2$ with $q(y_s) = u(\pi(e_s))$, and writing $\sum_{s=1}^b r_{ts} y_s = j(z_t)$ ($z_t \in P_1$), the element $\sum_{t=1}^a \bar{e}'_t \otimes_R z_t \in M_\rho \otimes_R P_1$ lies in $\ker(M_\rho \otimes_R j)$ and hence vanishes, giving $z'_1, \dots, z'_b \in P_1$ with $z_t = \sum_{s=1}^b r_{ts} z'_s$, so $y_s - j(z'_s)$ descends to $v : Q \to P_2$ with $q \circ v = u$. Writing $P_3 = \varinjlim_i Q_i$ as a small filtered colimit of finitely presented left $R$-modules $Q_i$ and taking pullbacks along $Q_i \to P_3$ therefore expresses $E_j$ as a small filtered colimit of split short exact sequences $0 \to P_1 \to P_1 \oplus Q_i \to Q_i \to 0$, placing $E_j \in \mathrm{soa}_\omega(\mathcal{B})$ by (f).
+
+In particular, the pure short exact sequence of $\mathrm{ev}_{X_\omega} : X_\omega \to X_\omega^{++}$ (Lemma~2.6(4)) belongs to $\mathrm{soa}_\omega(\mathcal{B})$. Forming the two-step sequential colimit $X \xrightarrow{\iota_0} X_\omega \xrightarrow{\mathrm{ev}_{X_\omega}} X_\omega^{++} \xrightarrow{\mathrm{id}} X_\omega^{++} \to \dots$ in (d) places the short exact sequence of $\mathrm{ev}_{X_\omega} \circ \iota_0 : X \to X_\omega^{++}$ in $\mathrm{soa}_\omega(\mathcal{B})$. Finally, because $E \in ({}^\perp\mathcal{B})^\perp$ and $X_\omega^+ \in {}^\perp\mathcal{B}$, we have $X_\omega^+ \perp E$, so Lemma~2.6(1) extends $\mathrm{ev}_{X_\omega} \circ \iota_0 : X \to X_\omega^{++}$ along $f : X \to Y$ to a left $R$-linear map $\eta : Y \to X_\omega^{++}$ satisfying $\eta \circ f = \mathrm{ev}_{X_\omega} \circ \iota_0$. Left-factor cancellation (e) yields $E \in \mathrm{soa}_\omega(\mathcal{B})$.
+\end{proof}
+
+\section{Singleton Disproof, Pure-Closure Separation, and Non-Definability over Dual Integers}
+
+\subsection{Augmentation modules over the dual integers}
+
+Let $R = \mathbb{Z}[\varepsilon]/(\varepsilon^2) = \{a + b\varepsilon : a, b \in \mathbb{Z},\; \varepsilon^2 = 0\}$ denote the commutative ring of dual integers, equipped with the augmentation homomorphism $\mathrm{aug} : R \to \mathbb{Z}$, $\mathrm{aug}(a + b\varepsilon) = a$. Every abelian group $A$ becomes a right (and left) $R$-module $A_{\mathrm{aug}}$ via restriction of scalars along $\mathrm{aug}$, so that $x \cdot (a + b\varepsilon) = ax$ and $x \cdot \varepsilon = 0$ (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L3015}). Every $\mathbb{Z}$-module homomorphism $A_1 \to A_2$ is automatically $R$-linear $A_{1, \mathrm{aug}} \to A_{2, \mathrm{aug}}$, and conversely.
+
+\begin{namedstmt}[{Exact purity and flat-torsion-free reduction over $R$}]{Lemma~3.1}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item Let $0 \to A_1 \xrightarrow{f} A_2 \xrightarrow{g} A_3 \to 0$ be a short exact sequence of abelian groups. If $A_3$ is torsion-free as a $\mathbb{Z}$-module, then the induced short exact sequence $0 \to A_{1, \mathrm{aug}} \xrightarrow{f} A_{2, \mathrm{aug}} \xrightarrow{g} A_{3, \mathrm{aug}} \to 0$ is pure in $\mathrm{Mod}\text{-}R$.
+\item For every abelian group $A$ and every $R$-module homomorphism $\theta : R_R \to A_{\mathrm{aug}}$, one has $\theta(\varepsilon) = 0$. Consequently, for every finite direct sum $Q = R_R^b \oplus P_{\mathrm{aug}}^a$, every right $R$-linear map $Q \to \mathbb{Z}_{\mathrm{aug}}$ annihilates the element $\varepsilon$ in each $R_R$-summand, and any splitting $\mathbb{Z}_{\mathrm{aug}} \xrightarrow{i} Q \xrightarrow{r} \mathbb{Z}_{\mathrm{aug}}$ yields an identity $1 = \sum_{s=1}^b c_s m_s + \sum_{t=1}^a \psi_t(y_t)$ with $c_s, m_s \in \mathbb{Z}$, $y_t \in P$, and $\psi_t \in \mathrm{Hom}_{\mathbb{Z}}(P, \mathbb{Z})$ together with $m_s = 0$ for all $s$.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+For (1), since $R$ is commutative and $A_{3, \mathrm{aug}}$ is a flat $\mathbb{Z}$-module (every torsion-free abelian group is $\mathbb{Z}$-flat), let $L$ be any $R$-module; we verify injectivity of $f \otimes_R \mathrm{id}_L : A_{1, \mathrm{aug}} \otimes_R L \to A_{2, \mathrm{aug}} \otimes_R L$. For any abelian group $G$, the relation $(g \cdot \varepsilon) \otimes_R \ell = g \otimes_R (\varepsilon \ell)$ gives a natural isomorphism $G_{\mathrm{aug}} \otimes_R L \cong G \otimes_{\mathbb{Z}} (L/\varepsilon L)$. Under this isomorphism, $f \otimes_R \mathrm{id}_L$ becomes $f \otimes_{\mathbb{Z}} \mathrm{id}_{L/\varepsilon L}$. Choose a free $\mathbb{Z}$-module presentation $0 \to K \xrightarrow{\iota} F \xrightarrow{\pi} L/\varepsilon L \to 0$; chasing the commutative diagram whose rows are $K \otimes_{\mathbb{Z}} A_j \to F \otimes_{\mathbb{Z}} A_j \to (L/\varepsilon L) \otimes_{\mathbb{Z}} A_j \to 0$ and using flatness of both $F$ and $A_3$ shows that for every $u \in \ker(f \otimes_{\mathbb{Z}} \mathrm{id}_{L/\varepsilon L})$ lifting to $v \in F \otimes_{\mathbb{Z}} A_1$, the image $(f \otimes_{\mathbb{Z}} \mathrm{id}_F)(v)$ comes from some $w \in K \otimes_{\mathbb{Z}} A_2$ whose image in $K \otimes_{\mathbb{Z}} A_3$ vanishes (because $\iota \otimes_{\mathbb{Z}} \mathrm{id}_{A_3}$ is injective by flatness of $A_3$); hence $w = (f \otimes_{\mathbb{Z}} \mathrm{id}_K)(w_0)$, giving $v = (\iota \otimes_{\mathbb{Z}} \mathrm{id}_{A_1})(w_0)$ and $u = 0$.
+
+For (2), if $i(1) = ((a_s + b_s \varepsilon)_{s=1}^b, (y_t)_{t=1}^a) \in R_R^b \oplus P_{\mathrm{aug}}^a$, then $0 = i(1 \cdot \varepsilon) = i(1) \cdot \varepsilon = ((a_s \varepsilon)_{s=1}^b, 0)$, which forces $a_s = 0$ for every $1 \le s \le b$ because $a_s \varepsilon = 0$ in $\mathbb{Z}[\varepsilon]/(\varepsilon^2)$ implies $a_s = 0$. On the other hand, for any $R$-linear map $\theta_s : R_R \to \mathbb{Z}_{\mathrm{aug}}$ we have $\theta_s(b_s \varepsilon) = \theta_s(b_s) \cdot \varepsilon = 0$. Thus $r(i(1)) = \sum_{t=1}^a \psi_t(y_t)$ where $\psi_t : P \to \mathbb{Z}$ is the restriction of $r$ to the $t$-th copy of $P_{\mathrm{aug}}$.
+\end{proof}
+
+\subsection{Singleton disproof of MathOverflow 424900}
+
+Let $\mathbb{P} = \{2, 3, 5, \dots\}$ be the set of rational primes, let $\mathbb{Z}_p$ be the ring of $p$-adic integers for each $p \in \mathbb{P}$, and define
+
+\begin{equation}\tag{13}
+P = \prod_{p \in \mathbb{P}} \mathbb{Z}_p,
+\qquad
+\mathcal{A}_1 = \{P_{\mathrm{aug}}\} \subseteq \mathrm{Mod}\text{-}R
+\end{equation}
+
+(\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L3024}, \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L3036}).
+
+\begin{namedstmt}[{Singleton disproof over $\mathbb{Z}[\varepsilon]/(\varepsilon^2)$; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L3291}}]{Theorem~3.2}
+Over $R = \mathbb{Z}[\varepsilon]/(\varepsilon^2)$, the module $\mathbb{Z}_{\mathrm{aug}}$ is finitely presented and satisfies $\mathbb{Z}_{\mathrm{aug}} \in \mathrm{pure}(\mathcal{A}_1) \subseteq {}^\perp(\mathcal{A}_1^\perp)$ and $\mathbb{Z}_{\mathrm{aug}} \notin \mathrm{colim}(\mathcal{A}_1)$. In particular, $\mathrm{colim}(\mathcal{A}_1) \subsetneq \mathrm{pure}(\mathcal{A}_1)$ and ${}^\perp(\mathcal{A}_1^\perp) \neq \mathrm{colim}(\mathcal{A}_1)$.
+\end{namedstmt}
+
+\begin{proof}
+First, $\mathbb{Z}_{\mathrm{aug}} \cong R/(\varepsilon)$ is finitely presented over $R$ because $\mathrm{aug} : R_R \to \mathbb{Z}_{\mathrm{aug}}$ is surjective and its kernel $\varepsilon R$ is principal (generated by the single element $\varepsilon$).
+
+Second, let $\delta : \mathbb{Z} \to P$ be the diagonal embedding $m \mapsto (m)_{p \in \mathbb{P}}$, which is injective because $\mathbb{Z} \hookrightarrow \mathbb{Z}_2$. We show that $P/\delta(\mathbb{Z})$ is torsion-free over $\mathbb{Z}$. Suppose $n \in \mathbb{Z} \setminus \{0\}$ and $x = (x_p)_{p \in \mathbb{P}} \in P$ satisfy $nx = \delta(m)$ for some $m \in \mathbb{Z}$. For every prime $p$ and every $k \ge 0$ with $p^k \mid |n|$, writing $n = p^k t$ gives $p^k (t x_p) = m$ in $\mathbb{Z}_p$, so $|m|_p \le p^{-k}$ and therefore $p^k \mid |m|$ in $\mathbb{N}$. By prime factorization (strong induction on $|n| \ge 1$), $|n|$ divides $|m|$, so $m = nq$ for some $q \in \mathbb{Z}$. Then $n(x_p - q) = 0$ in the integral domain $\mathbb{Z}_p$ with $n \neq 0$, yielding $x_p = q$ for every $p \in \mathbb{P}$ and hence $x = \delta(q) \in \delta(\mathbb{Z})$. By Lemma~3.1(1), $\delta : \mathbb{Z}_{\mathrm{aug}} \to P_{\mathrm{aug}}$ is a pure $R$-module monomorphism. Since $P_{\mathrm{aug}} \in \mathcal{A}_1 \subseteq \mathrm{pure}(\mathcal{A}_1)$ and $\mathrm{pure}(\mathcal{A}_1)$ is closed under pure submodules, $\mathbb{Z}_{\mathrm{aug}} \in \mathrm{pure}(\mathcal{A}_1) \subseteq {}^\perp(\mathcal{A}_1^\perp)$ (using Corollary~2.8(3)).
+
+Third, we prove $\mathrm{Hom}_{\mathbb{Z}}(P, \mathbb{Z}) = 0$ (cf. \cite{Cha60}, \cite{Fuc15}). Note first that if $d \ge 2$ and $z \in \mathbb{Z}$ is divisible by $d^k$ for every $k \ge 0$, then $z = 0$ (since $d^k > |z|$ for $k > |z|$). Also, if $q \neq p$ are distinct primes, then $|q|_p = 1$, so $q$ is a unit in $\mathbb{Z}_p$. Now let $\varphi \in \mathrm{Hom}_{\mathbb{Z}}(P, \mathbb{Z})$ and $x = (x_p) \in P$. Decompose $x = x^{(2)} + x^{(\neq 2)}$, where $x^{(2)}$ agrees with $x$ at $p = 2$ and vanishes at all $p \neq 2$, while $x^{(\neq 2)}$ vanishes at $p = 2$ and agrees with $x$ at all $p \neq 2$. For every $k \ge 0$, the integer $3^k$ is a unit in $\mathbb{Z}_2$, so $x^{(2)} = 3^k y$ for some $y \in P$, forcing $3^k \mid \varphi(x^{(2)})$; hence $\varphi(x^{(2)}) = 0$. Likewise, for every $k \ge 0$ and every prime $p \neq 2$, the integer $2^k$ is a unit in $\mathbb{Z}_p$, so $x^{(\neq 2)} = 2^k y'$ for some $y' \in P$, forcing $2^k \mid \varphi(x^{(\neq 2)})$; hence $\varphi(x^{(\neq 2)}) = 0$. Therefore $\varphi(x) = \varphi(x^{(2)}) + \varphi(x^{(\neq 2)}) = 0$.
+
+Fourth, assume toward a contradiction that $\mathbb{Z}_{\mathrm{aug}} \in \mathrm{colim}(\mathcal{A}_1)$. Since $\mathbb{Z}_{\mathrm{aug}}$ is finitely presented, Proposition~2.5 exhibits $\mathbb{Z}_{\mathrm{aug}}$ as a direct summand of $R_R^b \oplus P_{\mathrm{aug}}^a$ for some $a, b \ge 0$ via $R$-linear maps $i$ and $r$ with $r \circ i = \mathrm{id}$. By Lemma~3.1(2), $1 = r(i(1)) = \sum_{t=1}^a \psi_t(y_t)$ with $\psi_t \in \mathrm{Hom}_{\mathbb{Z}}(P, \mathbb{Z})$. Since every $\psi_t = 0$, this yields $1 = 0$ in $\mathbb{Z}$, a contradiction. Thus $\mathbb{Z}_{\mathrm{aug}} \notin \mathrm{colim}(\mathcal{A}_1)$. Combined with Corollary~2.8(3), this gives $\mathrm{colim}(\mathcal{A}_1) \subsetneq \mathrm{pure}(\mathcal{A}_1)$ and ${}^\perp(\mathcal{A}_1^\perp) \neq \mathrm{colim}(\mathcal{A}_1)$.
+\end{proof}
+
+\begin{namedstmt}[{Negative resolution of \cite{Din22}; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L3368}}]{Corollary~3.3}
+It is false that ${}^\perp(\mathcal{A}^\perp) = \mathrm{colim}(\mathcal{A})$ for every unital ring $R$ and every class $\mathcal{A} \subseteq \mathrm{Mod}\text{-}R$; it already fails when $R = \mathbb{Z}[\varepsilon]/(\varepsilon^2)$ and either $\mathcal{A} = \{P_{\mathrm{aug}}\}$ or $\mathcal{A} = \{R_R, P_{\mathrm{aug}}\}$ (which explicitly contains the separator $R_R$).
+\end{namedstmt}
+
+\begin{proof}
+The statement for $\mathcal{A}_1 = \{P_{\mathrm{aug}}\}$ is Theorem~3.2. Adding $R_R$ leaves both sides unchanged because $R_R \perp E$ holds for every $E \in \mathrm{SES}(R\text{-}\mathrm{Mod})$ and $R_R \in \mathrm{colim}(\mathcal{A}_1)$ by Lemma~2.3.
+\end{proof}
+
+\subsection{Strict separation of pure closure from pure-extension closure and the Galois closure}
+
+We next separate the middle step $\mathrm{pure}(\mathcal{A}) \subseteq \mathrm{pureExt}(\mathcal{A})$ in (5) using the countable family of individual $p$-adic augmentation modules
+
+\begin{equation}\tag{14}
+\mathcal{A}_0 = \{(\mathbb{Z}_p)_{\mathrm{aug}} : p \in \mathbb{P}\} \subseteq \mathrm{Mod}\text{-}R
+\end{equation}
+
+(\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L3030}).
+
+\begin{namedstmt}[{Torsion-free divisible augmentation modules and two-variable $p$-divisibility}]{Lemma~3.4}
+Over $R = \mathbb{Z}[\varepsilon]/(\varepsilon^2)$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For every torsion-free divisible abelian group $D$, one has $D_{\mathrm{aug}} \in \mathrm{pure}(\mathcal{A}_0)$.
+\item Define the subclass $\mathcal{K}_{\mathrm{div}} \subseteq \mathrm{Mod}\text{-}R$ consisting of those right $R$-modules $M$ such that for every $x \in M$ with $x \cdot \varepsilon = 0$, there exists a finite set $S \subseteq \mathbb{P}$ with the property that for every $\ell \in \mathbb{P} \setminus S$ there exist $y, w \in M$ satisfying $x = y \cdot \ell + w \cdot \varepsilon$. Then $\mathcal{A}_0 \subseteq \mathcal{K}_{\mathrm{div}}$, $R_R \in \mathcal{K}_{\mathrm{div}}$, and $\mathcal{K}_{\mathrm{div}}$ is closed under isomorphisms, coproducts, filtered colimits, direct summands, pure submodules, and pure quotients; hence $\mathrm{pure}(\mathcal{A}_0) \subseteq \mathcal{K}_{\mathrm{div}}$.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+For (1), a torsion-free divisible abelian group $D$ carries a unique $\mathbb{Q}$-vector space structure; choosing a $\mathbb{Q}$-basis presents $D$ as a direct sum of copies of $\mathbb{Q}$, so it suffices to show $\mathbb{Q}_{\mathrm{aug}} \in \mathrm{pure}(\mathcal{A}_0)$. The ring $(\mathbb{Z}_2)_{\mathrm{aug}}$ lies in $\mathcal{A}_0$, and the sequential colimit $\mathbb{Z}_2 \xrightarrow{\cdot 2} \mathbb{Z}_2 \xrightarrow{\cdot 2} \dots$ identifies with the $2$-adic field $\mathbb{Q}_2$ (every $u \in \mathbb{Q}_2$ satisfies $2^n u \in \mathbb{Z}_2$ for $n$ large since $|2^n u|_2 = 2^{-n} |u|_2 \le 1$). Thus $(\mathbb{Q}_2)_{\mathrm{aug}} \in \mathrm{colim}(\mathcal{A}_0) \subseteq \mathrm{pure}(\mathcal{A}_0)$. Since $\mathbb{Q} \hookrightarrow \mathbb{Q}_2$ has torsion-free quotient $\mathbb{Q}_2/\mathbb{Q}$ (as $\mathbb{Q}_2$ is characteristic zero and $\mathbb{Q}$ is divisible), Lemma~3.1(1) implies that $\mathbb{Q}_{\mathrm{aug}} \hookrightarrow (\mathbb{Q}_2)_{\mathrm{aug}}$ is pure over $R$, placing $\mathbb{Q}_{\mathrm{aug}} \in \mathrm{pure}(\mathcal{A}_0)$.
+
+For (2), define $\mathcal{K}_{\mathrm{div}}$ precisely by: for every $x \in M$ with $x \cdot \varepsilon = 0$, there exists a finite set $S \subseteq \mathbb{P}$ such that for every $\ell \in \mathbb{P} \setminus S$, there exist $y, w \in M$ with $x = y \cdot \ell + w \cdot \varepsilon$.
+
+\begin{itemize}[leftmargin=1.8em]
+
+\item \emph{Generators.} For $M = (\mathbb{Z}_p)_{\mathrm{aug}}$ and any $x \in \mathbb{Z}_p$, take $S = \{p\}$: every prime $\ell \neq p$ is a unit in $\mathbb{Z}_p$, so $x = (\ell^{-1} x) \cdot \ell + 0 \cdot \varepsilon$. For $M = R_R$, any $x = a + b\varepsilon$ with $x \varepsilon = 0$ has $a = 0$, so $S = \emptyset$ works with $y = 0$ and $w = b$ ($x = 0 \cdot \ell + b \cdot \varepsilon$).
+
+\item \emph{Isomorphisms, summands, coproducts, and filtered colimits.} Closure under isomorphisms is immediate. If $i : N \to M$ and $r : M \to N$ satisfy $r \circ i = \mathrm{id}_N$ and $x \in N$ has $x \cdot \varepsilon = 0$, then $i(x) \cdot \varepsilon = 0$, and applying $r$ to $i(x) = y \cdot \ell + w \cdot \varepsilon$ yields $x = r(y) \cdot \ell + r(w) \cdot \varepsilon$ with the same finite set $S$. For a coproduct $M = \bigoplus_i M_i$, if $x = \sum_{i \in F} x_i$ has finite support $F$ and $x \cdot \varepsilon = 0$, then $x_i \cdot \varepsilon = 0$ for each $i \in F$ with a finite exceptional set $S_i$, so $S = \bigcup_{i \in F} S_i$ is finite and works coordinatewise. For a filtered colimit $M = \varinjlim_{j \in J} D(j)$, if $x = \iota_{j_0}(x_0)$ satisfies $x \cdot \varepsilon = 0$, filtering gives $\alpha : j_0 \to j_1$ with $D(\alpha)(x_0) \cdot \varepsilon = 0$, and pushing forward the equation in $D(j_1)$ along $\iota_{j_1}$ keeps the same finite set $S$.
+
+\item \emph{Pure submodules.} Let $u : N \to M$ be a pure monomorphism in $\mathrm{Mod}\text{-}R$ with $M \in \mathcal{K}_{\mathrm{div}}$, and let $x \in N$ satisfy $x \cdot \varepsilon = 0$. Pick the finite set $S$ for $u(x) \in M$. For any $\ell \in \mathbb{P} \setminus S$, consider the cyclic left $R$-module $L_\ell = R / (R \ell + R \varepsilon) \cong (\mathbb{F}_\ell)_{\mathrm{aug}}$. For any right $R$-module $X$, $X \otimes_R L_\ell \cong X / (X \cdot \ell + X \cdot \varepsilon)$ naturally in $X$. By purity, $u \otimes_R \mathrm{id}_{L_\ell}$ is injective, and the class of $u(x)$ in $M / (M \cdot \ell + M \cdot \varepsilon)$ vanishes because $u(x) = y \cdot \ell + w \cdot \varepsilon$; therefore the class of $x$ in $N / (N \cdot \ell + N \cdot \varepsilon)$ vanishes, giving $y', w' \in N$ with $x = y' \cdot \ell + w' \cdot \varepsilon$.
+
+\item \emph{Pure quotients.} Let $0 \to K \xrightarrow{j} M \xrightarrow{v} Q \to 0$ be a pure short exact sequence in $\mathrm{Mod}\text{-}R$ with $M \in \mathcal{K}_{\mathrm{div}}$, and let $\bar{x} \in Q$ satisfy $\bar{x} \cdot \varepsilon = 0$. Choose $\tilde{x} \in M$ with $v(\tilde{x}) = \bar{x}$; then $v(\tilde{x} \cdot \varepsilon) = \bar{x} \cdot \varepsilon = 0$, so $\tilde{x} \cdot \varepsilon = j(k_0)$ for some $k_0 \in K$. For every right $R$-module $X$, tensoring with the cyclic left $R$-module $R/R\varepsilon$ gives a natural identification $X \otimes_R (R/R\varepsilon) \cong X/X\varepsilon$; purity of $j$ makes $j \otimes_R \mathrm{id}_{R/R\varepsilon} : K/K\varepsilon \to M/M\varepsilon$ injective, and since $j(k_0) = \tilde{x} \cdot \varepsilon \in M\varepsilon$, the coset $k_0 + K\varepsilon$ vanishes, yielding $k \in K$ with $k_0 = k \cdot \varepsilon$. Setting $x = \tilde{x} - j(k) \in M$ gives $v(x) = \bar{x}$ and $x \cdot \varepsilon = j(k_0) - j(k \cdot \varepsilon) = 0$. Applying $\mathcal{K}_{\mathrm{div}}$ to $x \in M$ supplies a finite set $S \subseteq \mathbb{P}$ and, for each $\ell \in \mathbb{P} \setminus S$, elements $y, w \in M$ with $x = y \cdot \ell + w \cdot \varepsilon$, whence $\bar{x} = v(y) \cdot \ell + v(w) \cdot \varepsilon$.
+
+\end{itemize}
+
+Hence $\mathrm{pure}(\mathcal{A}_0) \subseteq \mathcal{K}_{\mathrm{div}}$.
+\end{proof}
+
+\begin{namedstmt}[{Strict separation of $\mathrm{pure}$ and $\mathrm{pureExt}$; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L3848}}]{Theorem~3.5}
+For $\mathcal{A}_0 = \{(\mathbb{Z}_p)_{\mathrm{aug}} : p \in \mathbb{P}\}$ over $R = \mathbb{Z}[\varepsilon]/(\varepsilon^2)$, one has $\mathrm{Flat}\text{-}R \subsetneq \mathrm{colim}(\mathcal{A}_0)$, $\mathbb{Z}_{\mathrm{aug}} \in \mathrm{pureExt}(\mathcal{A}_0) \subseteq {}^\perp(\mathcal{A}_0^\perp)$, and $\mathbb{Z}_{\mathrm{aug}} \notin \mathrm{pure}(\mathcal{A}_0)$; consequently $\mathrm{pure}(\mathcal{A}_0) \subsetneq \mathrm{pureExt}(\mathcal{A}_0)$ and ${}^\perp(\mathcal{A}_0^\perp) \neq \mathrm{pure}(\mathcal{A}_0)$.
+\end{namedstmt}
+
+\begin{proof}
+Set $S = \bigoplus_{p \in \mathbb{P}} \mathbb{Z}_p$ and $P = \prod_{p \in \mathbb{P}} \mathbb{Z}_p$, with the canonical coordinate inclusion $\iota : S \hookrightarrow P$ and quotient $D = P / \iota(S)$. We claim that $D$ is both torsion-free and divisible as an abelian group. First, if $n \in \mathbb{Z} \setminus \{0\}$ and $x = (x_p) \in P$ satisfy $nx \in \iota(S)$, then $n x_p = 0$ in $\mathbb{Z}_p$ for all primes $p$ outside a finite support $F \subseteq \mathbb{P}$; because $\mathbb{Z}_p$ is an integral domain of characteristic zero, $x_p = 0$ for all $p \notin F$, so $x \in \iota(S)$. Second, given an integer $n \ge 1$ and $x = (x_p) \in P$, for every prime $p \nmid n$ the integer $n$ is a unit in $\mathbb{Z}_p$; defining $y_p = n^{-1} x_p$ when $p \nmid n$ and $y_p = 0$ when $p \mid n$ yields $x - ny$ supported on the finite set of prime divisors of $n$, so $x - ny \in \iota(S)$ and $D$ is divisible.
+
+By Lemma~3.4(1), $D_{\mathrm{aug}} \in \mathrm{pure}(\mathcal{A}_0) \subseteq \mathrm{pureExt}(\mathcal{A}_0)$. Moreover, $S_{\mathrm{aug}} \cong \bigoplus_{p \in \mathbb{P}} (\mathbb{Z}_p)_{\mathrm{aug}} \in \mathrm{colim}(\mathcal{A}_0) \subseteq \mathrm{pureExt}(\mathcal{A}_0)$. Since $D$ is torsion-free, Lemma~3.1(1) shows that $0 \to S_{\mathrm{aug}} \to P_{\mathrm{aug}} \to D_{\mathrm{aug}} \to 0$ is pure in $\mathrm{Mod}\text{-}R$. Closure of $\mathrm{pureExt}(\mathcal{A}_0)$ under pure extensions places $P_{\mathrm{aug}} \in \mathrm{pureExt}(\mathcal{A}_0)$, and since $\delta : \mathbb{Z}_{\mathrm{aug}} \hookrightarrow P_{\mathrm{aug}}$ is pure (Theorem~3.2), closure under pure submodules places $\mathbb{Z}_{\mathrm{aug}} \in \mathrm{pureExt}(\mathcal{A}_0) \subseteq {}^\perp(\mathcal{A}_0^\perp)$.
+
+On the other hand, $\mathbb{Z}_{\mathrm{aug}} \notin \mathcal{K}_{\mathrm{div}}$: the element $1 \in \mathbb{Z}_{\mathrm{aug}}$ satisfies $1 \cdot \varepsilon = 0$, whereas for any prime $\ell$ an identity $1 = y \cdot \ell + w \cdot \varepsilon = \ell y$ in $\mathbb{Z}$ is impossible because $\ell \ge 2$; since $\mathbb{P}$ is infinite by Euclid's theorem, no finite set $S \subseteq \mathbb{P}$ excludes all primes. Lemma~3.4(2) therefore gives $\mathbb{Z}_{\mathrm{aug}} \notin \mathrm{pure}(\mathcal{A}_0)$, establishing $\mathrm{pure}(\mathcal{A}_0) \subsetneq \mathrm{pureExt}(\mathcal{A}_0)$ and ${}^\perp(\mathcal{A}_0^\perp) \neq \mathrm{pure}(\mathcal{A}_0)$.
+
+Finally, $\mathrm{Flat}\text{-}R \subseteq \mathrm{colim}(\mathcal{A}_0)$ by Proposition~2.4, and the inclusion is strict because $(\mathbb{Z}_2)_{\mathrm{aug}} \in \mathcal{A}_0 \subseteq \mathrm{colim}(\mathcal{A}_0)$ is not flat over $R$: the injective left $R$-linear map $f_\varepsilon : {}_R \mathbb{Z}_{\mathrm{aug}} \hookrightarrow {}_R R$, $n \mapsto n\varepsilon$, sends $1 \otimes_R 1 \in (\mathbb{Z}_2)_{\mathrm{aug}} \otimes_R \mathbb{Z}_{\mathrm{aug}}$ to $1 \otimes_R \varepsilon = (1 \cdot \varepsilon) \otimes_R 1 = 0$, while $1 \otimes_R 1 \neq 0$ because the balanced pairing $(x, n) \mapsto nx \in \mathbb{Z}_2$ sends it to $1 \neq 0$.
+\end{proof}
+
+\subsection{Failure of closure under direct products, double character modules, and subquotients}
+
+Write $\mathcal{A}_{\mathbb{F}} = \{(\mathbb{F}_p)_{\mathrm{aug}} : p \in \mathbb{P}\}$ (with $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$), $\Pi_{\mathbb{F}} = (\prod_{p \in \mathbb{P}} \mathbb{F}_p)_{\mathrm{aug}}$, and $\mathbb{Z}(2^\infty) = \mathbb{Z}[\frac{1}{2}]/\mathbb{Z} \subseteq \mathbb{Q}/\mathbb{Z}$ (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L3041}, \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L3046}, \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L3051}, \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L3064}).
+
+\begin{namedstmt}[{Non-closure under products, powers, double duals, and subquotients; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L4194}}]{Theorem~3.6}
+Let $R = \mathbb{Z}[\varepsilon]/(\varepsilon^2)$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item One has $\Pi_{\mathbb{F}} \notin {}^\perp(\mathcal{A}_{\mathbb{F}}^\perp)$.
+\item The countable power $((\mathbb{Z}(2^\infty))_{\mathrm{aug}})^{\mathbb{N}}$ does not belong to ${}^\perp(\{(\mathbb{Z}(2^\infty))_{\mathrm{aug}}\}^\perp)$.
+\item The direct sum $W = (\bigoplus_{p \in \mathbb{P}} \mathbb{F}_p)_{\mathrm{aug}}$ lies in ${}^\perp(\mathcal{A}_{\mathbb{F}}^\perp)$, whereas its double character module $W^{++}$ does not lie in ${}^\perp(\mathcal{A}_{\mathbb{F}}^\perp)$.
+\item Over $\mathbb{Z}$, $\mathbb{Z}/4\mathbb{Z} \notin {}^\perp(\{\mathbb{Z}/2\mathbb{Z}\}^\perp)$ and $\mathbb{Z}/2\mathbb{Z} \notin {}^\perp(\{\mathbb{Z}/4\mathbb{Z}\}^\perp)$.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+Define the left $R$-linear monomorphism $f_{\mathbb{Q}} : {}_R \mathbb{Q}_{\mathrm{aug}} \to {}_R \mathbb{Q}[\varepsilon]/(\varepsilon^2)$ by $f_{\mathbb{Q}}(q) = q \varepsilon$, and let $E_{\mathbb{Q}}$ be the resulting short exact sequence in $\mathrm{SES}(R\text{-}\mathrm{Mod})$. We claim that for every abelian group $A$,
+
+\begin{equation}\tag{15}
+A_{\mathrm{aug}} \perp E_{\mathbb{Q}} \iff A \text{ is a torsion abelian group}.
+\end{equation}
+
+Indeed, for any $x \in A$ and $q \in \mathbb{Q}$, $(A_{\mathrm{aug}} \otimes_R f_{\mathbb{Q}})(x \otimes_R q) = x \otimes_R q\varepsilon = (x \cdot \varepsilon) \otimes_R q = 0$, so $A_{\mathrm{aug}} \otimes_R f_{\mathbb{Q}} = 0$ identically; thus $A_{\mathrm{aug}} \perp E_{\mathbb{Q}}$ if and only if $A_{\mathrm{aug}} \otimes_R \mathbb{Q}_{\mathrm{aug}} = 0$. If $A$ is torsion and $x \in A$, $q \in \mathbb{Q}$, choose $n \ge 1$ with $nx = 0$; then $x \otimes_R q = x \otimes_R (n \cdot \frac{q}{n}) = (nx) \otimes_R \frac{q}{n} = 0$. Conversely, if $A_{\mathrm{aug}} \otimes_R \mathbb{Q}_{\mathrm{aug}} = 0$, then for every $x \in A$ the element $x \otimes_{\mathbb{Z}} 1$ dies in $A \otimes_{\mathbb{Z}} \mathbb{Q}$. Let $T = \{y \in A : \exists n \ge 1,\; ny = 0\}$ be the torsion subgroup of $A$; if $x \notin T$, then $x + T \in A/T$ has infinite additive order, so the homomorphism $\mathbb{Z}(x + T) \to \mathbb{Q}$ sending $m(x + T) \mapsto m$ extends to an additive map $\lambda : A/T \to \mathbb{Q}$ by divisibility (hence $\mathbb{Z}$-injectivity) of $\mathbb{Q}$, and the balanced pairing $(y, q) \mapsto q \lambda(y + T) \in \mathbb{Q}$ sends $x \otimes_R 1$ to $\lambda(x + T) = 1 \neq 0$, a contradiction. Hence $x \in T$, proving (15).
+
+Now (1) and (2) follow immediately from (15). Every $\mathbb{F}_p$ is torsion, so $E_{\mathbb{Q}} \in \mathcal{A}_{\mathbb{F}}^\perp$, whereas $(1)_{p \in \mathbb{P}} \in \prod_{p \in \mathbb{P}} \mathbb{F}_p$ has infinite order (for any $n \ge 1$, pick a prime $p > n$; then $n \not\equiv 0 \pmod{p}$), so $\Pi_{\mathbb{F}} \not\perp E_{\mathbb{Q}}$. Similarly, every element of $\mathbb{Z}(2^\infty)$ is annihilated by some $2^k$, so $E_{\mathbb{Q}} \in \{(\mathbb{Z}(2^\infty))_{\mathrm{aug}}\}^\perp$, whereas the sequence $u = (\frac{1}{2^{k+1}} + \mathbb{Z})_{k \ge 0} \in \mathbb{Z}(2^\infty)^{\mathbb{N}}$ has infinite order (for any $n \ge 1$, choose $k$ with $2^{k+1} > n$; then $n u_k = \frac{n}{2^{k+1}} + \mathbb{Z} \neq 0$), so $((\mathbb{Z}(2^\infty))_{\mathrm{aug}})^{\mathbb{N}} \not\perp E_{\mathbb{Q}}$.
+
+For (3), $W = (\bigoplus_{p \in \mathbb{P}} \mathbb{F}_p)_{\mathrm{aug}} \in \mathrm{colim}(\mathcal{A}_{\mathbb{F}}) \subseteq {}^\perp(\mathcal{A}_{\mathbb{F}}^\perp)$ by Proposition~2.4. Observe that $W^+ \cong (\prod_{p \in \mathbb{P}} \mathbb{F}_p^+)_{\mathrm{aug}}$ is annihilated by $\varepsilon$, and hence $W^{++}$ is also an augmentation module annihilated by $\varepsilon$. Let $H_{\mathrm{fin}} \subseteq W^+$ be the subgroup of characters vanishing on all but finitely many summands $\mathbb{F}_p$, and set $Q_0 = W^+/H_{\mathrm{fin}}$. The quotient $Q_0$ is both torsion-free and divisible: if $n \ge 1$ and $\chi = (\chi_p) \in W^+$ has $n\chi \in H_{\mathrm{fin}}$, then for every prime $p \nmid n$ outside the finite support of $n\chi$ we have $n\chi_p = 0$ and $p\chi_p = 0$, hence $\chi_p = 0$ by B\'ezout's identity, so $\chi \in H_{\mathrm{fin}}$; and for any $n \ge 1$ and $\chi = (\chi_p) \in W^+$, choosing $u_p \in \mathbb{Z}$ with $n u_p \equiv 1 \pmod{p}$ for each $p \nmid n$ and putting $\psi_p = u_p \chi_p$ (with $\psi_p = 0$ for $p \mid n$) yields $\chi - n\psi \in H_{\mathrm{fin}}$. Moreover, $Q_0 \neq 0$: defining $\chi_1 \in W^+$ on each $\mathbb{F}_p$ by $a \bmod p \mapsto \frac{a}{p} + \mathbb{Z} \in \mathbb{Q}/\mathbb{Z}$ gives $\chi_1 \notin H_{\mathrm{fin}}$ since $\mathbb{P}$ is infinite. Thus $Q_0$ carries a $\mathbb{Q}$-vector space structure and embeds $\mathbb{Q}$ via $q \mapsto q \bar{\chi}_1$. Extending the homomorphism $\gamma : \mathbb{Q}\bar{\chi}_1 \to \mathbb{Q}/\mathbb{Z}$, $q\bar{\chi}_1 \mapsto q + \mathbb{Z}$, along $\mathbb{Q}\bar{\chi}_1 \hookrightarrow Q_0$ by injectivity of $\mathbb{Q}/\mathbb{Z}$ gives $\tilde{\gamma} : Q_0 \to \mathbb{Q}/\mathbb{Z}$, whose pullback $\Phi \in W^{++}$ has infinite additive order: for every $n \ge 1$, choosing $\psi_n \in W^+$ representing $\frac{1}{2n}\bar{\chi}_1 \in Q_0$ gives $(n\Phi)(\psi_n) = \tilde{\gamma}(\frac{1}{2} \bar{\chi}_1) = \frac{1}{2} + \mathbb{Z} \neq 0$. By (15), $W^{++} \not\perp E_{\mathbb{Q}}$, so $W^{++} \notin {}^\perp(\mathcal{A}_{\mathbb{F}}^\perp)$.
+
+For (4), over $\mathbb{Z}$ and any $m \ge 1$, tensoring a short exact sequence $0 \to A \xrightarrow{f} B \to C \to 0$ with $\mathbb{Z}/m\mathbb{Z}$ gives $A/mA \to B/mB$, which is injective if and only if $f(A) \cap mB = m f(A)$. First consider the short exact sequence $E_{2, 2}$ associated to the injective map $f_{2, 2} : \mathbb{Z}/4\mathbb{Z} \to \mathbb{Z}/8\mathbb{Z} \oplus \mathbb{Z}/2\mathbb{Z}$, $f_{2, 2}(a \bmod 4) = (2a \bmod 8, a \bmod 2)$. If $f_{2, 2}(a \bmod 4) = 2(b_1, b_2) = (2b_1 \bmod 8, 0)$, then $a$ is even, so $a \bmod 4 \in 2(\mathbb{Z}/4\mathbb{Z})$; thus $\mathbb{Z}/2\mathbb{Z} \perp E_{2, 2}$. On the other hand, $f_{2, 2}(2 \bmod 4) = (4 \bmod 8, 0) = 4(1 \bmod 8, 0) \in 4(\mathbb{Z}/8\mathbb{Z} \oplus \mathbb{Z}/2\mathbb{Z})$ whereas $2 \bmod 4 \notin 4(\mathbb{Z}/4\mathbb{Z}) = 0$; thus $\mathbb{Z}/4\mathbb{Z} \not\perp E_{2, 2}$, giving $\mathbb{Z}/4\mathbb{Z} \notin {}^\perp(\{\mathbb{Z}/2\mathbb{Z}\}^\perp)$ (refuting closure under general extensions). Second consider $E_{2, 1} : 0 \to \mathbb{Z}/2\mathbb{Z} \xrightarrow{\cdot 2} \mathbb{Z}/4\mathbb{Z} \to \mathbb{Z}/2\mathbb{Z} \to 0$. Since $4(\mathbb{Z}/4\mathbb{Z}) = 0$, we have $\mathbb{Z}/4\mathbb{Z} \perp E_{2, 1}$, whereas $2 \in \mathrm{im}(\cdot 2) \cap 2(\mathbb{Z}/4\mathbb{Z})$ and $2(\mathbb{Z}/2\mathbb{Z}) = 0$, so $\mathbb{Z}/2\mathbb{Z} \not\perp E_{2, 1}$ and $\mathbb{Z}/2\mathbb{Z} \notin {}^\perp(\{\mathbb{Z}/4\mathbb{Z}\}^\perp)$ (refuting closure under submodules and quotients).
+\end{proof}
+
+\section{Sharp Truncated-Polynomial Dichotomy and Minimum Counterexample Ring of Order Eight}
+
+\subsection{Truncated polynomial algebras and the length-two uniserial case}
+
+For a field $k$ and an integer $d \ge 0$, let $T_k(d) = k \oplus (k^d)$ be the commutative trivial square-zero extension (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L4395}) with multiplication $(a_1, v_1)(a_2, v_2) = (a_1 a_2, a_1 v_2 + a_2 v_1)$, and let $\mathfrak{m} = (x_1, \dots, x_d) \subseteq k[x_1, \dots, x_d]$. Say that \emph{colimit closure holds over $R$} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L4385}) if ${}^\perp(\mathcal{A}^\perp) = \mathrm{colim}(\mathcal{A})$ for all $\mathcal{A} \subseteq \mathrm{Mod}\text{-}R$.
+
+\begin{namedstmt}[{Truncated polynomial presentation; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L4565}}]{Lemma~4.1}
+For every field $k$ and every integer $d \ge 0$, there is a $k$-algebra isomorphism $T_k(d) \cong k[x_1, \dots, x_d] / \mathfrak{m}^2$. In particular, $\dim_k T_k(d) = 1 + d$, and if $k$ is finite then $|T_k(d)| = |k|^{1 + d}$.
+\end{namedstmt}
+
+\begin{proof}
+Define the unique $k$-algebra homomorphism $\Phi : k[x_1, \dots, x_d] \to T_k(d)$ sending $x_i \mapsto (0, e_i)$, where $e_1, \dots, e_d$ is the standard basis of $k^d$. Every element of $\mathfrak{m}$ maps into $0 \oplus k^d$, and $(0, v_1)(0, v_2) = (0, 0)$, so $\mathfrak{m}^2 \subseteq \ker(\Phi)$ and $\Phi$ descends to $\bar{\Phi} : k[x_1, \dots, x_d]/\mathfrak{m}^2 \to T_k(d)$. Define $\Psi : T_k(d) \to k[x_1, \dots, x_d]/\mathfrak{m}^2$ by $\Psi(a, v) = a + \sum_{i=1}^d v_i x_i + \mathfrak{m}^2$; since $x_i x_j \in \mathfrak{m}^2$, $\Psi$ is a $k$-algebra homomorphism. Clearly $\bar{\Phi}(\Psi(a, v)) = (a, v)$, and $\Psi \circ \bar{\Phi}$ fixes $k$ and every generator $x_i + \mathfrak{m}^2$, hence equals the identity.
+\end{proof}
+
+\begin{namedstmt}[{Commutative length-two uniserial local rings}]{Lemma~4.2}
+Let $R$ be a commutative ring possessing an element $\pi \in R$ such that $\pi \neq 0$, $\pi^2 = 0$, and every $r \in R$ is either a unit or a multiple of $\pi$. Set $S = R/(\pi)$. Then every $R$-module $M$ splits as $M \cong R^{(I)} \oplus S^{(J)}$ for some index sets $I$ and $J$, colimit closure holds over $R$, and $|\mathrm{Gal}_{\mathrm{Mod}}(R)| = 2$, with sole closed classes $\mathrm{Flat}\text{-}R$ and $\mathrm{Mod}\text{-}R$.
+\end{namedstmt}
+
+\begin{proof}
+Notice first that $S = R/(\pi)$ is a field: any nonzero coset $\bar{r} \in S$ has $\pi \nmid r$, hence $r \in R^\times$ by hypothesis. For any $R$-module $M$, consider the submodule $\pi M \subseteq M[\pi] = \{x \in M : \pi x = 0\}$. Both $\pi M$ and $M[\pi]$ are annihilated by $\pi$ and are therefore $S$-vector spaces. Choose an $S$-basis $\{y_i\}_{i \in I}$ of $\pi M$, lift each $y_i$ to $e_i \in M$ with $\pi e_i = y_i$, and choose a complementary $S$-subspace $W \subseteq M[\pi]$ with $M[\pi] = \pi M \oplus W$ and an $S$-basis $\{w_j\}_{j \in J}$ of $W$. Define the $R$-linear map $\Phi : R^{(I)} \oplus S^{(J)} \to M$ sending the $i$-th generator of $R^{(I)}$ to $e_i$ and the $j$-th generator of $S^{(J)}$ to $w_j$.
+
+\begin{itemize}[leftmargin=1.8em]
+
+\item \emph{Surjectivity.} Given $x \in M$, the element $\pi x \in \pi M$ expands as $\sum_{i \in F} \bar{r}_i y_i = \pi \sum_{i \in F} r_i e_i$ ($F \subseteq I$ finite); then $x' = x - \sum_{i \in F} r_i e_i$ lies in $M[\pi] = \pi M \oplus W$, so $x' = \sum_{i \in F'} s_i (\pi e_i) + w$ with $w \in W = \mathrm{im}(S^{(J)})$, giving $x = \sum_i (r_i + \pi s_i) e_i + w \in \mathrm{im}(\Phi)$.
+
+\item \emph{Injectivity.} Suppose $\sum_i r_i e_i + \sum_j \bar{t}_j w_j = 0$. Multiplying by $\pi$ kills $w_j$ and $\pi e_i$ and yields $\sum_i \bar{r}_i y_i = 0$ in $\pi M$; by $S$-linear independence of $\{y_i\}$, each $\bar{r}_i = 0$, so $r_i = u_i \pi$ for some $u_i \in R$ (here we use that $\pi r = 0$ implies $r \in (\pi)$ since a unit cannot annihilate $\pi \neq 0$). Substituting gives $\sum_i \bar{u}_i y_i + \sum_j \bar{t}_j w_j = 0$ in $\pi M \oplus W$; directness and $S$-basis independence force every $\bar{u}_i = 0$ (hence $r_i = u_i \pi = 0$ as $\pi^2 = 0$) and every $\bar{t}_j = 0$.
+
+\end{itemize}
+
+Thus $M \cong R^{(I)} \oplus S^{(J)}$. In particular, if $J = \emptyset$, then $M \cong R^{(I)}$ is free and belongs to $\mathrm{Flat}\text{-}R = \mathrm{colim}(\emptyset)$; if $J \neq \emptyset$, then $S$ is a direct summand of $M$. Moreover, $S \notin \mathrm{Flat}\text{-}R$: the injective map $f_\pi : S \hookrightarrow R$, $\bar{r} \mapsto r\pi$ (well-defined since $\pi^2 = 0$, injective since $r\pi = 0 \Rightarrow \pi \mid r$), has $S \otimes_R f_\pi = 0$ whereas $S \otimes_R S \cong S \neq 0$ (since $1 \neq 0$ as $\pi \neq 0$). Now let $\mathcal{A} \subseteq \mathrm{Mod}\text{-}R$ be arbitrary. If every $M \in \mathcal{A}$ lies in $\mathrm{Flat}\text{-}R$, then $\mathrm{Flat}\text{-}R \subseteq \mathrm{colim}(\mathcal{A}) \subseteq {}^\perp(\mathcal{A}^\perp) \subseteq {}^\perp((\mathrm{Flat}\text{-}R)^\perp) = \mathrm{Flat}\text{-}R$. Otherwise some $M \in \mathcal{A}$ has $J \neq \emptyset$, so $S$ is a direct summand of $M$; then $S \in \mathrm{colim}(\mathcal{A})$, and since $R \in \mathrm{colim}(\mathcal{A})$ as well, every module $R^{(I)} \oplus S^{(J)}$ lies in $\mathrm{colim}(\mathcal{A})$, yielding $\mathrm{colim}(\mathcal{A}) = {}^\perp(\mathcal{A}^\perp) = \mathrm{Mod}\text{-}R$. Hence colimit closure holds over $R$, and $\mathrm{Gal}_{\mathrm{Mod}}(R) = \{\mathrm{Flat}\text{-}R, \mathrm{Mod}\text{-}R\}$ has exact cardinality $2$.
+\end{proof}
+
+\subsection{Kronecker embedding and polynomial-adic disproof for \texorpdfstring{$d \ge 2$}{d >= 2}}
+
+Fix an arbitrary field $k$ and an integer $d \ge 2$, and set $R = T_k(d) = k \oplus k^d$. Because $d \ge 2$, we have two distinct coordinates $0, 1 \in \{0, \dots, d - 1\}$ on $k^d$. Define the $k$-linear map $\kappa : R \to k[X]$ by $\kappa(a, v) = v_0 + v_1 X$. For every $k[X]$-module $U$, define the \emph{Kronecker $R$-module} $K(U) = U \oplus U$ with right $R$-action
+
+\begin{equation}\tag{16}
+(u_1, u_2) \cdot (a, v) = (a u_1,\; a u_2 + \kappa(a, v) u_1)
+  = (a u_1,\; a u_2 + (v_0 + v_1 X) u_1).
+\end{equation}
+
+Since $k[X]$ is commutative and $\kappa((a, v)(a', v')) = a \kappa(a', v') + a' \kappa(a, v)$, one checks directly that $((u_1, u_2) \cdot r) \cdot r' = (u_1, u_2) \cdot (rr')$, making $K$ a faithful exact functor from $k[X]\text{-}\mathrm{Mod}$ to $\mathrm{Mod}\text{-}R$ acting diagonally on morphisms: $K(g)(u_1, u_2) = (g(u_1), g(u_2))$.
+
+\begin{namedstmt}[{Three fundamental properties of the Kronecker functor $K$}]{Lemma~4.3}
+Let $k$ be a field and $d \ge 2$, and set $R = T_k(d)$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item Endomorphism rigidity: for any $k[X]$-modules $U, W$ and any $R$-linear map $\Phi : K(U) \to K(W)$, writing $\Phi(u, 0) = (\alpha(u), \gamma(u))$ and $\Phi(0, u) = (\beta(u), \delta(u))$, one has $\beta = 0$, $\alpha = \delta$, and $\alpha \in \mathrm{Hom}_{k[X]}(U, W)$.
+\item Purity transfer: if $g : U \to W$ is a pure $k[X]$-module monomorphism, then $K(g) : K(U) \to K(W)$ is a pure monomorphism in $\mathrm{Mod}\text{-}R$.
+\item Finitely presented test obstruction: if $U$ is a $k[X]$-module with $\mathrm{Hom}_{k[X]}(U, k[X]) = 0$, then $K(k[X]) \notin \mathrm{colim}(\{K(U)\})$.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+Set $\varepsilon_0 = (0, e_0)$ and $\varepsilon_1 = (0, e_1)$ in $R$, so $\kappa(\varepsilon_0) = 1$ and $\kappa(\varepsilon_1) = X$.
+
+For (1), let $\Phi : K(U) \to K(W)$ be $R$-linear. Since $(0, u) \cdot \varepsilon_0 = (0, 0)$, we have $(0, 0) = \Phi(0, u) \cdot \varepsilon_0 = (0, \beta(u))$, hence $\beta(u) = 0$. Next $(0, u) = (u, 0) \cdot \varepsilon_0$ yields $(0, \delta(u)) = \Phi(u, 0) \cdot \varepsilon_0 = (0, \alpha(u))$, so $\delta = \alpha$. Finally $(0, Xu) = (u, 0) \cdot \varepsilon_1$ yields $(0, \alpha(Xu)) = (0, \delta(Xu)) = \Phi(u, 0) \cdot \varepsilon_1 = (0, X \alpha(u))$, so $\alpha(Xu) = X \alpha(u)$; as $k$-linearity follows from the action of $(a, 0)$, we get $\alpha \in \mathrm{Hom}_{k[X]}(U, W)$.
+
+For (2), let $N$ be any left $R$-module and set $B_N = K(k[X]) \otimes_R N$. Endow $B_N$ with a $k[X]$-module structure via $f \cdot z = (K(\mu_f) \otimes_R \mathrm{id}_N)(z)$, where $\mu_f : k[X] \to k[X]$ is multiplication by $f$ (functoriality of $K$ verifies the module axioms). For every $k[X]$-module $A$, define mutually inverse group homomorphisms
+
+\[
+\alpha_A : K(A) \otimes_R N \longrightarrow A \otimes_{k[X]} B_N,
+\qquad
+\beta_A : A \otimes_{k[X]} B_N \longrightarrow K(A) \otimes_R N,
+\]
+
+by $\alpha_A((u_1, u_2) \otimes_R n) = u_1 \otimes_{k[X]} ((1, 0) \otimes_R n) + u_2 \otimes_{k[X]} ((0, 1) \otimes_R n)$ and $\beta_A(u \otimes_{k[X]} ((f_1, f_2) \otimes_R n)) = (f_1 u, f_2 u) \otimes_R n$. For $r = (a, v) \in R$, $R$-balancing of $\alpha_A$ follows from $(1, 0) \cdot r = (a, \kappa(r))$ and $(0, 1) \cdot r = (0, a)$ in $K(k[X])$:
+
+\begin{align*}
+\begin{aligned}
+\alpha_A((u_1, u_2) \cdot r \otimes_R n)
+  &= (a u_1) \otimes_{k[X]} ((1, 0) \otimes_R n)
+     + (a u_2 + \kappa(r) u_1) \otimes_{k[X]} ((0, 1) \otimes_R n) \\
+  &= u_1 \otimes_{k[X]} ((a, \kappa(r)) \otimes_R n)
+     + u_2 \otimes_{k[X]} ((0, a) \otimes_R n) \\
+  &= u_1 \otimes_{k[X]} ((1, 0) \otimes_R rn)
+     + u_2 \otimes_{k[X]} ((0, 1) \otimes_R rn)
+   = \alpha_A((u_1, u_2) \otimes_R rn).
+\end{aligned}
+\end{align*}
+
+Conversely, $\beta_A$ is well-defined because $(u, z) \mapsto (K(\ell_u) \otimes_R \mathrm{id}_N)(z)$ (with $\ell_u : k[X] \to A$, $f \mapsto fu$) is $k[X]$-bilinear, $\beta_A$ and $\alpha_A$ are inverse on generators, and $\alpha_W \circ (K(g) \otimes_R \mathrm{id}_N) = (g \otimes_{k[X]} \mathrm{id}_{B_N}) \circ \alpha_U$. Since $g$ is pure over $k[X]$, $g \otimes_{k[X]} \mathrm{id}_{B_N}$ is injective, and hence $K(g) \otimes_R \mathrm{id}_N$ is injective for every $N$.
+
+For (3), form the one-relator right $R$-module $V_2 = R_R^2 / \langle e^{(1)} \varepsilon_1 - e^{(2)} \varepsilon_0 \rangle$, which is finitely presented over $R$ as the cokernel of $R_R \to R_R^2$, $r \mapsto (e^{(1)} \varepsilon_1 - e^{(2)} \varepsilon_0) r$. Because $(1, 0) \cdot \varepsilon_1 = (0, X) = (X, 0) \cdot \varepsilon_0$ in $K(k[X])$, there is a well-defined $R$-linear map $u_2 : V_2 \to K(k[X])$ sending $\bar{e}^{(1)} \mapsto (1, 0)$ and $\bar{e}^{(2)} \mapsto (X, 0)$. Assume $K(k[X]) \in \mathrm{colim}(\{K(U)\})$. By Proposition~2.5, $u_2$ factors as $u_2 = w \circ v$ through some $P = R_R^b \oplus K(U)^a$ ($a, b \ge 0$). Write the $s$-th $R_R$-coordinate of $v(\bar{e}^{(1)})$ and $v(\bar{e}^{(2)})$ as $(c_s^{(1)}, v_s^{(1)})$ and $(c_s^{(2)}, v_s^{(2)})$, and write the $t$-th $K(U)$-coordinate of $v(\bar{e}^{(1)})$ as $(y_t, y'_t)$. The relation $v(\bar{e}^{(1)}) \varepsilon_1 = v(\bar{e}^{(2)}) \varepsilon_0$ gives $(0, c_s^{(1)} e_1) = (0, c_s^{(2)} e_0)$ in $R_R$ for each $1 \le s \le b$; because $d \ge 2$, the basis vectors $e_0$ and $e_1$ are linearly independent in $k^d$, forcing $c_s^{(1)} = 0$ and hence $((c_s^{(1)}, v_s^{(1)}) \cdot \varepsilon_0)_{s=1}^b = 0$. Therefore $v(\bar{e}^{(1)} \varepsilon_0) = (0, (0, y_t)_{t=1}^a)$. Applying $w$ and using part (1) to identify the second-to-second component of $w$ on the $t$-th $K(U)$-summand with some $\alpha_t \in \mathrm{Hom}_{k[X]}(U, k[X])$ yields
+
+\begin{equation}\tag{17}
+(0, 1) = u_2(\bar{e}^{(1)} \varepsilon_0) = w(v(\bar{e}^{(1)} \varepsilon_0))
+  = \Bigl(0,\; \sum_{t=1}^a \alpha_t(y_t)\Bigr).
+\end{equation}
+
+Since $\mathrm{Hom}_{k[X]}(U, k[X]) = 0$, the right-hand side is $(0, 0)$, giving $1 = 0$ in $k[X]$, a contradiction.
+\end{proof}
+
+\begin{namedstmt}[{Sharp truncated-polynomial dichotomy; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L5615}}]{Theorem~4.4}
+For every field $k$ and every integer $d \ge 0$, colimit closure holds over $T_k(d)$ if and only if $d \le 1$. Furthermore, $|\mathrm{Gal}_{\mathrm{Mod}}(T_k(0))| = 1$, $|\mathrm{Gal}_{\mathrm{Mod}}(T_k(1))| = 2$, and for every $d \ge 2$ there exists a module $M \in \mathrm{Mod}\text{-}T_k(d)$ such that ${}^\perp(\{M\}^\perp) \neq \mathrm{colim}(\{M\})$.
+\end{namedstmt}
+
+\begin{proof}
+If $d = 0$, then $T_k(0) \cong k$ is a field: every module is free, hence flat, so $\mathrm{colim}(\mathcal{A}) = {}^\perp(\mathcal{A}^\perp) = \mathrm{Mod}\text{-}T_k(0)$ for all $\mathcal{A}$ and $|\mathrm{Gal}_{\mathrm{Mod}}(T_k(0))| = 1$.
+
+If $d = 1$, set $\pi = (0, e_0) \in T_k(1)$. Then $\pi \neq 0$, $\pi^2 = 0$, and any $r = (a, v) \in T_k(1)$ either has $a \neq 0$, in which case $r$ is a unit with inverse $(a^{-1}, -a^{-2} v)$, or has $a = 0$, in which case $r = (v_0, 0) \pi \in (\pi)$. Lemma~4.2 gives colimit closure and $|\mathrm{Gal}_{\mathrm{Mod}}(T_k(1))| = 2$.
+
+Now assume $d \ge 2$, and let $\mathrm{Irr}_1(k[X])$ denote the set of monic irreducible polynomials in $k[X]$. This set is infinite over every field $k$ (given $p_1, \dots, p_m \in \mathrm{Irr}_1(k[X])$, an irreducible factor of $1 + \prod_{i=1}^m p_i$, normalized to be monic, differs from every $p_i$), and in particular contains the two distinct degree-$1$ polynomials $p_0 = X$ and $p_1 = X + 1$. For each $p \in \mathrm{Irr}_1(k[X])$, form the $p$-adic completion
+
+\begin{equation}\tag{18}
+\widehat{k[X]}_p = \varprojlim_{n \ge 0} k[X]/(p^n)
+  = \{(f_n + (p^n))_{n \ge 0} : f_{n+1} \equiv f_n \pmod{p^n} \text{ for all } n \ge 0\},
+\end{equation}
+
+with canonical ring homomorphism $\iota_p : k[X] \to \widehat{k[X]}_p$. We establish three elementary properties of $\widehat{k[X]}_p$:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+
+\item \emph{Injectivity of $\iota_p$ and torsion-freeness.} If $\iota_p(f) = 0$, then $p^n \mid f$ for all $n \ge 0$; since $\deg(p^n) = n \deg(p) \ge n > \deg(f)$ for $f \neq 0$, we get $f = 0$. More generally, if $q \in k[X] \setminus \{0\}$ and $x = (f_n + (p^n)) \in \widehat{k[X]}_p$ satisfy $\iota_p(q) x = 0$, factor $q = p^e u$ with $p \nmid u$; then for every $n$, $p^{n+e} \mid p^e u f_{n+e}$ forces $p^n \mid u f_{n+e}$, hence $p^n \mid f_{n+e}$ (as $\gcd(u, p^n) = 1$), so $f_n \equiv f_{n+e} \equiv 0 \pmod{p^n}$ and $x = 0$.
+
+\item \emph{Units.} If $q \in k[X]$ satisfies $p \nmid q$, then $\gcd(q, p^n) = 1$ for every $n \ge 0$, so $q \bmod p^n$ is invertible in $k[X]/(p^n)$ with unique inverse $g_n + (p^n)$; uniqueness makes $(g_n + (p^n))_{n \ge 0}$ compatible, so $\iota_p(q)$ is a unit in $\widehat{k[X]}_p$.
+
+\item \emph{Purity of the diagonal $\Delta : k[X] \hookrightarrow \widehat{C} = \prod_{p \in \mathrm{Irr}_1(k[X])} \widehat{k[X]}_p$.} Because $k[X]$ is a PID, a short exact sequence of $k[X]$-modules with torsion-free quotient is pure (as every torsion-free $k[X]$-module is flat). Suppose $g \in k[X] \setminus \{0\}$ and $x = (x_p) \in \widehat{C}$ satisfy $g x = \Delta(f)$ for some $f \in k[X]$. For every $p \in \mathrm{Irr}_1(k[X])$ and $m \ge 0$ with $p^m \mid g$, projecting $g x_p = \iota_p(f)$ modulo $p^m$ shows $p^m \mid f$. Since $k[X]$ is a PID and every irreducible is associate to a unique $p \in \mathrm{Irr}_1(k[X])$, this implies $g \mid f$, say $f = g h$. Then $g(x_p - \iota_p(h)) = 0$, so $x_p = \iota_p(h)$ for all $p$ by (1), giving $x = \Delta(h)$ and proving that $\widehat{C}/\Delta(k[X])$ is torsion-free and $\Delta$ is pure over $k[X]$.
+
+\end{enumerate}
+
+We also have $\mathrm{Hom}_{k[X]}(\widehat{C}, k[X]) = 0$: let $\alpha : \widehat{C} \to k[X]$ be $k[X]$-linear and decompose any $x \in \widehat{C}$ as $x = x^{(X)} + x^{(\neq X)}$ by isolating the coordinate $p_0 = X$. By property (2), $p_1 = X + 1$ is a unit in $\widehat{k[X]}_X$, so $(X + 1)^n \mid \alpha(x^{(X)})$ in $k[X]$ for every $n \ge 0$, forcing $\alpha(x^{(X)}) = 0$ by degree; and $p_0 = X$ is a unit in $\widehat{k[X]}_p$ for every $p \neq X$, so $X^n \mid \alpha(x^{(\neq X)})$ for every $n \ge 0$, forcing $\alpha(x^{(\neq X)}) = 0$. Hence $\alpha(x) = 0$.
+
+Finally, set $M = K(\widehat{C}) \in \mathrm{Mod}\text{-}T_k(d)$. Because $\Delta : k[X] \hookrightarrow \widehat{C}$ is pure over $k[X]$, Lemma~4.3(2) shows that $K(\Delta) : K(k[X]) \hookrightarrow M$ is pure in $\mathrm{Mod}\text{-}T_k(d)$, so $K(k[X]) \in \mathrm{pure}(\{M\}) \subseteq {}^\perp(\{M\}^\perp)$ by Corollary~2.8, while Lemma~4.3(3) and $\mathrm{Hom}_{k[X]}(\widehat{C}, k[X]) = 0$ give $K(k[X]) \notin \mathrm{colim}(\{M\})$. Thus ${}^\perp(\{M\}^\perp) \neq \mathrm{colim}(\{M\})$, and colimit closure fails over $T_k(d)$.
+\end{proof}
+
+\subsection{Sharp finite-ring threshold at order eight}
+
+Note that colimit closure and the cardinality $|\mathrm{Gal}_{\mathrm{Mod}}(R)|$ are invariant under ring isomorphism, and are also trivial when $|R| = 1$ (the zero ring, where every module is zero and $|\mathrm{Gal}_{\mathrm{Mod}}(R)| = 1$) and over any division ring or finite product of fields (which is von Neumann regular: every module is flat, giving $|\mathrm{Gal}_{\mathrm{Mod}}(R)| = 1$; see Theorem~5.6 below).
+
+\begin{namedstmt}[{Complete classification for $|R| \le 7$ and sharpness at $|R| = 8$; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L6153}}]{Theorem~4.5}
+Every finite unital ring $R$ with $|R| \le 7$ satisfies colimit closure and has $|\mathrm{Gal}_{\mathrm{Mod}}(R)| \in \{1, 2\}$. Conversely, the finite commutative local ring $R_8 = T_{\mathbb{F}_2}(2) \cong \mathbb{F}_2[x, y]/(x, y)^2$ has $|R_8| = 8$ and admits a module $M \in \mathrm{Mod}\text{-}R_8$ with ${}^\perp(\{M\}^\perp) \neq \mathrm{colim}(\{M\})$.
+\end{namedstmt}
+
+\begin{proof}
+First consider the sharpness witness $R_8 = T_{\mathbb{F}_2}(2)$: as an additive group, $R_8 = \mathbb{F}_2 \times \mathbb{F}_2^2$ has $|R_8| = 2^{1 + 2} = 8$; it is a commutative local ring because $(a, v) \in R_8^\times$ if and only if $a = 1$, so the non-units form the ideal $0 \oplus \mathbb{F}_2^2$; and Theorem~4.4 with $k = \mathbb{F}_2$ and $d = 2$ gives a singleton failure ${}^\perp(\{M\}^\perp) \neq \mathrm{colim}(\{M\})$.
+
+Now let $R$ be any finite unital ring with $1 \le |R| \le 7$, and let $m = \mathrm{char}(R) \ge 1$ be the additive order of $1_R$. By Lagrange's theorem on $(R, +)$, $m$ divides $|R|$; whenever $m = |R|$, the unique unital ring homomorphism $\mathbb{Z}/|R|\mathbb{Z} \to R$ is injective and hence (by finiteness) a ring isomorphism $R \cong \mathbb{Z}/|R|\mathbb{Z}$.
+
+\begin{itemize}[leftmargin=1.8em]
+
+\item \emph{Case $|R| = 1$.} Here $R = 0$ is von Neumann regular: colimit closure holds and $|\mathrm{Gal}_{\mathrm{Mod}}(R)| = 1$.
+
+\item \emph{Cases $|R| = p \in \{2, 3, 5, 7\}$ (prime).} Since $|R| > 1$, $1_R \neq 0$, so $m > 1$ and $m \mid p$ forces $m = p$, whence $R \cong \mathbb{F}_p$, a field; colimit closure holds and $|\mathrm{Gal}_{\mathrm{Mod}}(R)| = 1$.
+
+\item \emph{Case $|R| = 6$.} We have $m \in \{2, 3, 6\}$. If $m = 2$, then $(R, +)$ is an $\mathbb{F}_2$-vector space, forcing $|R| = 2^k$ by finite induction on linear spans, contradicting $|R| = 6$; likewise $m = 3$ forces $|R| = 3^k$, contradicting $|R| = 6$. Hence $m = 6$ and $R \cong \mathbb{Z}/6\mathbb{Z} \cong \mathbb{F}_2 \times \mathbb{F}_3$. Every element $a \in \mathbb{Z}/6\mathbb{Z}$ satisfies $a^3 = a$ (so $a = a \cdot a \cdot a \in aRa$), making $R$ von Neumann regular; colimit closure holds and $|\mathrm{Gal}_{\mathrm{Mod}}(R)| = 1$.
+
+\item \emph{Case $|R| = 4$.} Since $m \mid 4$ and $m > 1$, either $m = 4$ or $m = 2$. -  If $m = 4$, then $R \cong \mathbb{Z}/4\mathbb{Z}$, which satisfies the hypotheses of Lemma~4.2 with $\pi = 2 \bmod 4$ ($\pi \neq 0$, $\pi^2 = 0$, and $1, 3$ are units while $0, 2 \in (\pi)$); hence colimit closure holds and $|\mathrm{Gal}_{\mathrm{Mod}}(R)| = 2$. -  If $m = 2$, then $2x = 0$ for all $x \in R$, and $\mathbb{F}_2 \cdot 1_R = \{0, 1\}$ has size $2$. Pick any $\alpha \in R \setminus \{0, 1\}$. Then the four elements $0, 1, \alpha, 1 + \alpha$ are pairwise distinct (as $2 = 0$) and exhaust $R$. In particular $R$ is automatically commutative, because $1$ is central and $\alpha$ commutes with $0, 1, \alpha, 1 + \alpha$. Now expand $\alpha^2 \in \{0, 1, \alpha, 1 + \alpha\}$: 1.  If $\alpha^2 = 0$, the map $T_{\mathbb{F}_2}(1) \to R$, $(a, b) \mapsto a + b\alpha$, is a bijective ring homomorphism, so $R \cong T_{\mathbb{F}_2}(1)$ satisfies colimit closure with $|\mathrm{Gal}_{\mathrm{Mod}}(R)| = 2$ by Theorem~4.4 (or Lemma~4.2 with $\pi = \alpha$). 2.  If $\alpha^2 = 1$, set $\beta = 1 + \alpha \neq 0$; then $\beta^2 = 1 + 2\alpha + \alpha^2 = 0$, reducing to subcase (1) and giving $R \cong T_{\mathbb{F}_2}(1)$ with $|\mathrm{Gal}_{\mathrm{Mod}}(R)| = 2$. 3.  If $\alpha^2 = \alpha$, then every $x \in \{0, 1, \alpha, 1 + \alpha\}$ satisfies $x^2 = x$ (Boolean ring, $R \cong \mathbb{F}_2 \times \mathbb{F}_2$), so $x = x \cdot 1 \cdot x$ and $R$ is von Neumann regular; colimit closure holds and $|\mathrm{Gal}_{\mathrm{Mod}}(R)| = 1$. 4.  If $\alpha^2 = 1 + \alpha$, then $\alpha(1 + \alpha) = \alpha + 1 + \alpha = 1$, so every nonzero element in $\{1, \alpha, 1 + \alpha\}$ is invertible ($R \cong \mathbb{F}_4$, a field); colimit closure holds and $|\mathrm{Gal}_{\mathrm{Mod}}(R)| = 1$.
+
+\end{itemize}
+
+All orders $1 \le |R| \le 7$ are exhausted.
+\end{proof}
+
+\section{Positive Resolution and Galois Lattices over Principal Ideal Domains and Residue Rings}
+
+\subsection{Positive resolution over arbitrary principal ideal domains}
+
+Throughout Sections~5.1--5.3, let $R$ be a commutative principal ideal domain, and let $\mathrm{Irr}(R)$ be its set of irreducible elements (if $R$ is a field, $\mathrm{Irr}(R) = \emptyset$ and all statements hold trivially). Two irreducibles $p, q \in \mathrm{Irr}(R)$ are associates ($p \sim q$, meaning $q = up$ for some $u \in R^\times$) if and only if $(p) = (q)$, and we write $\mathcal{P}(R) = \mathrm{Irr}(R)/{\sim}$ (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L6347}, \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L6353}). Recall from (6) the invariants $\Sigma_p(M)$, $\Delta_p(M)$, $\Sigma_p(\mathcal{A})$, and $\Delta_p(\mathcal{A})$ (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L6252}, \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L6259}, \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L6264}, \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L6269}), which depend only on the associate class $[p] \in \mathcal{P}(R)$.
+
+For each $p \in \mathrm{Irr}(R)$ and each $k \ge 1$, define two model modules and two separating short exact sequences:
+
+\begin{itemize}[leftmargin=1.8em]
+
+\item The cyclic torsion module $C_{p, k} = R/(p^k)$, which satisfies $\Sigma_p(C_{p, k}) = \{k\}$, $\Delta_p(C_{p, k}) = \mathrm{false}$, and $\Sigma_q(C_{p, k}) = \emptyset$, $\Delta_q(C_{p, k}) = \mathrm{false}$ for every irreducible $q \nsim p$.
+
+\item The Pr\"ufer $p$-torsion module $R(p^\infty) = \varinjlim_{k \ge 1} R/(p^k)$ along the transition maps $\mu_{k, \ell} : R/(p^k) \to R/(p^\ell)$ sending $r + (p^k) \mapsto p^{\ell - k} r + (p^\ell)$ for $k \le \ell$. Denote by $\eta_k : R/(p^k) \hookrightarrow R(p^\infty)$ the canonical embeddings; then $R(p^\infty)$ is divisible over $R$ (hence injective over the PID $R$ by Baer's criterion): multiplication by $p$ is surjective because $p \cdot \eta_{k+1}(\bar{r}) = \eta_k(\bar{r})$, and multiplication by any irreducible $q \nsim p$ is an automorphism on every $R/(p^k)$ by B\'ezout's identity. Moreover, $\Sigma_p(R(p^\infty)) = \emptyset$ (as $p^k R(p^\infty) = R(p^\infty)$), $\Delta_p(R(p^\infty)) = \mathrm{true}$ (witnessed by $\eta_1(\bar{1}) \neq 0$), and $\Sigma_q(R(p^\infty)) = \emptyset$, $\Delta_q(R(p^\infty)) = \mathrm{false}$ for $q \nsim p$.
+
+\item For each $k \ge 1$, the height-$k$ test sequence $E_{p, k}$ associated to the injective $R$-linear map
+\begin{equation}\tag{19}
+f_{p, k} : R/(p^k) \longrightarrow R/(p^{k+1}) \oplus R/(p^{k-1}), \qquad f_{p, k}(r + (p^k)) = (pr + (p^{k+1}),\; r + (p^{k-1})).
+\end{equation}
+
+\item For each integer $B \ge 0$, the bounded-height test sequence $E^*_{p, B}$ associated to the injective $R$-linear map
+\begin{equation}\tag{20}
+h_{p, B} : R \longrightarrow R \oplus R/(p^B), \qquad h_{p, B}(r) = (pr,\; r + (p^B)).
+\end{equation}
+
+\end{itemize}
+
+\begin{namedstmt}[{Exact separation, cyclic summands, and Pr\"ufer realization over a PID}]{Lemma~5.1}
+Let $R$ be a PID, $p \in \mathrm{Irr}(R)$, and $M \in \mathrm{Mod}\text{-}R$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For every $k \ge 1$, one has $M \perp E_{p, k}$ if and only if $k \notin \Sigma_p(M)$.
+\item For every $B \ge 0$, one has $M \perp E^*_{p, B}$ if and only if $M[p] \cap p^B M = \{0\}$, which holds if and only if $\Sigma_p(M) \subseteq \{1, \dots, B\}$ and $\neg \Delta_p(M)$.
+\item For every $k \in \Sigma_p(M)$, the cyclic module $C_{p, k}$ is a direct summand of $M$.
+\item For every $\mathcal{A} \subseteq \mathrm{Mod}\text{-}R$: if $k \in \Sigma_p(\mathcal{A})$ then $C_{p, k} \in \mathrm{colim}(\mathcal{A})$, and if $\Delta_p(\mathcal{A})$ holds then $R(p^\infty) \in \mathrm{colim}(\mathcal{A})$.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+For (1), using the canonical identification $M \otimes_R (R/(a)) \cong M/aM$, the map $M \otimes_R f_{p, k}$ identifies with
+
+\[
+\theta_{p, k} : M / p^k M \longrightarrow (M / p^{k+1} M) \oplus (M / p^{k-1} M),
+\qquad
+y + p^k M \longmapsto (py + p^{k+1} M,\; y + p^{k-1} M).
+\]
+
+A coset $y + p^k M$ lies in $\ker(\theta_{p, k})$ if and only if $y = p^{k-1} y_0$ for some $y_0 \in M$ and $py = p^{k+1} w$ for some $w \in M$. Setting $x = y - p^k w = p^{k-1}(y_0 - pw)$ yields $px = 0$, $x \in p^{k-1} M$, and $x + p^k M = y + p^k M$; hence $y \notin p^k M$ if and only if $x \notin p^k M$, meaning that $x$ witnesses $k \in \Sigma_p(M)$. Conversely, any $x \in M[p] \cap p^{k-1} M \setminus p^k M$ defines a nonzero coset $x + p^k M \in \ker(\theta_{p, k})$. Thus $\theta_{p, k}$ is injective if and only if $k \notin \Sigma_p(M)$.
+
+For (2), $M \otimes_R h_{p, B}$ identifies with $M \to M \oplus (M/p^B M)$, $x \mapsto (px, x + p^B M)$, whose kernel is $M[p] \cap p^B M$; thus $M \perp E^*_{p, B}$ if and only if $M[p] \cap p^B M = \{0\}$. If $M[p] \cap p^B M = \{0\}$, then no $k > B$ can lie in $\Sigma_p(M)$ (as $p^{k-1} M \subseteq p^B M$) and $\Delta_p(M)$ cannot hold (as $\bigcap_{n \ge 0} p^n M \subseteq p^B M$). Conversely, if $\Sigma_p(M) \subseteq \{1, \dots, B\}$ and $x \in M[p] \cap p^B M$, induction on $n \ge B$ gives $x \in p^n M$ for all $n \ge B$ (since $n + 1 \notin \Sigma_p(M)$ forces $x \in p^{n+1} M$ whenever $x \in M[p] \cap p^n M$), so $x \in \bigcap_{n \ge 0} p^n M$, and then $\neg \Delta_p(M)$ forces $x = 0$.
+
+For (3), let $k \in \Sigma_p(M)$, witnessed by $x = p^{k-1} y \in M[p] \setminus p^k M$. Then $p^k y = px = 0$, defining $i : C_{p, k} \to M$ via $r + (p^k) \mapsto ry$. For the induced map $\bar{i} : C_{p, k} \to M/p^k M$, suppose $ry \in p^k M$ and $p^k \nmid r$; factoring $r = u p^j$ with $0 \le j \le k - 1$ and $p \nmid u$, and picking $v \in R$ with $uv \equiv 1 \pmod{p^k}$, yields $x = p^{k-1} y = p^{k - 1 - j} v (ry) \in p^{2k - 1 - j} M \subseteq p^k M$, a contradiction. Thus both $i$ and $\bar{i}$ are injective. Extending $\eta_k \circ \bar{i}^{-1} : \mathrm{im}(\bar{i}) \to R(p^\infty)$ along $\mathrm{im}(\bar{i}) \hookrightarrow M/p^k M$ by injectivity of $R(p^\infty)$ gives $\tilde{r} : M/p^k M \to R(p^\infty)$. Since $p^k(M/p^k M) = 0$, the image of $\tilde{r}$ lies in $R(p^\infty)[p^k] = \mathrm{im}(\eta_k) \cong C_{p, k}$, producing $r : M \to C_{p, k}$ with $r \circ i = \mathrm{id}_{C_{p, k}}$.
+
+For (4), if $k \in \Sigma_p(\mathcal{A})$, pick $M \in \mathcal{A}$ with $k \in \Sigma_p(M)$; then $C_{p, k}$ is a direct summand of $M$ by (3) and lies in $\mathrm{colim}(\mathcal{A})$. Suppose next that $\Delta_p(\mathcal{A})$ holds. If $\Sigma_p(\mathcal{A})$ is infinite, pick a strictly increasing sequence $1 \le k_1 < k_2 < \dots$ in $\Sigma_p(\mathcal{A})$; then each $C_{p, k_m} \in \mathrm{colim}(\mathcal{A})$ and $\varinjlim_m C_{p, k_m} \cong R(p^\infty)$ (via the jointly surjective embeddings $\eta_{k_m}$), so $R(p^\infty) \in \mathrm{colim}(\mathcal{A})$. Otherwise $\Sigma_p(\mathcal{A})$ is finite and some $M \in \mathcal{A}$ satisfies $\Delta_p(M)$, witnessed by $x \in M[p] \setminus \{0\}$ with $x \in \bigcap_{n \ge 0} p^n M$. Since $\Sigma_p(M) \subseteq \Sigma_p(\mathcal{A}) \subseteq \{1, \dots, B\}$ for some $B \ge 0$, every element of $M[p] \cap p^B M$ belongs to $\bigcap_{n \ge 0} p^n M$ as shown in (2). Construct a sequence $(x_m)_{m \ge 1}$ in $M$ inductively with $x_1 = x$, $p x_{m+1} = x_m$, $p^m x_m = 0$, and $x_m \in \bigcap_{n \ge 0} p^n M$: given $x_m$, write $x_m = p^{B+1} u$ and set $x_{m+1} = p^B u$; then $p x_{m+1} = x_m$, $p^{m+1} x_{m+1} = 0$, and for every $n \ge B$, writing $x_m = p^{n+1} u_n$ shows that $x_{m+1} - p^n u_n \in M[p] \cap p^B M \subseteq p^n M$, whence $x_{m+1} \in p^n M$ for all $n \ge 0$. The resulting map $j : R(p^\infty) \to M$, $\eta_m(\bar{1}) \mapsto x_m$, is injective (as $j(\eta_1(\bar{1})) = x \neq 0$ and $R(p^\infty)[p]$ is essential in $R(p^\infty)$) and splits because $R(p^\infty)$ is injective; hence $R(p^\infty) \in \mathrm{colim}(\mathcal{A})$.
+\end{proof}
+
+\begin{namedstmt}[{Complete positive resolution over every PID; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L7701}}]{Theorem~5.2}
+Let $R$ be any principal ideal domain and let $\mathcal{A} \subseteq \mathrm{Mod}\text{-}R$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item For every $N \in \mathrm{Mod}\text{-}R$, one has $N \in {}^\perp(\mathcal{A}^\perp)$ if and only if $N \in \mathrm{colim}(\mathcal{A})$, if and only if for every $p \in \mathrm{Irr}(R)$ one has $\Sigma_p(N) \subseteq \Sigma_p(\mathcal{A})$ and $(\Delta_p(N) \Rightarrow \Delta_p(\mathcal{A}))$.
+\item In particular, ${}^\perp(\mathcal{A}^\perp) = \mathrm{colim}(\mathcal{A})$, and every Galois-closed class of $R$-modules is closed under arbitrary direct products.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+By Proposition~2.4, $\mathrm{colim}(\mathcal{A}) \subseteq {}^\perp(\mathcal{A}^\perp)$. Suppose $N \in {}^\perp(\mathcal{A}^\perp)$ and $p \in \mathrm{Irr}(R)$. For any $k \ge 1$ outside $\Sigma_p(\mathcal{A})$, Lemma~5.1(1) gives $E_{p, k} \in \mathcal{A}^\perp$, hence $N \perp E_{p, k}$ and $k \notin \Sigma_p(N)$, so $\Sigma_p(N) \subseteq \Sigma_p(\mathcal{A})$. If $\neg \Delta_p(\mathcal{A})$, then $\Sigma_p(\mathcal{A}) \subseteq \{1, \dots, B\}$ for some $B \ge 0$ and no $M \in \mathcal{A}$ obeys $\Delta_p(M)$; Lemma~5.1(2) gives $E^*_{p, B} \in \mathcal{A}^\perp$, hence $N \perp E^*_{p, B}$ and $\neg \Delta_p(N)$.
+
+Conversely, let $N \in \mathrm{Mod}\text{-}R$ satisfy $\Sigma_p(N) \subseteq \Sigma_p(\mathcal{A})$ and $(\Delta_p(N) \Rightarrow \Delta_p(\mathcal{A}))$ for all $p \in \mathrm{Irr}(R)$. Let $D \subseteq N$ be the sum of all divisible submodules of $N$. Then $D$ is divisible, hence injective over the PID $R$, so $N \cong D \oplus N_{\mathrm{red}}$ where $N_{\mathrm{red}}$ has no nonzero divisible submodule.
+
+We first show $D \in \mathrm{colim}(\mathcal{A})$. The torsion submodule $T(D)$ of $D$ is divisible, hence splits off: $D \cong T(D) \oplus (D/T(D))$. The quotient $D/T(D)$ is torsion-free, hence flat over the PID $R$, so $D/T(D) \in \mathrm{colim}(\mathcal{A})$ by Proposition~2.4. Decompose $T(D) \cong \bigoplus_{[p] \in \mathcal{P}(R)} T_p(D)$ into its $p$-primary submodules $T_p(D) = \{x \in D : \exists m \ge 0,\; p^m x = 0\}$, each divisible. Choosing an $R/(p)$-basis $\{x_i\}_{i \in I_p}$ of $T_p(D)[p]$ and lifting each $x_i$ to a compatible chain $(x_{i, m})_{m \ge 1}$ in $T_p(D)$ with $p x_{i, m+1} = x_{i, m}$ defines an injective map $R(p^\infty)^{(I_p)} \to T_p(D)$ whose image is divisible (hence a direct summand) and contains $T_p(D)[p]$, forcing the complementary $p$-torsion summand to vanish; thus $T_p(D) \cong R(p^\infty)^{(I_p)}$. Whenever $I_p \neq \emptyset$, any basis vector $x_i$ witnesses $\Delta_p(D)$, hence $\Delta_p(N)$ and $\Delta_p(\mathcal{A})$, so $R(p^\infty) \in \mathrm{colim}(\mathcal{A})$ by Lemma~5.1(4). Taking coproducts puts $T(D)$ and $D$ in $\mathrm{colim}(\mathcal{A})$.
+
+We next show $N_{\mathrm{red}} \in \mathrm{colim}(\mathcal{A})$. Because $N_{\mathrm{red}}$ is a direct summand of $N$, $\Sigma_p(N_{\mathrm{red}}) \subseteq \Sigma_p(\mathcal{A})$ for all $p \in \mathrm{Irr}(R)$; moreover, if some $x \in N_{\mathrm{red}}[p] \setminus \{0\}$ lies in $\bigcap_{n \ge 0} p^n N_{\mathrm{red}}$, then $\Sigma_p(N_{\mathrm{red}})$ (and hence $\Sigma_p(\mathcal{A})$) must be infinite, for otherwise the chain construction in Lemma~5.1(4) embeds the nonzero divisible module $R(p^\infty)$ into $N_{\mathrm{red}}$. Set $\mathcal{G}_0(\mathcal{A}) = \{R\} \cup \{C_{p, k} : p \in \mathrm{Irr}(R),\; k \in \Sigma_p(\mathcal{A})\}$, a set of finitely generated modules contained in $\mathrm{colim}(\mathcal{A})$ (Lemma~2.3 and Lemma~5.1(4)). We claim that every $R$-linear map $u : G \to N_{\mathrm{red}}$ with $G$ finitely generated factors through a finite direct sum of members of $\mathcal{G}_0(\mathcal{A})$. By the structure theorem for finitely generated modules over a PID,
+
+\begin{equation}\tag{21}
+G \cong R^r \oplus \bigoplus_{t=1}^s R / (p_t^{m_t})
+\end{equation}
+
+with $r \ge 0$, $p_t \in \mathrm{Irr}(R)$, and $m_t \ge 1$, so it suffices to treat $G = R$ (trivial, as $R \in \mathcal{G}_0(\mathcal{A})$) and $G = C_{p, m}$, which we handle by induction on $m \ge 1$. Set $z = u(\bar{1}) \in N_{\mathrm{red}}$ (so $p^m z = 0$) and $x = p^{m-1} z \in N_{\mathrm{red}}[p]$. If $x = 0$, then $u$ descends to $C_{p, m-1}$ (zero when $m = 1$) and factors by induction. If $x \neq 0$, then either $x \in p^{k-1} N_{\mathrm{red}} \setminus p^k N_{\mathrm{red}}$ for some $k \ge m$ (giving $k \in \Sigma_p(N_{\mathrm{red}}) \subseteq \Sigma_p(\mathcal{A})$), or $x \in \bigcap_{n \ge 0} p^n N_{\mathrm{red}}$ (in which case $\Sigma_p(\mathcal{A})$ is infinite, so we may again choose $k \in \Sigma_p(\mathcal{A})$ with $k \ge m$). In both cases $C_{p, k} \in \mathcal{G}_0(\mathcal{A})$ and $x = p^{k-1} y$ for some $y \in N_{\mathrm{red}}$ with $p^k y = px = 0$. Then $z' = z - p^{k - m} y$ satisfies $p^{m-1} z' = 0$; factoring $\bar{1} \mapsto z' : C_{p, m-1} \to N_{\mathrm{red}}$ through $P'$ by induction and mapping $\bar{1} \mapsto y : C_{p, k} \to N_{\mathrm{red}}$ factors $u$ through $C_{p, k} \oplus P'$.
+
+Form the small comma category $\mathcal{I}_0$ whose objects are pairs $(P, h)$ with $P$ a finite direct sum of members of $\mathcal{G}_0(\mathcal{A})$ and $h : P \to N_{\mathrm{red}}$, and whose morphisms $(P_1, h_1) \to (P_2, h_2)$ are $R$-linear maps $\sigma : P_1 \to P_2$ with $h_2 \circ \sigma = h_1$. Then $\mathcal{I}_0$ is nonempty via $(0, 0)$, has binary upper bounds $(P_1 \oplus P_2, (h_1, h_2))$, and coequalizes any parallel pair $\sigma_1, \sigma_2 : (P_1, h_1) \to (P_2, h_2)$ because $P_2 / \mathrm{im}(\sigma_1 - \sigma_2)$ is finitely generated and its induced map to $N_{\mathrm{red}}$ factors through some $(P_3, h_3) \in \mathcal{I}_0$. Thus $\mathcal{I}_0$ is filtered. The canonical map $\varinjlim_{(P, h) \in \mathcal{I}_0} P \to N_{\mathrm{red}}$ is surjective (each $z \in N_{\mathrm{red}}$ is hit by $(R, r \mapsto rz)$) and injective (any $w \in \ker(h)$ is killed by factoring the finitely generated quotient $P/Rw \to N_{\mathrm{red}}$ through $\mathcal{I}_0$). Consequently $N_{\mathrm{red}} \in \mathrm{colim}(\mathcal{A})$ and $N \cong D \oplus N_{\mathrm{red}} \in \mathrm{colim}(\mathcal{A})$.
+
+Finally, for any family $(F_i)_{i \in I}$ in ${}^\perp(\mathcal{A}^\perp)$ and any $p \in \mathrm{Irr}(R)$, any witness to $k \in \Sigma_p(\prod_i F_i)$ has a coordinate witnessing $k \in \Sigma_p(F_i) \subseteq \Sigma_p(\mathcal{A})$, and any witness to $\Delta_p(\prod_i F_i)$ has a nonzero coordinate witnessing $\Delta_p(F_i)$ and hence $\Delta_p(\mathcal{A})$. By (1), $\prod_{i \in I} F_i \in {}^\perp(\mathcal{A}^\perp)$.
+\end{proof}
+
+\subsection{The Galois lattice over a PID and the local Kaplansky--Ulm coframe}
+
+Recall from (7) the complete lattice $\mathcal{L}$ (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L6275}): finite joins are componentwise unions $(S_1 \cup S_2, \max(\delta_1, \delta_2))$, arbitrary meets are componentwise intersections $(\bigcap_i S_i, \min_i \delta_i)$, and arbitrary joins are $\bigvee_i (S_i, \delta_i) = (S, \delta)$ where $S = \bigcup_i S_i$ and $\delta = 1$ if either some $\delta_i = 1$ or $S$ is infinite (and $\delta = 0$ otherwise). For any profile $I : \mathcal{P}(R) \to \mathcal{L}$, $I([p]) = (S_{[p]}, \delta_{[p]})$, set
+
+\begin{equation}\tag{22}
+\mathcal{C}_I = \{M \in \mathrm{Mod}\text{-}R : \forall p \in \mathrm{Irr}(R),\;
+  \Sigma_p(M) \subseteq S_{[p]} \text{ and } (\Delta_p(M) \Rightarrow \delta_{[p]} = 1)\}
+\end{equation}
+
+(\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L6358}).
+
+\begin{namedstmt}[{Complete classification of $\mathrm{Gal}_{\mathrm{Mod}}(R)$ and $\mathrm{Gal}_{\mathrm{SES}}(R)$ over a PID; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L7865}}]{Theorem~5.3}
+Let $R$ be a principal ideal domain.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item The assignment $I \mapsto \mathcal{C}_I$ defines a complete-lattice order isomorphism $\Phi : \prod_{[p] \in \mathcal{P}(R)} \mathcal{L} \xrightarrow{\sim} \mathrm{Gal}_{\mathrm{Mod}}(R)$, and consequently $\mathrm{Gal}_{\mathrm{SES}}(R) \cong \prod_{[p] \in \mathcal{P}(R)} \mathcal{L}^{\mathrm{op}}$.
+\item For every profile $I = (S_{[p]}, \delta_{[p]})$ and every short exact sequence $E : 0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$ of $R$-modules, one has $E \in \mathcal{C}_I^\perp$ if and only if, for every $p \in \mathrm{Irr}(R)$: -  (a) for every $k \in S_{[p]}$ and every $a \in A$, if $f(a) \in p^k B$ then $a \in p^k A$; and -  (b) if $\delta_{[p]} = 1$, then for every $k \ge 0$ and every $c \in C$ with $p^k c = 0$, there exist $m \ge 0$ and $b \in B$ such that $p^m b = 0$ and $g(b) = c$.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+Given any profile $I = (S_{[p]}, \delta_{[p]})$, assemble the generating class
+
+\begin{equation}\tag{23}
+\mathcal{A}_I = \{C_{p, k} : p \in \mathrm{Irr}(R),\; k \in S_{[p]}\}
+  \cup \{R(p^\infty) : p \in \mathrm{Irr}(R),\; \delta_{[p]} = 1\}.
+\end{equation}
+
+Using the exact spectra of $C_{p, k}$ and $R(p^\infty)$ noted before Lemma~5.1 (and invariance of $\Sigma_p$, $\Delta_p$ under associates), we obtain $\Sigma_p(\mathcal{A}_I) = S_{[p]}$ for every $p \in \mathrm{Irr}(R)$, and $\Delta_p(\mathcal{A}_I)$ holds if and only if either $\delta_{[p]} = 1$ or $S_{[p]}$ is infinite; since $(S_{[p]}, \delta_{[p]}) \in \mathcal{L}$, this holds if and only if $\delta_{[p]} = 1$. By Theorem~5.2(1), $\mathcal{C}_I = {}^\perp(\mathcal{A}_I^\perp) \in \mathrm{Gal}_{\mathrm{Mod}}(R)$, and recovering $I$ from $\mathcal{C}_I$ via $k \in S_{[p]} \iff C_{p, k} \in \mathcal{C}_I$ and $\delta_{[p]} = 1 \iff R(p^\infty) \in \mathcal{C}_I$ shows that $I \le I'$ holds if and only if $\mathcal{C}_I \subseteq \mathcal{C}_{I'}$. Surjectivity follows from Theorem~5.2(1): every $\mathcal{C} \in \mathrm{Gal}_{\mathrm{Mod}}(R)$ satisfies $\mathcal{C} = {}^\perp(\mathcal{C}^\perp) = \mathcal{C}_{I(\mathcal{C})}$ where $I(\mathcal{C})([p]) = (\Sigma_p(\mathcal{C}), \Delta_p(\mathcal{C})) \in \mathcal{L}$. Combining with Proposition~2.2 gives $\mathrm{Gal}_{\mathrm{SES}}(R) \cong \prod_{[p] \in \mathcal{P}(R)} \mathcal{L}^{\mathrm{op}}$, proving (1).
+
+For (2), since $\mathcal{C}_I = {}^\perp(\mathcal{A}_I^\perp)$, the triple-orthogonal identity gives $\mathcal{C}_I^\perp = \mathcal{A}_I^\perp$, so $E \in \mathcal{C}_I^\perp$ if and only if $C_{p, k} \perp E$ for all $k \in S_{[p]}$ and $R(p^\infty) \perp E$ whenever $\delta_{[p]} = 1$.
+
+\begin{itemize}[leftmargin=1.8em]
+
+\item For $C_{p, k} = R/(p^k)$, $C_{p, k} \otimes_R f$ identifies with $A/p^k A \to B/p^k B$, $a + p^k A \mapsto f(a) + p^k B$, which is injective if and only if $f(a) \in p^k B \Rightarrow a \in p^k A$, recovering condition (a).
+
+\item For $R(p^\infty) = \varinjlim_{n \ge 1} C_{p, n}$, identify $R(p^\infty) \otimes_R X$ with $\varinjlim_{n \ge 1} X/p^n X$ along multiplication by $p$, so a class $[n, x]$ ($x \in X$) vanishes if and only if there exists $s \ge 0$ such that $p^s x \in p^{n + s} X$, i.e. $p^s(x - p^n y) = 0$ for some $y \in X$. Suppose $R(p^\infty) \perp E$, and let $c \in C$ satisfy $p^k c = 0$. Choose $\tilde{b} \in B$ with $g(\tilde{b}) = c$; then $p^k \tilde{b} = f(a)$ for some $a \in A$. If $k = 0$, $c = 0$ lifts to $b = 0$ with $m = 0$. If $k \ge 1$, the class $[k, a] \in \varinjlim_n A/p^n A$ maps under $f$ to $[k, f(a)] = [k, p^k \tilde{b}] = 0$; injectivity gives $s \ge 0$ and $a' \in A$ with $p^s(a - p^k a') = 0$. Set $b = \tilde{b} - f(a') \in B$ and $m = k + s$: then $g(b) = g(\tilde{b}) = c$ and $p^m b = p^s(p^k \tilde{b} - p^k f(a')) = f(p^s(a - p^k a')) = 0$, establishing (b). Conversely, suppose (b) holds and $[k, a]$ maps to $0$ in $\varinjlim_n B/p^n B$, so $p^s(f(a) - p^k \tilde{b}) = 0$ for some $s \ge 0$ and $\tilde{b} \in B$. Applying $g$ yields $p^{k + s} g(\tilde{b}) = g(p^s f(a)) = 0$. By (b), choose $m \ge 0$ and $b \in B$ with $p^m b = 0$ and $g(b) = g(\tilde{b})$. Then $\tilde{b} - b = f(a')$ for some $a' \in A$, and $f(p^{s + m}(a - p^k a')) = p^m \cdot p^s(f(a) - p^k \tilde{b}) - p^{k + s}(p^m b) = 0$; injectivity of $f$ gives $p^{s + m}(a - p^k a') = 0$, so $[k, a] = 0$. Thus $R(p^\infty) \perp E$ is equivalent to (b).
+
+\end{itemize}
+\end{proof}
+
+\begin{namedstmt}[{Order-theoretic structure of $\mathcal{L}$; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L8050}}]{Proposition~5.4}
+The local Kaplansky--Ulm lattice $\mathcal{L}$ satisfies all properties listed in Theorem~1.4(3): it is a distributive, atomic, coatomic complete coframe (of cardinality $2^{\aleph_0}$) with atoms $\{(\{k\}, 0) : k \ge 1\} \cup \{(\emptyset, 1)\}$ and coatoms $\{(\mathbb{Z}_{\ge 1} \setminus \{k\}, 1) : k \ge 1\}$, and it is neither a frame nor a complemented lattice.
+\end{namedstmt}
+
+\begin{proof}
+Bottom and top are $\bot = (\emptyset, 0)$ and $\top = (\mathbb{Z}_{\ge 1}, 1)$. Because both finite joins and finite meets in $\mathcal{L}$ are computed componentwise as $(S_1 \cup S_2, \max(\delta_1, \delta_2))$ and $(S_1 \cap S_2, \min(\delta_1, \delta_2))$ (a union of two finite sets is finite, and a subset of a finite set is finite), finite distributivity $x \wedge (y \vee z) = (x \wedge y) \vee (x \wedge z)$ and the coframe law $x \vee \bigwedge_{y \in T} y = \bigwedge_{y \in T} (x \vee y)$ (using $S_x \cup \bigcap_{y \in T} S_y = \bigcap_{y \in T} (S_x \cup S_y)$ and $\max(\delta_x, \inf_{y \in T} \delta_y) = \inf_{y \in T} \max(\delta_x, \delta_y)$) hold immediately.
+
+For atoms, each $a_k = (\{k\}, 0)$ ($k \ge 1$) and $a_\infty = (\emptyset, 1)$ is strictly above $\bot$ and has no element strictly between $\bot$ and itself. Conversely, for any $x = (S, \delta) > \bot$, either $S$ contains some $k \ge 1$ (so $\bot < a_k \le x$, forcing $x = a_k$ if $x$ is an atom) or $S = \emptyset$ and $\delta = 1$ (so $x = a_\infty$). Thus $\mathcal{L}$ is atomic with the stated atoms.
+
+For coatoms, each $c_k = (\mathbb{Z}_{\ge 1} \setminus \{k\}, 1)$ ($k \ge 1$) lies in $\mathcal{L}$, satisfies $c_k < \top$, and any $y = (S, \delta)$ with $c_k < y$ must contain $k$ and have $\delta = 1$, hence $y = \top$. Conversely, for any $x = (S, \delta) < \top$, if some $k \ge 1$ lies outside $S$, then $x \le c_k < \top$ (forcing $x = c_k$ if $x$ is a coatom); it is impossible to have $S = \mathbb{Z}_{\ge 1}$ and $\delta = 0$ because $\mathbb{Z}_{\ge 1}$ is infinite. Thus $\mathcal{L}$ is coatomic with the stated coatoms.
+
+The frame law fails for $x = a_\infty = (\emptyset, 1)$ and $f(n) = (\{n + 1\}, 0)$ ($n \ge 0$): $\bigcup_{n \ge 0} \{n + 1\} = \mathbb{Z}_{\ge 1}$ is infinite, so $\bigvee_{n \ge 0} f(n) = (\mathbb{Z}_{\ge 1}, 1) = \top$ and $x \wedge \bigvee_{n \ge 0} f(n) = (\emptyset, 1)$, whereas $x \wedge f(n) = (\emptyset, 0) = \bot$ for every $n$, so $\bigvee_{n \ge 0} (x \wedge f(n)) = \bot \neq (\emptyset, 1)$. Finally, $a_\infty = (\emptyset, 1)$ has no complement: if $y = (S, \delta) \in \mathcal{L}$ satisfies $a_\infty \vee y = \top$, then $S = \emptyset \cup S = \mathbb{Z}_{\ge 1}$ is infinite, forcing $\delta = 1$ by (7), and hence $a_\infty \wedge y = (\emptyset, 1) \neq \bot$.
+\end{proof}
+
+\subsection{Boolean Galois lattices over residue rings \texorpdfstring{$\mathbb{Z}/n\mathbb{Z}$}{Z/nZ}}
+
+For an integer $n \ge 1$ with prime factorization $n = \prod_{p \mid n} p^{e_p}$ ($e_p = v_p(n) \ge 1$), let $\Gamma(n) = \{(p, k) : p \mid n,\; 1 \le k \le e_p - 1\}$ (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L8193}). Note that $|\Gamma(n)| = \sum_{p \mid n} (e_p - 1) = \Omega(n) - \omega(n)$, which vanishes precisely when $n$ is squarefree.
+
+\begin{namedstmt}[{Positive resolution and exact Boolean lattice over $\mathbb{Z}/n\mathbb{Z}$; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L8761}}]{Theorem~5.5}
+For every integer $n \ge 1$, colimit closure holds over $R = \mathbb{Z}/n\mathbb{Z}$, and there are complete-lattice order isomorphisms $\mathrm{Gal}_{\mathrm{Mod}}(\mathbb{Z}/n\mathbb{Z}) \cong \mathcal{P}(\Gamma(n))$ and $\mathrm{Gal}_{\mathrm{SES}}(\mathbb{Z}/n\mathbb{Z}) \cong \mathcal{P}(\Gamma(n))^{\mathrm{op}}$. In particular, (9) holds.
+\end{namedstmt}
+
+\begin{proof}
+When $n = 1$, $\mathbb{Z}/1\mathbb{Z} = 0$, $\Gamma(1) = \emptyset$, and both lattices have size $1 = 2^0$. Assume $n \ge 2$. By the Chinese remainder theorem, $R = \mathbb{Z}/n\mathbb{Z} \cong \prod_{p \mid n} \mathbb{Z}/p^{e_p}\mathbb{Z}$, and the primitive orthogonal idempotents yield a compatible primary decomposition of every $R$-module $M \cong \bigoplus_{p \mid n} M_{(p)}$, where $M_{(p)}$ is a $\mathbb{Z}/p^{e_p}\mathbb{Z}$-module (an abelian group annihilated by $p^{e_p}$). More directly, regard every $R$-module $M$ as a $\mathbb{Z}$-module with $nM = 0$. Because $p^{e_p} M_{(p)} = 0$, every nonzero element of $M[p]$ has $p$-height strictly smaller than $e_p$: if $x \in M[p]$ satisfies $x = p^{e_p} y$, writing $n = p^{e_p} m_p$ with $\gcd(p, m_p) = 1$ and choosing $u, v \in \mathbb{Z}$ with $up + v m_p = 1$ gives $x = u(px) + v m_p p^{e_p} y = v(ny) = 0$. Therefore the height-gap spectrum of $M$ at $p \mid n$ satisfies
+
+\begin{equation}\tag{24}
+\Sigma_p(M) \subseteq \{1, 2, \dots, e_p - 1\} \cup \{e_p\},
+\qquad
+\Delta_p(M) = \mathrm{false}.
+\end{equation}
+
+Crucially, the top exponent $k = e_p$ comes from the regular module $R$ itself, because $R \cong \bigoplus_{p \mid n} \mathbb{Z}/p^{e_p}\mathbb{Z}$ has $\mathbb{Z}/p^{e_p}\mathbb{Z}$ as a direct summand. Restricting any $\mathcal{A} \subseteq \mathrm{Mod}\text{-}R$ to its coordinate set
+
+\begin{equation}\tag{25}
+\gamma(\mathcal{A}) = \{(p, k) \in \Gamma(n) : \exists M \in \mathcal{A},\; k \in \Sigma_p(M)\}
+  \subseteq \Gamma(n),
+\end{equation}
+
+we verify three facts:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+
+\item \emph{Building cyclic blocks in $\mathrm{colim}(\mathcal{A})$.} For every $p \mid n$, the component $\mathbb{Z}/p^{e_p}\mathbb{Z}$ is a direct summand of $R$ (via the CRT idempotent), hence lies in $\mathrm{colim}(\mathcal{A})$. For every $(p, k) \in \gamma(\mathcal{A})$ (so $1 \le k \le e_p - 1$), pick $M \in \mathcal{A}$ with $k \in \Sigma_p(M)$. By Lemma~5.1(3) applied to $M$ as a $\mathbb{Z}$-module, $\mathbb{Z}/p^k\mathbb{Z}$ is a $\mathbb{Z}$-module direct summand of $M$; since every $\mathbb{Z}$-linear map between $\mathbb{Z}/n\mathbb{Z}$-modules is automatically $\mathbb{Z}/n\mathbb{Z}$-linear (as $k \le e_p$ implies $p^k \mid n$), $\mathbb{Z}/p^k\mathbb{Z}$ is an $R$-module direct summand of $M$ and therefore lies in $\mathrm{colim}(\mathcal{A})$.
+
+\item \emph{Colimit generation from $\gamma(\mathcal{A})$.} Note that the reduction functor $A \mapsto A/nA$ from $\mathrm{Ab}$ to $\mathrm{Mod}\text{-}R$ preserves coproducts, filtered colimits, and direct summands, and satisfies $M/nM \cong M$ whenever $nM = 0$. Given any $N \in \mathrm{Mod}\text{-}R$ with $\gamma(\{N\}) \subseteq \gamma(\mathcal{A})$, regard $N$ as a $\mathbb{Z}$-module and form $\mathcal{A}_{\mathbb{Z}} = \{\mathbb{Z}/p^{e_p}\mathbb{Z} : p \mid n\} \cup \{\mathbb{Z}/p^k\mathbb{Z} : (p, k) \in \gamma(\mathcal{A})\} \subseteq \mathrm{Ab}$. By (24), for every prime $q$, $\Sigma_q(N) \subseteq \Sigma_q(\mathcal{A}_{\mathbb{Z}})$ (if $q \nmid n$, $q$ acts invertibly on $N$, so $N[q] = 0$) and $\Delta_q(N) = \mathrm{false}$. By Theorem~5.2(1) over $\mathbb{Z}$, $N \in \mathrm{colim}_{\mathbb{Z}}(\mathcal{A}_{\mathbb{Z}})$. Because the class $\{A \in \mathrm{Ab} : A/nA \in \mathrm{colim}_R(\mathcal{A})\}$ is replete, closed under coproducts, filtered colimits, and direct summands, contains $\mathbb{Z}$ (since $\mathbb{Z}/n \mathbb{Z} = R \in \mathrm{colim}_R(\mathcal{A})$), and contains every member of $\mathcal{A}_{\mathbb{Z}}$ by step (1), we conclude $N \cong N/nN \in \mathrm{colim}_R(\mathcal{A})$. (One also gets $N \cong \bigoplus_{p \mid n} \bigoplus_{k=1}^{e_p} (\mathbb{Z}/p^k\mathbb{Z})^{(I_{p, k})}$ directly by Pr\"ufer's first theorem \cite{Fuc15}.)
+
+\item \emph{Separation by short exact sequences in $\mathrm{SES}(R\text{-}\mathrm{Mod})$.} For every $(p, k) \in \Gamma(n)$, we have $k + 1 \le e_p$, so $p^{k+1} \mid n$ and all three modules $\mathbb{Z}/p^k\mathbb{Z}$, $\mathbb{Z}/p^{k+1}\mathbb{Z}$, and $\mathbb{Z}/p^{k-1}\mathbb{Z}$ in the test sequence $E_{p, k}$ of (19) are bona fide $R$-modules. Since $M \otimes_{\mathbb{Z}/n \mathbb{Z}} X = M \otimes_{\mathbb{Z}} X$ for all $R$-modules $M, X$, Lemma~5.1(1) gives $M \perp E_{p, k}$ in $\mathrm{Mod}\text{-}R$ if and only if $k \notin \Sigma_p(M)$. In particular, if $(p, k) \notin \gamma(\mathcal{A})$, then $E_{p, k} \in \mathcal{A}^\perp$, so every $N \in {}^\perp(\mathcal{A}^\perp)$ obeys $k \notin \Sigma_p(N)$; hence $\gamma({}^\perp(\mathcal{A}^\perp)) \subseteq \gamma(\mathcal{A})$.
+
+\end{enumerate}
+
+Combining steps (2) and (3) with Proposition~2.4 gives ${}^\perp(\mathcal{A}^\perp) = \mathrm{colim}(\mathcal{A}) = \{N \in \mathrm{Mod}\text{-}R : \gamma(\{N\}) \subseteq \gamma(\mathcal{A})\}$ for every $\mathcal{A}$. Finally, mapping each subset $S \subseteq \Gamma(n)$ to $\mathcal{D}_S = \{N \in \mathrm{Mod}\text{-}R : \gamma(\{N\}) \subseteq S\} = \mathrm{colim}(\{\mathbb{Z}/p^k\mathbb{Z} : (p, k) \in S\})$ defines an order isomorphism $\mathcal{P}(\Gamma(n)) \xrightarrow{\sim} \mathrm{Gal}_{\mathrm{Mod}}(\mathbb{Z}/n\mathbb{Z})$ (injective since $\mathbb{Z}/p^k\mathbb{Z} \in \mathcal{D}_S \iff (p, k) \in S$, surjective since $\mathcal{C} = \mathcal{D}_{\gamma(\mathcal{C})}$), and Proposition~2.2 yields the dual isomorphism $\mathrm{Gal}_{\mathrm{SES}}(\mathbb{Z}/n\mathbb{Z}) \cong \mathcal{P}(\Gamma(n))^{\mathrm{op}}$. Taking cardinalities yields $|\mathrm{Gal}_{\mathrm{Mod}}(\mathbb{Z}/n\mathbb{Z})| = |\mathrm{Gal}_{\mathrm{SES}}(\mathbb{Z}/n\mathbb{Z})| = 2^{|\Gamma(n)|} = 2^{\sum_{p \mid n} (e_p - 1)} = 2^{\Omega(n) - \omega(n)}$.
+\end{proof}
+
+\subsection{Trivial Galois lattices and von Neumann regular rings}
+
+Recall that a (not necessarily commutative) unital ring $R$ is \emph{von Neumann regular} (\texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L4390}) if for every $a \in R$ there exists $x \in R$ such that $a = axa$.
+
+\begin{namedstmt}[{Five-way characterization of trivial Galois lattices \cite{Aus55}; \texttt{Mathoverflow\allowbreak{}424900.\allowbreak{}lean\allowbreak\#L8824}}]{Theorem~5.6}
+For every unital ring $R$, the following five statements are equivalent:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item $\mathrm{Gal}_{\mathrm{Mod}}(R)$ is a one-element lattice.
+\item $\mathrm{Gal}_{\mathrm{SES}}(R)$ is a one-element lattice.
+\item Every right $R$-module is flat.
+\item Every left short exact sequence in $\mathrm{SES}(R\text{-}\mathrm{Mod})$ is pure.
+\item $R$ is von Neumann regular.
+\end{enumerate}
+\end{namedstmt}
+
+\begin{proof}
+$(1) \Leftrightarrow (2)$ holds because $\mathrm{Gal}_{\mathrm{Mod}}(R) \cong \mathrm{Gal}_{\mathrm{SES}}(R)^{\mathrm{op}}$ by Proposition~2.2 (and both lattices are nonempty).
+
+$(1) \Rightarrow (3)$: Both $\mathrm{Flat}\text{-}R = {}^\perp(\emptyset^\perp)$ and $\mathrm{Mod}\text{-}R = {}^\perp\emptyset$ belong to $\mathrm{Gal}_{\mathrm{Mod}}(R)$, so (1) forces $\mathrm{Flat}\text{-}R = \mathrm{Mod}\text{-}R$.
+
+$(3) \Rightarrow (4) \Rightarrow (1)$: Unfolding definitions, both (3) and (4) assert $\forall M \in \mathrm{Mod}\text{-}R,\; \forall E \in \mathrm{SES}(R\text{-}\mathrm{Mod}),\; M \perp E$; when this holds, every $\mathcal{C} \in \mathrm{Gal}_{\mathrm{Mod}}(R)$ equals ${}^\perp(\mathcal{C}^\perp) = \mathrm{Mod}\text{-}R$, proving (1).
+
+$(3) \Rightarrow (5)$: Let $a \in R$, and apply flatness of the cyclic right $R$-module $M = R / aR$ to the left ideal inclusion $\iota : Ra \hookrightarrow {}_R R$. In $M \otimes_R R \cong R/aR$, the image of $(1 + aR) \otimes_R a \in M \otimes_R Ra$ under $M \otimes_R \iota$ is $(1 + aR) \otimes_R a = (a + aR) \otimes_R 1 = 0$. By injectivity of $M \otimes_R \iota$, we get $(1 + aR) \otimes_R a = 0$ in $(R/aR) \otimes_R Ra$. On the other hand, the balanced pairing $(r + aR, sa) \mapsto rsa + aRa \in Ra / aRa$ is well-defined (if $r \in aR$, then $rsa \in aRa$; and $(rt + aR, sa)$ and $(r + aR, tsa)$ both map to $rtsa + aRa$) and sends $(1 + aR) \otimes_R a$ to $a + aRa$. Hence $a \in aRa$, so $a = axa$ for some $x \in R$.
+
+$(5) \Rightarrow (3)$: Assume $R$ is von Neumann regular. We prove by induction on $m \ge 1$ that every finitely generated left ideal $L = Ra_1 + \dots + Ra_m \subseteq R$ is principal and generated by an idempotent $e = e^2 \in R$. For $m = 1$, choose $x \in R$ with $a_1 = a_1 x a_1$; then $e = x a_1$ satisfies $e^2 = x(a_1 x a_1) = x a_1 = e$, $e \in Ra_1$, and $a_1 = a_1 e \in Re$, so $Ra_1 = Re$. For the induction step, write $Ra_1 + \dots + Ra_m = Re_1 + Rb$ with $e_1^2 = e_1$, and put $b' = b - b e_1$, so $Re_1 + Rb = Re_1 + Rb'$ and $b' e_1 = 0$. Choose $y \in R$ with $b' = b' y b'$ and set $f = y b'$, so $f^2 = f$, $Rb' = Rf$, and $f e_1 = y b' e_1 = 0$. Put $g = e_1 + f - e_1 f$. Then $g e_1 = e_1$ (since $f e_1 = 0$) and $g(f - e_1 f) = f - e_1 f$ (since $f^2 = f$ and $f e_1 = 0$), whence $g^2 = g e_1 + g(f - e_1 f) = g$ is idempotent; moreover $g \in Re_1 + Rf$, while $e_1 = g e_1 \in Rg$ and $f = e_1 f + (f - e_1 f) = (e_1 f) e_1 + (f - e_1 f) \in Rg$ (as $f - e_1 f = (1 - e_1) f = (1 - e_1) g$ since $(1 - e_1) e_1 = 0$ and $(1 - e_1)(f - e_1 f) = f - e_1 f$). Thus $Re_1 + Rf = Rg$.
+
+Now let $M \in \mathrm{Mod}\text{-}R$ and let $f : A \to B$ be any injective left $R$-linear map. Note first that for any finitely generated left ideal $L = Re$ ($e^2 = e$), the inclusion $\iota_L : L \hookrightarrow R$ admits the left $R$-linear retraction $\rho : R \to Re$, $\rho(r) = re$ (as $\rho(re) = re^2 = re$), so $M \otimes_R \iota_L$ is injective. Because $R$ is the filtered union of its finitely generated left ideals, any left ideal inclusion $J \hookrightarrow R$ is a filtered colimit of finitely generated left ideal inclusions and therefore stays injective under $M \otimes_R -$. By Baer's criterion together with Lemma~2.6(1), $M^+$ is an injective left $R$-module \cite{Lam64}: every left $R$-linear map $J \to M^+$ extends to $R \to M^+$. Applying Lemma~2.6(1) once more yields $M \perp E$ for every $E \in \mathrm{SES}(R\text{-}\mathrm{Mod})$, so $M$ is flat.
+\end{proof}
+
+\begin{thebibliography}{BBE01}
+
+\bibitem{AR94} J. Ad\'amek and J. Rosick\'y, \emph{Locally Presentable and Accessible Categories}, London Mathematical Society Lecture Note Series, vol. 189, Cambridge University Press, Cambridge, 1994. \url{https://doi.org/10.1017/CBO9780511600579}
+
+\bibitem{Aus55} M. Auslander, \emph{On the dimension of modules and algebras (III): global dimension}, Nagoya Math. J. \textbf{9} (1955), 67--77. \url{https://doi.org/10.1017/S0027763000023291}
+
+\bibitem{BBE01} L. Bican, R. El Bashir, and E. Enochs, \emph{All modules have flat covers}, Bull. London Math. Soc. \textbf{33} (2001), no. 4, 385--390. \url{https://doi.org/10.1017/S0024609301008104}
+
+\bibitem{Cha60} S. U. Chase, \emph{Direct products of modules}, Trans. Amer. Math. Soc. \textbf{97} (1960), no. 3, 457--473. \url{https://doi.org/10.1090/S0002-9947-1960-0120260-3}
+
+\bibitem{Coh59} P. M. Cohn, \emph{On the free product of associative rings}, Math. Z. \textbf{71} (1959), no. 1, 380--398. \url{https://doi.org/10.1007/BF01181410}
+
+\bibitem{Din22} Zhenhui Ding, \emph{A Galois connection arising from discussion concerning flat module and pure exact sequence}, MathOverflow question 424900, June 17, 2022. \url{https://mathoverflow.net/questions/424900}
+
+\bibitem{EJ00} E. E. Enochs and O. M. G. Jenda, \emph{Relative Homological Algebra}, De Gruyter Expositions in Mathematics, vol. 30, Walter de Gruyter, Berlin, 2000. \url{https://doi.org/10.1515/9783110803662}
+
+\bibitem{Fuc15} L. Fuchs, \emph{Abelian Groups}, Springer Monographs in Mathematics, Springer, Cham, 2015. \url{https://doi.org/10.1007/978-3-319-19422-6}
+
+\bibitem{HJ09} H. Holm and P. J\o rgensen, \emph{Cotorsion pairs induced by duality pairs}, J. Commut. Algebra \textbf{1} (2009), no. 4, 621--633. \url{https://doi.org/10.1216/JCA-2009-1-4-621}
+
+\bibitem{Lam64} J. Lambek, \emph{A module is flat if and only if its character module is injective}, Canad. Math. Bull. \textbf{7} (1964), no. 2, 237--243. \url{https://doi.org/10.4153/CMB-1964-021-9}
+
+\bibitem{Laz69} D. Lazard, \emph{Autour de la platitude}, Bull. Soc. Math. France \textbf{97} (1969), 81--128. \url{https://doi.org/10.24033/bsmf.1675}
+
+\bibitem{Len83} H. Lenzing, \emph{Homological transfer from finitely presented to infinite modules}, in \emph{Abelian Group Theory (Honolulu, 1982/83)}, Lecture Notes in Mathematics, vol. 1006, Springer, Berlin, 1983, pp. 734--761. \url{https://doi.org/10.1007/978-3-662-21560-9_53}
+
+\bibitem{Pre09} M. Prest, \emph{Purity, Spectra and Localisation}, Encyclopedia of Mathematics and its Applications, vol. 121, Cambridge University Press, Cambridge, 2009. \url{https://doi.org/10.1017/CBO9781139644242}
+
+\bibitem{Qui67} D. G. Quillen, \emph{Homotopical Algebra}, Lecture Notes in Mathematics, vol. 43, Springer, Berlin, 1967. \url{https://doi.org/10.1007/BFb0097438}
+
+\bibitem{Skl78} E. G. Sklyarenko, \emph{Relative homological algebra in categories of modules}, Russian Math. Surveys \textbf{33} (1978), no. 3, 97--137. \url{https://doi.org/10.1070/RM1978v033n03ABEH002466}
+
+\bibitem{War69} R. B. Warfield, \emph{Purity and algebraic compactness for modules}, Pacific J. Math. \textbf{28} (1969), no. 3, 699--719. \url{https://doi.org/10.2140/pjm.1969.28.699}
+
+\end{thebibliography}
+
+\end{document}

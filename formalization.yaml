@@ -1,0 +1,383 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Tensor-Orthogonality Galois Connection Between Modules and Short Exact Sequences (MathOverflow 424900)"
+  description: >-
+    Complete, self-contained Lean 4 negative resolution and structural
+    classification for MathOverflow question 424900 ("A Galois connection
+    arising from discussion concerning flat module and pure exact sequence",
+    posed by Zhenhui Ding on June 17, 2022), together with the companion AMS
+    LaTeX paper in paper/mathoverflow_424900.tex. For the antitone Galois
+    connection (rightOrth, leftOrth) induced by balanced tensor-exactness
+    between right R-modules and short exact sequences of left R-modules over a
+    unital ring R, we disprove the conjectured universal equality
+    leftOrth (rightOrth A) = colimitClosure A already on the singleton class
+    A_1 = {(prod_p Z_p)_aug} of augmentation modules over the dual integers
+    Z[epsilon]/(epsilon^2), strictly separate Flat-R, colimitClosure,
+    pureClosure, and pureExtClosure, and refute closure of Galois-closed module
+    classes under direct products, countable singleton powers, and double
+    character modules. Over an arbitrary unital ring R we establish a four-way
+    Pontryagin-Lambek character-product characterization of
+    leftOrth (rightOrth A), the pure two-out-of-three law, and a countable
+    Quillen small-object description of rightOrth (leftOrth B) for small sets
+    with finitely presented left terms. Finally, we prove the sharp dichotomy
+    ColimitClosureHolds (k[x_1, ..., x_d]/(x_1, ..., x_d)^2) iff d <= 1 over
+    any field k, prove sharp minimum counterexample ring cardinality |R| = 8
+    across all finite unital rings, prove affirmative equality and the complete
+    Kaplansky-Ulm coframe product decomposition over every principal ideal
+    domain, determine the exact Boolean Galois lattice of order
+    2^{sum_{p|n}(v_p(n)-1)} over every Z/nZ (n >= 1), and prove that the
+    Galois lattice is trivial iff R is von Neumann regular.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.RA", "math.AC", "math.CT", "math.LO"]
+  msc2020: ["16D40", "16E30", "06A15", "13C11", "16D90", "18E10", "06D22"]
+
+sources:
+  - title: "The Tensor-Orthogonality Galois Connection Between Modules and Short Exact Sequences"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_424900.tex"
+    relationship: "other"
+    note: "Original negative resolution of MathOverflow question 424900 via singleton p-adic product augmentation modules over Z[epsilon]/(epsilon^2), general Pontryagin-Lambek character-product and countable Quillen small-object characterizations of both Galois closures, strict pure-closure separation and product/double-dual counterexamples, sharp truncated-polynomial d <= 1 and finite-ring |R| = 8 thresholds, and affirmative colimit-closure and complete Galois-lattice structure theorems over all PIDs, all Z/nZ, and all von Neumann regular rings; all 22 main theorems are proved completely in Mathoverflow424900.lean."
+  - title: "A Galois connection arising from discussion concerning flat module and pure exact sequence"
+    authors:
+      - "Zhenhui Ding"
+    type: "web"
+    location: "https://mathoverflow.net/questions/424900"
+    relationship: "background"
+    note: "Original open problem posed on MathOverflow on June 17, 2022, asking for explicit characterizations of both closure operators of the tensor-exactness Galois connection between right R-modules and left short exact sequences, and specifically whether leftOrth (rightOrth A) always equals the smallest full subcategory containing A that is closed under coproducts, filtered colimits, and direct summands and contains a generator."
+  - title: "Locally Presentable and Accessible Categories"
+    authors:
+      - "J. Adamek"
+      - "J. Rosicky"
+    type: "book"
+    location: "https://doi.org/10.1017/CBO9780511600579"
+    relationship: "background"
+  - title: "On the dimension of modules and algebras (III): global dimension"
+    authors:
+      - "M. Auslander"
+    type: "paper"
+    location: "https://doi.org/10.1017/S0027763000023291"
+    relationship: "background"
+  - title: "All modules have flat covers"
+    authors:
+      - "L. Bican"
+      - "R. El Bashir"
+      - "E. Enochs"
+    type: "paper"
+    location: "https://doi.org/10.1017/S0024609301008104"
+    relationship: "background"
+  - title: "Direct products of modules"
+    authors:
+      - "S. U. Chase"
+    type: "paper"
+    location: "https://doi.org/10.1090/S0002-9947-1960-0120260-3"
+    relationship: "background"
+  - title: "On the free product of associative rings"
+    authors:
+      - "P. M. Cohn"
+    type: "paper"
+    location: "https://doi.org/10.1007/BF01181410"
+    relationship: "background"
+  - title: "Relative Homological Algebra"
+    authors:
+      - "E. E. Enochs"
+      - "O. M. G. Jenda"
+    type: "book"
+    location: "https://doi.org/10.1515/9783110803662"
+    relationship: "background"
+  - title: "Abelian Groups"
+    authors:
+      - "L. Fuchs"
+    type: "book"
+    location: "https://doi.org/10.1007/978-3-319-19422-6"
+    relationship: "background"
+  - title: "Cotorsion pairs induced by duality pairs"
+    authors:
+      - "H. Holm"
+      - "P. Jorgensen"
+    type: "paper"
+    location: "https://doi.org/10.1216/JCA-2009-1-4-621"
+    relationship: "background"
+  - title: "A module is flat if and only if its character module is injective"
+    authors:
+      - "J. Lambek"
+    type: "paper"
+    location: "https://doi.org/10.4153/CMB-1964-021-9"
+    relationship: "background"
+  - title: "Autour de la platitude"
+    authors:
+      - "D. Lazard"
+    type: "paper"
+    location: "https://doi.org/10.24033/bsmf.1675"
+    relationship: "background"
+  - title: "Homological transfer from finitely presented to infinite modules"
+    authors:
+      - "H. Lenzing"
+    type: "paper"
+    location: "https://doi.org/10.1007/978-3-662-21560-9_53"
+    relationship: "background"
+  - title: "Purity, Spectra and Localisation"
+    authors:
+      - "M. Prest"
+    type: "book"
+    location: "https://doi.org/10.1017/CBO9781139644242"
+    relationship: "background"
+  - title: "Homotopical Algebra"
+    authors:
+      - "D. G. Quillen"
+    type: "book"
+    location: "https://doi.org/10.1007/BFb0097438"
+    relationship: "background"
+  - title: "Relative homological algebra in categories of modules"
+    authors:
+      - "E. G. Sklyarenko"
+    type: "paper"
+    location: "https://doi.org/10.1070/RM1978v033n03ABEH002466"
+    relationship: "background"
+  - title: "Purity and algebraic compactness for modules"
+    authors:
+      - "R. B. Warfield"
+    type: "paper"
+    location: "https://doi.org/10.2140/pjm.1969.28.699"
+    relationship: "background"
+
+toolchain:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  packages:
+    - name: "mathlib"
+      git: "https://github.com/leanprover-community/mathlib4.git"
+      rev: "v4.35.0-rc2"
+
+declarations:
+  definitions:
+    - "Mathoverflow424900.balancingSubgroup"
+    - "Mathoverflow424900.BalancedTensor"
+    - "Mathoverflow424900.balancedTmul"
+    - "Mathoverflow424900.balancedLTensor"
+    - "Mathoverflow424900.balancedRTensor"
+    - "Mathoverflow424900.LeftShortExact"
+    - "Mathoverflow424900.RightShortExact"
+    - "Mathoverflow424900.TensorExact"
+    - "Mathoverflow424900.rightOrth"
+    - "Mathoverflow424900.leftOrth"
+    - "Mathoverflow424900.IsFlatRight"
+    - "Mathoverflow424900.IsPureLeft"
+    - "Mathoverflow424900.IsPureRight"
+    - "Mathoverflow424900.regularRightMod"
+    - "Mathoverflow424900.IsDirectSummandMod"
+    - "Mathoverflow424900.IsColimitSubcat"
+    - "Mathoverflow424900.colimitClosure"
+    - "Mathoverflow424900.AddGen"
+    - "Mathoverflow424900.GaloisClosedMod"
+    - "Mathoverflow424900.GaloisClosedSES"
+    - "Mathoverflow424900.commRightMod"
+    - "Mathoverflow424900.RightCharCarrier"
+    - "Mathoverflow424900.LeftCharCarrier"
+    - "Mathoverflow424900.rightCharMod"
+    - "Mathoverflow424900.leftCharMod"
+    - "Mathoverflow424900.rightCharMap"
+    - "Mathoverflow424900.leftCharMap"
+    - "Mathoverflow424900.rightDoubleCharEval"
+    - "Mathoverflow424900.leftDoubleCharEval"
+    - "Mathoverflow424900.HasExtensionAlong"
+    - "Mathoverflow424900.IsPureSubcat"
+    - "Mathoverflow424900.pureClosure"
+    - "Mathoverflow424900.IsPureExtSubcat"
+    - "Mathoverflow424900.pureExtClosure"
+    - "Mathoverflow424900.IsOmegaSOAClosed"
+    - "Mathoverflow424900.omegaSOAClosure"
+    - "Mathoverflow424900.dualIntAugMod"
+    - "Mathoverflow424900.padicProdDualMod"
+    - "Mathoverflow424900.padicFamilyDualClass"
+    - "Mathoverflow424900.cyclicAugDualMod"
+    - "Mathoverflow424900.primeFieldDualClass"
+    - "Mathoverflow424900.primeFieldProdDualMod"
+    - "Mathoverflow424900.pruferTwoSubgroup"
+    - "Mathoverflow424900.pruferTwoDualMod"
+    - "Mathoverflow424900.ColimitClosureHolds"
+    - "Mathoverflow424900.IsVonNeumannRegularRing"
+    - "Mathoverflow424900.TruncPoly"
+    - "Mathoverflow424900.kaplanskySpectrum"
+    - "Mathoverflow424900.hasInfHeightSocle"
+    - "Mathoverflow424900.classKaplanskySpectrum"
+    - "Mathoverflow424900.classInfHeightSocle"
+    - "Mathoverflow424900.LocalUlmLattice"
+    - "Mathoverflow424900.primeRepSetoid"
+    - "Mathoverflow424900.PrimeRep"
+    - "Mathoverflow424900.pidProfileClass"
+    - "Mathoverflow424900.ZModGaloisCoord"
+  main:
+    - "Mathoverflow424900.balancedTensor_commRing_compat"
+    - "Mathoverflow424900.tensorExact_iff_injective"
+    - "Mathoverflow424900.tensorOrth_galoisConnection"
+    - "Mathoverflow424900.hasSeparator_iff_regular_mem"
+    - "Mathoverflow424900.colimitClosure_subset_galoisClosure"
+    - "Mathoverflow424900.lenzing_factorization_colimitClosure"
+    - "Mathoverflow424900.tensorExact_iff_charMod_lifting"
+    - "Mathoverflow424900.galoisClosure_mod_tfae"
+    - "Mathoverflow424900.galoisClosure_mod_purity_closures"
+    - "Mathoverflow424900.galoisClosure_ses_omega_soa"
+    - "Mathoverflow424900.dualInt_singleton_disproof"
+    - "Mathoverflow424900.mathoverflow_424900"
+    - "Mathoverflow424900.dualInt_pureClosure_strict_ssubset"
+    - "Mathoverflow424900.galoisClosure_mod_non_closures"
+    - "Mathoverflow424900.truncPoly_algEquiv_mvPolynomialQuot"
+    - "Mathoverflow424900.truncPoly_colimitClosure_iff"
+    - "Mathoverflow424900.finite_ring_sharp_threshold_eight"
+    - "Mathoverflow424900.pid_colimitClosure_holds"
+    - "Mathoverflow424900.pid_galoisLattice_orderIso"
+    - "Mathoverflow424900.localUlmLattice_structure"
+    - "Mathoverflow424900.zmod_galoisLattice_boolean"
+    - "Mathoverflow424900.galoisLattice_trivial_iff_vonNeumannRegular"
+
+status:
+  completeness: "complete"
+  sorry_free: true
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 180 minutes end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 424900 (Zhenhui Ding, June 17, 2022); formalized completely from balanced tensor products, categorical separators, Lazard flatness, Lenzing finite-presentation factorization, Pontryagin-Lambek character duality, countable Quillen small-object arguments, p-adic product augmentation modules over DualNumber Z, Kronecker embeddings over truncated polynomial algebras, finite unital ring classification up to order 7, Kaplansky-Ulm coframe profiles over arbitrary PIDs, Boolean lattices over ZMod n, and von Neumann regular ring criteria without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and comparator across all 22 exported theorems (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, and Quot.sound), verbatim fidelity audit against MathOverflow question 424900, independent mathematical and exact Python verification across finite unital rings, residue rings Z/nZ, and the local Kaplansky-Ulm coframe, and programmatic alignment audit against paper/mathoverflow_424900.tex."
+
+alignment:
+  namespace: "Mathoverflow424900"
+  statements:
+    - source: "Proposition 2.1(2) (paper/mathoverflow_424900.tex); compatibility of the balanced tensor product with the commutative tensor product"
+      lean: "Mathoverflow424900.balancedTensor_commRing_compat"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Establishes natural additive equivalences between BalancedTensor R M A and TensorProduct R M A intertwining balancedLTensor with LinearMap.lTensor over any commutative ring R."
+    - source: "Eq. (2) and Proposition 2.1(1) (paper/mathoverflow_424900.tex); injectivity criterion for tensor-orthogonality"
+      lean: "Mathoverflow424900.tensorExact_iff_injective"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Proves by right exactness of the balanced tensor product that M is tensor-orthogonal to a left short exact sequence E iff balancedLTensor M E.f.hom is injective."
+    - source: "Theorem 1.1(1) and Proposition 2.2 (paper/mathoverflow_424900.tex); antitone Galois connection, lattice duality, and extremal flat/pure closures"
+      lean: "Mathoverflow424900.tensorOrth_galoisConnection"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Proves that (rightOrth, leftOrth) forms an antitone Galois connection inducing an order isomorphism GaloisClosedMod R ~=o (GaloisClosedSES R)^od, with extremal closed classes given by flat right R-modules and pure left short exact sequences."
+    - source: "Theorem 1.1(1) and Lemma 2.3 (paper/mathoverflow_424900.tex); categorical separator equivalence and minimality of colimitClosure"
+      lean: "Mathoverflow424900.hasSeparator_iff_regular_mem"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Proves that R_R is a direct summand of a finite power of any separator of Mod-R, so replete coproduct- and summand-closed classes contain a separator iff they contain R_R, and establishes the universal closure property of colimitClosure."
+    - source: "Eq. (4) and Proposition 2.4 (paper/mathoverflow_424900.tex); universal Lazard flatness lower bound and colimit inclusion"
+      lean: "Mathoverflow424900.colimitClosure_subset_galoisClosure"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Proves over every unital ring R that every flat right R-module lies in colimitClosure A, that colimitClosure A is contained in leftOrth (rightOrth A), and that both equal the class of flat right R-modules when A is empty."
+    - source: "Theorem 1.1(2) and Proposition 2.5 (paper/mathoverflow_424900.tex); Lenzing finite-presentation factorization and direct-summand criterion"
+      lean: "Mathoverflow424900.lenzing_factorization_colimitClosure"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Proves that every morphism from a finitely presented right R-module V into X in colimitClosure A factors through a finite direct sum in AddGen A, so V lies in colimitClosure A iff V is a direct summand of some object of AddGen A."
+    - source: "Theorem 1.1(3) and Lemma 2.6 (paper/mathoverflow_424900.tex); Pontryagin-Lambek character lifting, injective cogenerator R^+, and purity of double-dual evaluation"
+      lean: "Mathoverflow424900.tensorExact_iff_charMod_lifting"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Proves that M is tensor-orthogonal to E iff maps into M^+ extend along E.f, that R_R^+ is an injective cogenerator of R-Mod, that E is pure iff E.f^+ splits, and that double-character evaluation embeds every left R-module purely into N^{++}."
+    - source: "Theorem 1.1(3) and Theorem 2.7 (paper/mathoverflow_424900.tex); four-way character-product characterization of the module Galois closure"
+      lean: "Mathoverflow424900.galoisClosure_mod_tfae"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Proves for every small class A of right R-modules that N lies in leftOrth (rightOrth A) iff N^+ is a direct summand of a product of character modules from A cup {R_R}, equivalently of the character module of a direct sum from A cup {R_R}, or of E_0 x prod_j F_j^+ with E_0 injective and F_j in A."
+    - source: "Theorem 1.1(4), Eq. (5), and Corollary 2.8 (paper/mathoverflow_424900.tex); pure two-out-of-three law, double-dual reflection, and four-tier filtration"
+      lean: "Mathoverflow424900.galoisClosure_mod_purity_closures"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Proves that leftOrth (rightOrth A) is closed under pure submodules, pure quotients, and pure extensions, reflects membership from N^{++} to N, and obeys Flat-R <= colimitClosure A <= pureClosure A <= pureExtClosure A <= leftOrth (rightOrth A)."
+    - source: "Theorem 1.1(5) and Theorem 2.9 (paper/mathoverflow_424900.tex); countable Quillen small-object characterization of the dual short-exact-sequence closure"
+      lean: "Mathoverflow424900.galoisClosure_ses_omega_soa"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Proves that omegaSOAClosure B is always contained in rightOrth (leftOrth B) and equals rightOrth (leftOrth B) whenever B is small and every short exact sequence in B has finitely presented left term."
+    - source: "Theorem 1.2(1) and Theorem 3.2 (paper/mathoverflow_424900.tex); singleton p-adic product disproof over the dual integers Z[epsilon]/(epsilon^2)"
+      lean: "Mathoverflow424900.dualInt_singleton_disproof"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Proves for the singleton class A_1 = {(prod_p Z_p)_aug} over DualNumber Z that the finitely presented module Z_aug lies in pureClosure A_1 and leftOrth (rightOrth A_1) but not in colimitClosure A_1, giving strict inclusion colimitClosure A_1 < pureClosure A_1 and leftOrth (rightOrth A_1) != colimitClosure A_1."
+    - source: "Theorem 1.2(1) and Corollary 3.3 (paper/mathoverflow_424900.tex); unconditional negative resolution of MathOverflow question 424900"
+      lean: "Mathoverflow424900.mathoverflow_424900"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Refutes the universal equality leftOrth (rightOrth A) = colimitClosure A across unital rings R and classes A of right R-modules."
+    - source: "Theorem 1.2(2) and Theorem 3.5 (paper/mathoverflow_424900.tex); strict separation of pure closure from pure-extension closure and Galois closure"
+      lean: "Mathoverflow424900.dualInt_pureClosure_strict_ssubset"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Proves for A_0 = {(Z_p)_aug : p prime} over DualNumber Z that Flat-R < colimitClosure A_0 and Z_aug lies in pureExtClosure A_0 and leftOrth (rightOrth A_0) but not in pureClosure A_0, strictly separating pureClosure A_0 from pureExtClosure A_0 and leftOrth (rightOrth A_0)."
+    - source: "Theorem 1.2(3) and Theorem 3.6 (paper/mathoverflow_424900.tex); failure of closure under direct products, countable powers, double character modules, and subquotients"
+      lean: "Mathoverflow424900.galoisClosure_mod_non_closures"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Proves that leftOrth (rightOrth A) fails closure under countable products ((prod_p F_p)_aug), countable singleton powers ((Z(2^infty)_aug)^N), and double character modules (W in closure with W^{++} not in closure) over DualNumber Z, and under general submodules, quotients, and extensions (Z/2Z vs Z/4Z) over Z."
+    - source: "Theorem 1.3(1) and Lemma 4.1 (paper/mathoverflow_424900.tex); truncated polynomial algebra presentation of TruncPoly k d"
+      lean: "Mathoverflow424900.truncPoly_algEquiv_mvPolynomialQuot"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Establishes for every field k and integer d >= 0 a k-algebra isomorphism between TruncPoly k d and k[x_1, ..., x_d]/(x_1, ..., x_d)^2."
+    - source: "Theorem 1.3(1) and Theorem 4.4 (paper/mathoverflow_424900.tex); sharp d <= 1 dichotomy over truncated polynomial algebras"
+      lean: "Mathoverflow424900.truncPoly_colimitClosure_iff"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Proves for every field k and integer d >= 0 that ColimitClosureHolds (TruncPoly k d) holds iff d <= 1, with |GaloisClosedMod (TruncPoly k 0)| = 1, |GaloisClosedMod (TruncPoly k 1)| = 2, and an explicit singleton failure whenever d >= 2."
+    - source: "Theorem 1.3(2) and Theorem 4.5 (paper/mathoverflow_424900.tex); positive classification for all finite rings with |R| <= 7 and sharp counterexample at |R| = 8"
+      lean: "Mathoverflow424900.finite_ring_sharp_threshold_eight"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Proves that every finite unital ring R (not assumed commutative) with |R| <= 7 satisfies ColimitClosureHolds R and has |GaloisClosedMod R| in {1, 2}, whereas the commutative local ring F_2[x, y]/(x, y)^2 of order 8 admits a singleton failure."
+    - source: "Theorem 1.4(1) and Theorem 5.2 (paper/mathoverflow_424900.tex); affirmative colimit-closure equality, Kaplansky-Ulm criterion, and product closure over every PID"
+      lean: "Mathoverflow424900.pid_colimitClosure_holds"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Proves over every principal ideal domain R that leftOrth (rightOrth A) = colimitClosure A for every class A, characterizes membership by Kaplansky height-gap spectra and infinite-height p-socles across irreducibles p, and deduces closure under arbitrary direct products."
+    - source: "Theorem 1.4(2), Eq. (8), and Theorem 5.3 (paper/mathoverflow_424900.tex); complete Galois lattice order isomorphisms and dual orthogonality criterion over every PID"
+      lean: "Mathoverflow424900.pid_galoisLattice_orderIso"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Establishes canonical order isomorphisms GaloisClosedMod R ~=o (PrimeRep R -> LocalUlmLattice) and GaloisClosedSES R ~=o (PrimeRep R -> LocalUlmLattice^od) together with the explicit p^k-purity and p-primary torsion-lifting description of rightOrth (pidProfileClass I)."
+    - source: "Theorem 1.4(3) and Proposition 5.4 (paper/mathoverflow_424900.tex); distributive atomic coatomic non-frame non-complemented coframe structure of LocalUlmLattice"
+      lean: "Mathoverflow424900.localUlmLattice_structure"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Proves that LocalUlmLattice is a distributive, atomic, coatomic complete coframe, classifies all atoms and coatoms, and proves that it is neither a frame nor a complemented lattice."
+    - source: "Theorem 1.5, Eq. (9), and Theorem 5.5 (paper/mathoverflow_424900.tex); positive resolution and Boolean Galois lattice of order 2^{sum_{p|n}(v_p(n)-1)} over Z/nZ"
+      lean: "Mathoverflow424900.zmod_galoisLattice_boolean"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Proves for every n >= 1 that ColimitClosureHolds (ZMod n) holds and that GaloisClosedMod (ZMod n) and GaloisClosedSES (ZMod n) are isomorphic to the power-set Boolean lattice on ZModGaloisCoord n and its dual, each of cardinality 2^{sum_{p|n}(v_p(n)-1)}."
+    - source: "Theorem 1.6 and Theorem 5.6 (paper/mathoverflow_424900.tex); five-way von Neumann regular characterization of trivial Galois lattices"
+      lean: "Mathoverflow424900.galoisLattice_trivial_iff_vonNeumannRegular"
+      module: "Mathoverflow424900"
+      status: "proved"
+      note: "Proves over any unital ring R that Subsingleton (GaloisClosedMod R), Subsingleton (GaloisClosedSES R), flatness of all right R-modules, purity of all left short exact sequences, and von Neumann regularity of R are pairwise equivalent."
